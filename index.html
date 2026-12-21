@@ -146,42 +146,7 @@
         </div>
 
 
-        <section class="surface-card nx-upi-payments" id="upi-payments">
-          <div class="card-heading"><div><div class="eyebrow">PAYMENTS EXPERIENCE</div><h2>NexaFlow UPI</h2></div><span class="upi-tag">PAYMENTS</span></div>
-          <p class="muted-copy">A unified space to prepare UPI payments and receive money. Payment execution will be enabled after secure provider onboarding.</p>
-          <div class="nx-upi-tabs" role="tablist" aria-label="UPI payment options">
-            <button type="button" class="nx-upi-tab" id="nxSendTab" role="tab" aria-selected="false" aria-controls="nxSendPanel" data-upi-tab="send">↑ Send money</button>
-            <button type="button" class="nx-upi-tab active" id="nxAddBankTab" role="tab" aria-selected="true" aria-controls="nxBankPanel" data-upi-tab="bank">＋ Add bank account</button>
-          </div>
-          <div class="nx-upi-panel" id="nxSendPanel" role="tabpanel" aria-labelledby="nxSendTab" hidden>
-            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↗</span><div><h3>Send money</h3><p>Send directly through the UPI app installed on your device.</p></div></div>
-            <form id="nxSendForm">
-              <label class="field-label" for="nxRecipientUpi">Recipient UPI ID</label>
-              <input class="form-field" id="nxRecipientUpi" name="recipientUpi" type="text" maxlength="100" placeholder="example@upi" autocomplete="off" required>
-              <label class="field-label" for="nxSendAmount">Amount (INR)</label>
-              <input class="form-field" id="nxSendAmount" name="amount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" placeholder="Enter amount" required>
-              <label class="field-label" for="nxSendNote">Payment description</label>
-              <input class="form-field" id="nxSendNote" name="note" type="text" maxlength="50" placeholder="e.g. Lunch payment">
-              <button class="primary-button nx-upi-submit" type="submit">Open UPI app <span>→</span></button>
-            </form>
-            <div class="nx-upi-status" id="nxSendStatus" role="status" aria-live="polite">NexaFlow hands off to your UPI app. Confirm the recipient and amount there; NexaFlow cannot verify the payment status.</div>
-            <div class="nx-upi-receive-preview" id="nxSendQrPreview" hidden><canvas id="nxSendQr" width="240" height="240" aria-label="UPI payment QR code"></canvas><p>Scan this QR using a UPI app to continue on another device.</p><a class="primary-button nx-upi-submit" id="nxOpenUPIApp" href="#" target="_self" rel="nofollow">Open UPI app →</a></div>
-          </div>
-          <div class="nx-upi-panel" id="nxBankPanel" role="tabpanel" aria-labelledby="nxAddBankTab">
-            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">▣</span><div><h3>Add a bank account</h3><p>Connect your bank securely to view consented balances and organise transactions in NexaFlow.</p></div></div>
-            <section class="nx-payment-subpanel nx-add-bank-feature">
-              <div class="nx-bank-feature-copy">
-                <span class="nx-secure-pill">SECURE ACCOUNT AGGREGATOR</span>
-                <h4>All your bank accounts, in one place.</h4>
-                <p class="muted-copy">Choose Add bank account to start the secure Setu consent process. You will review and approve the data request on the Account Aggregator's page. NexaFlow never asks for your bank password, UPI PIN or OTP.</p>
-                <ul class="nx-bank-feature-list">
-                  <li>View bank-reported balances after consent and successful sync</li>
-                  <li>Import and categorise transaction history</li>
-                  <li>Revoke data access whenever you choose</li>
-                </ul>
-                <p class="nx-upi-status" id="nxPaymentsBankStatus" role="status" aria-live="polite">Bank linking requires the NexaFlow Supabase bank service and Setu FIU onboarding to be active.</p>
-              </div>
-            </section>
+        
             <p class="muted-copy">Already connected? Open <a href="#bank-accounts">Bank accounts</a> to refresh balances, sync transactions or manage consent.</p>
           </div>
         </section>
@@ -203,18 +168,7 @@
       <p class="transaction-save-status" id="transactionSaveStatus" role="status" aria-live="polite" hidden></p>
       <label class="field-label" for="transactionCategory">Category</label><select class="form-field" id="transactionCategory" name="category"><option>Food & dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Salary</option><option>Other</option></select>
       <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save transaction</button></div>
-    </form>
-  </dialog>
-
-  <dialog class="all-transactions-dialog" id="allTransactionsDialog" aria-labelledby="allTransactionsTitle">
-    <div class="all-transactions-shell">
-      <header class="all-transactions-header">
-        <div>
-          <div class="eyebrow">YOUR MONEY MOVES</div>
-          <h2 id="allTransactionsTitle">All transactions</h2>
-          <p>Search, review, edit, or remove your recorded transactions.</p>
-        </div>
-        <button type="button" class="dialog-close all-transactions-close" id="allTransactionsClose" aria-label="Close all transactions">×</button>
+ype="button" class="dialog-close all-transactions-close" id="allTransactionsClose" aria-label="Close all transactions">×</button>
       </header>
       <div class="all-transactions-summary"><span>Transaction history</span><strong id="allTransactionCount">0 transactions</strong></div>
       <div class="transaction-toolbar all-transactions-toolbar">
@@ -244,13 +198,7 @@
     <header class="chat-header"><div class="chat-avatar">N<span>✦</span></div><div class="chat-heading"><strong>NEXAFLOW AI</strong><span><i></i> Personal finance assistant · Secure AI</span></div><button id="chatClear" class="chat-clear" type="button" aria-label="Clear chat history" title="Clear chat history">↺</button><button id="chatClose" class="chat-close" aria-label="Close assistant">×</button></header>
     <div class="chat-trust-note">NEXAFLOW AI · Secure cloud AI when available · Local fallback supported</div>
     <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message bot-message"><div class="message-avatar">N</div><div class="message-bubble"><strong>Hey! I'm NEXAFLOW.</strong><p>I'm your personal finance assistant. Ask about your spending, income, budgets, savings goals or money management. I always reply in English.</p></div></div></div>
-    <div class="chat-quick-prompts" id="chatQuickPrompts"><button data-prompt="Show my financial summary">My summary</button><button data-prompt="How much did I earn and spend this month?">Income &amp; spending</button><button data-prompt="Where does most of my money go?">Top spending</button><button data-prompt="Compare this month with last month">Month comparison</button><button data-prompt="Explain compound interest with an example">Learn finance</button><button data-prompt="Give me three practical ways to save money">Saving tips</button></div>
-    <label class="chat-ai-consent" for="chatFinanceConsent"><input id="chatFinanceConsent" type="checkbox"><span><strong>Personalise with my NEXAFLOW data</strong><br>When enabled, the secure server retrieves a limited summary of your own transactions, budgets and savings and sends it with your question to the AI provider. Off by default. Turn this on only if you want personalised answers.</span></label>
-    <form class="chat-composer" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="1200" placeholder="Message NEXAFLOW AI…" aria-label="Message NEXAFLOW AI"><button type="submit" aria-label="Send message">➤</button></form>
-    <div class="chat-footnote">Your message is sent to the AI provider when secure cloud AI is available. Personal records are included only when you enable the option above. AI can be wrong; never share PINs, CVVs, OTPs, passwords or full card details.</div>
-  </section>
-
-  <dialog class="more-info-dialog" id="moreInfoDialog" aria-labelledby="moreInfoTitle"><div class="more-info-content"><div class="dialog-heading"><div><div class="eyebrow">NEXAFLOW WORKSPACE</div><h2 id="moreInfoTitle">Information</h2></div><button type="button" class="dialog-close" id="closeMoreInfo" aria-label="Close">×</button></div><div id="moreInfoBody" class="more-info-body"></div><div class="dialog-actions"><button type="button" class="primary-button" id="doneMoreInfo">Done</button></div></div></dialog>
+    <div class="chat-quick-prompts" id="chatQuickPrompts"><button data-pr"more-info-content"><div class="dialog-heading"><div><div class="eyebrow">NEXAFLOW WORKSPACE</div><h2 id="moreInfoTitle">Information</h2></div><button type="button" class="dialog-close" id="closeMoreInfo" aria-label="Close">×</button></div><div id="moreInfoBody" class="more-info-body"></div><div class="dialog-actions"><button type="button" class="primary-button" id="doneMoreInfo">Done</button></div></div></dialog>
 
   <dialog class="transaction-dialog" id="renameCategoryDialog" aria-labelledby="renameCategoryTitle">
     <form id="renameCategoryForm">
