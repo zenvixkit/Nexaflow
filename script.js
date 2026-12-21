@@ -531,6 +531,16 @@ render();
     const sendButton=form.querySelector('button[type="submit"]');sendButton.disabled=true;
     const typing=document.createElement("div");typing.className="chat-typing";typing.textContent="NEXAFLOW AI is preparing…";messages.append(typing);messages.scrollTop=messages.scrollHeight;
     try{
+      const appGuideQuestion=/\b(?:qr|scanner|scan|upi|bank account|account aggregator|transaction|save transaction|analytics|chart|weekly analysis|monthly analysis|budget|savings goal|theme|dark mode|light mode|sign in|sign up|login|password reset|profile|dashboard|app feature|how to use nexaflow|how do i use nexaflow|not working|doesn't work|error|failed|stuck)\b/i.test(clean);
+      if(appGuideQuestion&&window.Nexaflow_BRAIN?.getIntent(clean)==="app_help"){
+        const guideHtml=window.Nexaflow_BRAIN.reply(clean,{},history.slice(0,-1));
+        const guideDocument=new DOMParser().parseFromString(String(guideHtml||""),"text/html");
+        const guideText=guideDocument.body.innerText||guideDocument.body.textContent||"";
+        typing.remove();
+        setStatus("NEXAFLOW AI · App guide");
+        addMessage(guideText||"Tell me which NexaFlow feature you need help with.","bot");
+        return;
+      }
       const client=window.finovaSupabase;
       const sessionResult=client?await client.auth.getSession():null;
       const session=sessionResult?.data?.session;
