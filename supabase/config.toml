@@ -14,3 +14,6 @@ verify_jwt = false
 
 [functions.bank-account-aa]
 verify_jwt = true
+
+[functions.demo-bank-verify]
+verify_jwt = true
