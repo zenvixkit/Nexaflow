@@ -285,8 +285,11 @@ dialog.addEventListener("click",event=>{if(event.target===dialog)closeDialog();}
 document.getElementById("transactionForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const form=event.currentTarget;
-  const name=form.elements.name.value.trim();
-  const amount=Number(form.elements.amount.value);
+  const nameInput=form.querySelector("#transactionName");
+  const suggestion=document.getElementById("descriptionSuggestion");
+  const suggestedName=suggestion&&suggestion.value!=="__custom__"?suggestion.value:"";
+  const name=String(nameInput?.value||suggestedName||"").trim();
+  const amount=Number(form.querySelector("#transactionAmount")?.value);
   const type=form.elements.type.value;
   const category=form.elements.category.value;
   const saveButton=form.querySelector('button[type="submit"]');
