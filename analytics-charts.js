@@ -73,11 +73,34 @@
       column.append(bars,label);root.append(column);
     });
   }
+  let previewEnabled=false;
+  function makePreviewTransactions(){
+    const now=new Date(),items=[];
+    for(let offset=5;offset>=0;offset--){
+      const month=new Date(now.getFullYear(),now.getMonth()-offset,1);
+      const incomeDate=new Date(month.getFullYear(),month.getMonth(),5,12);
+      const expenseDate=new Date(month.getFullYear(),month.getMonth(),16,12);
+      items.push({id:"preview-income-"+offset,type:"income",amount:42000+offset*1750,occurredAt:incomeDate.toISOString()});
+      items.push({id:"preview-expense-"+offset,type:"expense",amount:18500+offset*920,occurredAt:expenseDate.toISOString()});
+    }
+    for(let daysAgo=6;daysAgo>=0;daysAgo--){
+      const date=new Date(now);date.setHours(12,0,0,0);date.setDate(date.getDate()-daysAgo);
+      if(daysAgo%2===0)items.push({id:"preview-week-income-"+daysAgo,type:"income",amount:1200+daysAgo*180,occurredAt:date.toISOString()});
+      items.push({id:"preview-week-expense-"+daysAgo,type:"expense",amount:350+daysAgo*95,occurredAt:date.toISOString()});
+    }
+    return items;
+  }
   function render(){
     const data=getData();
-    const transactions=Array.isArray(data.transactions)?data.transactions:[];
+    const accountTransactions=Array.isArray(data.transactions)?data.transactions:[];
+    const transactions=previewEnabled?accountTransactions.concat(makePreviewTransactions()):accountTransactions;
     renderMonthlyChart(transactions);renderWeeklyChart(transactions);
+    const mode=document.getElementById("analyticsDataMode"),button=document.getElementById("analyticsPreviewToggle"),note=document.getElementById("analyticsPreviewNote");
+    if(mode)mode.textContent=previewEnabled?"TEST ACTIVITY + ACCOUNT DATA":"LIVE ACCOUNT DATA";
+    if(button)button.textContent=previewEnabled?"Show live account data":"Preview test activity";
+    if(note)note.hidden=!previewEnabled;
   }
+  document.getElementById("analyticsPreviewToggle")?.addEventListener("click",()=>{previewEnabled=!previewEnabled;render();});
   document.addEventListener("finova:data-loaded",render);
   ["finova:transaction-added","finova:transaction-updated","finova:transaction-deleted"].forEach(name=>document.addEventListener(name,render));
   render();
