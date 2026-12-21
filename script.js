@@ -483,24 +483,8 @@ render();
     history=[];saveHistory();messages.replaceChildren();
     addMessage("Chat history cleared. Your financial records are untouched. What money question can I help with?","bot");
   });
-  async function loadEngine(){
-    if(engine)return engine;
-    if(enginePromise)return enginePromise;
-    enginePromise=(async()=>{
-      if(!navigator.gpu)throw new Error("This browser or device does not support WebGPU.");
-      setStatus("NEXAFLOW AI · Checking device compatibility…");
-      const adapter=await navigator.gpu.requestAdapter();
-      if(!adapter)throw new Error("No compatible graphics adapter was found.");
-      setStatus("NEXAFLOW AI · Loading the on-device fallback model…");
-      const {CreateMLCEngine}=await import("https://esm.run/@mlc-ai/web-llm");
-      engine=await CreateMLCEngine(MODEL_ID,{initProgressCallback:report=>{
-        const pct=Number.isFinite(report?.progress)?Math.round(report.progress*100):null;
-        setStatus("NEXAFLOW AI · "+(pct===null?(report?.text||"Preparing fallback…"):"Preparing fallback "+pct+"%"));
-      }});
-      return engine;
-    })().catch(error=>{enginePromise=null;throw error;});
-    return enginePromise;
-  }
+  // Avoid downloading a large WebGPU model in the browser. Cloud AI is the
+  // primary assistant; the lightweight built-in finance helper is the fast fallback.
   function dateValue(value){
     if(!value)return null;
     const match=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -534,42 +518,31 @@ render();
         message:clean,
         includeFinanceContext:!!consent?.checked,
         history:history.slice(0,-1).slice(-12)
-      }});
+      },signal:AbortSignal.timeout(25000)});
       if(error)throw new Error(data?.error||error.message||"Secure AI service is unavailable.");
       if(data?.error)throw new Error(data.error);
       const reply=String(data?.reply||"").trim();
       if(!reply)throw new Error("The AI service returned an empty answer.");
       typing.remove();setStatus(consent?.checked?"NEXAFLOW AI · Secure cloud assistant · Personal data enabled":"NEXAFLOW AI · Secure cloud assistant · Personal data off");addMessage(reply,"bot");
     }catch(cloudError){
-      console.warn("NEXAFLOW cloud assistant unavailable; trying local compatibility mode:",cloudError);
-      try{
-        const localEngine=await loadEngine();
-        const context=consent?.checked?"\n\nNEXAFLOW FINANCIAL CONTEXT (user permitted local use):\n"+buildFinanceContext():"\n\nPersonal finance context is disabled. Do not imply you have seen account records.";
-        const modelMessages=[{role:"system",content:systemPrompt+context}];
-        history.slice(-12).forEach(item=>modelMessages.push({role:item.who==="user"?"user":"assistant",content:item.text}));
-        const result=await localEngine.chat.completions.create({messages:modelMessages,temperature:0.35,max_tokens:360});
-        const reply=result?.choices?.[0]?.message?.content?.trim();
-        if(!reply)throw new Error("The on-device model returned an empty answer.");
-        typing.remove();setStatus("NEXAFLOW AI · On-device fallback · Messages stay on this device");addMessage(reply,"bot");
-      }catch(localError){
-        typing.remove();
-        if(window.FINOVA_BRAIN?.reply){
-          try{
-            const financeData=consent?.checked?(window.FINOVA_APP?.getData?.()||{}):{};
-            const html=window.FINOVA_BRAIN.reply(clean,financeData,history.slice(0,-1));
-            const parsed=new DOMParser().parseFromString(String(html||""),"text/html");
-            const fallbackText=parsed.body.innerText||parsed.body.textContent||"";
-            setStatus("NEXAFLOW AI · Offline finance compatibility mode");
-            addMessage(fallbackText||"I can help with supported personal-finance questions. Please try rephrasing.","bot");
-          }catch(fallbackError){
-            console.error("NEXAFLOW compatibility assistant:",fallbackError);
-            setStatus("NEXAFLOW AI · Temporarily unavailable");
-            addMessage("I couldn't answer just now. Please try a finance question again.","bot");
-          }
-        }else{
+      console.warn("NEXAFLOW cloud assistant unavailable; using the lightweight local finance helper:",cloudError);
+      typing.remove();
+      if(window.FINOVA_BRAIN?.reply){
+        try{
+          const financeData=consent?.checked?(window.FINOVA_APP?.getData?.()||{}):{};
+          const html=window.FINOVA_BRAIN.reply(clean,financeData,history.slice(0,-1));
+          const parsed=new DOMParser().parseFromString(String(html||""),"text/html");
+          const fallbackText=parsed.body.innerText||parsed.body.textContent||"";
+          setStatus("NEXAFLOW AI · Quick offline mode · Cloud AI reconnecting");
+          addMessage(fallbackText||"I can help with supported personal-finance questions. Please try rephrasing.","bot");
+        }catch(fallbackError){
+          console.error("NEXAFLOW compatibility assistant:",fallbackError);
           setStatus("NEXAFLOW AI · Temporarily unavailable");
-          addMessage("The secure AI service is unavailable and this device cannot run the local fallback. Please try again later.","bot");
+          addMessage("I couldn't answer just now. Please try again in a moment.","bot");
         }
+      }else{
+        setStatus("NEXAFLOW AI · Temporarily unavailable");
+        addMessage("The secure AI service is unavailable right now. Please check your connection and try again.","bot");
       }
     }finally{sending=false;sendButton.disabled=false;input.focus();}
   }
