@@ -289,11 +289,23 @@ document.getElementById("transactionForm").addEventListener("submit",async event
   const amount=Number(form.elements.amount.value);
   const type=form.elements.type.value;
   const category=form.elements.category.value;
-  if(!name||name.length>50||!Number.isFinite(amount)||amount<=0){showToast("Enter a description (up to 50 characters) and a valid amount.");return;}
   const saveButton=form.querySelector('button[type="submit"]');
+  const saveStatus=document.getElementById("transactionSaveStatus");
+  const setSaveStatus=(message,isError=false)=>{
+    if(saveStatus){saveStatus.textContent=message;saveStatus.hidden=!message;saveStatus.classList.toggle("is-error",isError);saveStatus.classList.toggle("is-success",!!message&&!isError);}
+  };
+  if(!name||name.length>50||!Number.isFinite(amount)||amount<=0){
+    setSaveStatus("Enter a description (up to 50 characters) and a valid amount.",true);
+    return;
+  }
   saveButton.disabled=true;
+  const originalLabel=saveButton.textContent;
+  saveButton.textContent=editingTransactionId?"Saving changes…":"Saving…";
+  setSaveStatus("Connecting securely and saving your transaction…");
   try{
+    if(!window.FINOVA_DB)throw new Error("The account database has not finished loading. Refresh the page and sign in again.");
     if(editingTransactionId){
+      if(!window.FINOVA_DB.updateTransaction)throw new Error("Transaction update service is unavailable. Please refresh and try again.");
       await window.FINOVA_DB.updateTransaction(editingTransactionId,{name,category,type,amount});
       await window.FINOVA_DB.refreshAccountData();
       document.dispatchEvent(new CustomEvent("finova:transaction-updated",{detail:{id:editingTransactionId,name,amount,category,type}}));
@@ -301,8 +313,9 @@ document.getElementById("transactionForm").addEventListener("submit",async event
       form.reset();
       showToast("Transaction updated successfully.");
     }else{
-      if(!window.FINOVA_DB?.insertTransaction)throw new Error("Your secure database connection is not ready. Please sign in again.");
+      if(!window.FINOVA_DB.insertTransaction)throw new Error("Transaction save service is unavailable. Please refresh and sign in again.");
       const saved=await window.FINOVA_DB.insertTransaction({name,category,type,amount});
+      if(!saved?.id)throw new Error("The database did not confirm that this transaction was saved. Please refresh your transaction history before trying again.");
       const occurredAt=saved.occurred_at||new Date().toISOString();
       data.transactions.unshift({id:saved.id,name:saved.description||name,category:saved.category||category,type:saved.type||type,amount:Number(saved.amount||amount),date:new Date(occurredAt).toLocaleDateString("en-IN"),occurredAt,icon:type==="income"?"↙":"•"});
       recalculateTotals();
@@ -317,9 +330,13 @@ document.getElementById("transactionForm").addEventListener("submit",async event
       document.dispatchEvent(new CustomEvent("finova:data-changed"));
     }
   }catch(error){
-    console.error("FINOVA transaction save:",error);
-    showToast((editingTransactionId?"Update":"Save")+" failed: "+(error.message||"Please try again."));
-  }finally{saveButton.disabled=false;}
+    console.error("NEXAFLOW transaction save:",error);
+    const message=(error?.message||"Please try again.").replace(/^Save failed:\s*/i,"");
+    setSaveStatus("Save failed: "+message,true);
+  }finally{
+    saveButton.disabled=false;
+    saveButton.textContent=originalLabel;
+  }
 });
 const budgetDialog=document.getElementById("budgetDialog");
 function openBudgetDialog(){
