@@ -2582,3 +2582,107 @@ body.dark-theme .nx-bank-demo-success small{color:#b6d8c0}
 .nx-scan-upload label{margin:0}
 .nx-scan-upload input{max-width:62%;font-size:12px;color:#516b89}
 @media(max-width:520px){.nx-scan-upload{align-items:flex-start;flex-direction:column}.nx-scan-upload input{max-width:100%}}
+
+
+/* NEXAFLOW DARK THEME COMPLETENESS — category manager and remaining light-only panels */
+body.dark-theme #categories.category-manager{
+  background:#171916!important;color:#f3f0e8!important;border-color:#343126!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.2)!important;
+}
+body.dark-theme #categories .card-heading h2,
+body.dark-theme #categories .category-columns h3{color:#f3f0e8!important}
+body.dark-theme #categories>p.muted-copy{color:#a5a294!important}
+body.dark-theme #categories .category-create-form{
+  background:#1d201b!important;border-color:#343126!important;
+}
+body.dark-theme #categories .category-form-field .field-label{color:#c7c1b1!important}
+body.dark-theme #categories .category-form-field .form-field{
+  background:#11130f!important;color:#f3f0e8!important;border-color:#403a2b!important;
+  color-scheme:dark!important;
+}
+body.dark-theme #categories .category-columns>div{
+  background:#1b1d18!important;border-color:#343126!important;
+}
+body.dark-theme #categories .category-row{
+  background:#22241e!important;color:#f3f0e8!important;border-color:#3a3d32!important;
+}
+body.dark-theme #categories .category-row:hover{
+  background:#292b23!important;border-color:#51452e!important;
+}
+body.dark-theme #categories .category-row-actions button{
+  background:#29271f!important;color:#e5ca91!important;border-color:#625337!important;
+}
+body.dark-theme #categories .category-row-actions button:hover{background:#383324!important}
+body.dark-theme #categories .category-row-actions .category-delete{
+  background:#30201f!important;color:#f0aaa4!important;border-color:#70413d!important;
+}
+body.dark-theme #categories .category-row-actions .category-delete:hover{background:#402624!important}
+body.dark-theme #renameCategoryDialog{
+  background:#171916!important;color:#f3f0e8!important;border-color:#51452e!important;
+}
+body.dark-theme #renameCategoryDialog .dialog-heading h2{color:#f3f0e8!important}
+body.dark-theme #renameCategoryDialog .field-label{color:#c7c1b1!important}
+body.dark-theme #renameCategoryDialog .form-field{
+  background:#11130f!important;color:#f3f0e8!important;border-color:#403a2b!important;
+  color-scheme:dark!important;
+}
+body.dark-theme .nx-pay-shortcuts a,
+body.dark-theme .nx-pay-card,
+body.dark-theme .nx-pay-category-card,
+body.dark-theme .nx-pay-home .nx-home-qr,
+body.dark-theme .nx-home-confirm,
+body.dark-theme .nx-demo-panel,
+body.dark-theme .nx-demo-receipt-dialog,
+body.dark-theme .nx-bank-demo-selected{
+  background:#171916!important;color:#f3f0e8!important;border-color:#343126!important;
+}
+body.dark-theme .nx-pay-shortcuts a strong,
+body.dark-theme .nx-pay-card h2,
+body.dark-theme .nx-pay-category-card strong,
+body.dark-theme .nx-demo-heading h2,
+body.dark-theme .nx-demo-history-head h3,
+body.dark-theme .nx-demo-wallet strong,
+body.dark-theme .nx-demo-row>div:first-child strong,
+body.dark-theme .nx-demo-receipt-head h2{color:#f3f0e8!important}
+body.dark-theme .nx-pay-category-card>p,
+body.dark-theme .nx-category-preview small,
+body.dark-theme .nx-demo-heading p,
+body.dark-theme .nx-demo-wallet span,
+body.dark-theme .nx-demo-row>div:first-child span,
+body.dark-theme .nx-demo-footnote,
+body.dark-theme .nx-demo-receipt-line span{color:#a5a294!important}
+body.dark-theme .nx-category-preview{border-color:#343126!important}
+body.dark-theme .nx-category-preview>span:first-child,
+body.dark-theme .nx-shortcut-icon{background:#292b23!important;color:#e5ca91!important}
+body.dark-theme .nx-home-qr{background:#1d201b!important;border-color:#343126!important}
+body.dark-theme .nx-home-qr p{color:#a5a294!important}
+body.dark-theme .nx-home-confirm p,
+body.dark-theme .nx-home-confirm small{color:#c5c1b5!important}
+body.dark-theme .nx-demo-warning{background:#302719!important;border-color:#6c5632!important;color:#f0d39a!important}
+body.dark-theme .nx-demo-wallet>div,
+body.dark-theme .nx-demo-selected,
+body.dark-theme .nx-demo-account-note{background:#1d201b!important;border-color:#343126!important}
+body.dark-theme .nx-demo-field label{color:#c7c1b1!important}
+body.dark-theme .nx-demo-field input,
+body.dark-theme .nx-demo-field select{
+  background:#11130f!important;color:#f3f0e8!important;border-color:#403a2b!important;color-scheme:dark!important;
+}
+body.dark-theme .nx-demo-status{background:#22241e!important;color:#c5c1b5!important}
+body.dark-theme .nx-demo-row{border-color:#343126!important}
+body.dark-theme .nx-demo-reset,
+body.dark-theme .nx-demo-receipt-actions button:last-child{
+  background:#242116!important;color:#e5ca91!important;border-color:#51452e!important;
+}
+body.dark-theme .nx-demo-receipt-line{border-color:#343126!important}
+body.dark-theme .nx-demo-receipt-disclaimer{background:#302719!important;color:#e5ca91!important}
+body.dark-theme .nx-bank-demo-selected{background:#1d201b!important;border-color:#343126!important}
+body.dark-theme .nx-bank-demo-selected span,
+body.dark-theme .nx-bank-demo-selected small{color:#a5a294!important}
+body.dark-theme .nx-bank-demo-selected strong{color:#f3f0e8!important}
+body.dark-theme .nx-scan-camera-label,
+body.dark-theme .nx-scan-upload label{color:#c7c1b1!important}
+body.dark-theme .nx-scan-camera-select{
+  background:#11130f!important;color:#f3f0e8!important;border-color:#403a2b!important;color-scheme:dark!important;
+}
+body.dark-theme .nx-scan-upload{background:#1d201b!important;border-color:#51452e!important}
+body.dark-theme .nx-scan-upload input{color:#c5c1b5!important}
