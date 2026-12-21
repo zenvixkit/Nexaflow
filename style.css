@@ -2992,3 +2992,19 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .chat-typing{background:#fbf6e9!important;border-color:#e8d9b8!important;color:#80632b!important}
 .chat-messages::-webkit-scrollbar-thumb,.chat-quick-prompts::-webkit-scrollbar-thumb{background:#d8c69f!important}
 .chat-panel button:focus-visible,.chat-panel input:focus-visible,.chat-launcher:focus-visible{outline:2px solid #bd9a55!important;outline-offset:3px}
+
+/* Two focused analytics charts: monthly and weekly income vs expenses. */
+.monthly-analysis-chart{margin-top:22px}
+.monthly-chart{height:220px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;padding:14px 2px 0;border-bottom:1px solid var(--line)}
+.monthly-month{height:100%;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:9px}
+.monthly-bars{height:175px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:5px}
+.monthly-bar{width:min(19px,38%);min-height:2px;height:var(--bar-height);border-radius:5px 5px 1px 1px;transition:height .3s ease}
+.monthly-bar.income{background:#43a77b}
+.monthly-bar.expense{background:#d18b58}
+.monthly-month-label{font-size:10px;color:var(--muted);padding-bottom:8px;white-space:nowrap}
+.monthly-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.monthly-total{display:flex;flex-direction:column;gap:5px;padding:11px 12px;border-radius:10px;background:var(--surface-2,var(--surface));font-size:10px;color:var(--muted)}
+.monthly-total strong{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.monthly-total.income strong{color:#32865f}
+.monthly-total.expense strong{color:#bd7447}
+@media(max-width:600px){.monthly-chart{gap:4px}.monthly-bars{gap:2px}.monthly-month-label{font-size:9px}.monthly-total{padding:9px}}
