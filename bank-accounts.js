@@ -63,7 +63,24 @@
       }
       await loadConnections();
     } catch (error) {
-      $("nxBankConsentStatus").textContent = error.message || "Could not start bank linking.";
+      if (approvalWindow && !approvalWindow.closed) approvalWindow.close();
+      const raw = String(error?.message || "");
+      const unavailable = /Failed to send a request to the Edge Function|FunctionsFetchError|Failed to fetch|NetworkError|Load failed/i.test(raw);
+      const message = unavailable
+        ? "NexaFlow's secure bank-link service is not reachable yet. The bank connection cannot start until the bank-account Edge Function is deployed to Supabase. You can still import a bank statement below; no bank account has been linked and no balance has been fetched."
+        : (raw || "Could not start bank linking.");
+      $("nxBankConsentStatus").textContent = message;
+      $("nxBankConsentStatus").dataset.error = "true";
+      const fallback = document.createElement("button");
+      fallback.type = "button";
+      fallback.className = "subtle-button";
+      fallback.textContent = "Import a bank statement instead";
+      fallback.addEventListener("click", () => {
+        $("nxBankConsentDialog").close();
+        $("upi-tracker").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("upiCsvFile")?.click();
+      });
+      $("nxBankConsentStatus").append(document.createElement("br"), fallback);
     } finally { button.disabled = false; }
   }
   const render = () => {
