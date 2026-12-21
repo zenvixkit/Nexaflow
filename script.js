@@ -486,14 +486,24 @@ render();
   launcher.addEventListener("click",()=>panel.classList.contains("open")?shut():open());
   close?.addEventListener("click",shut);
   consent?.addEventListener("change",()=>{
-    addMessage(consent.checked
-      ?"Personal finance context is enabled. Nexaflow's secure server will retrieve a limited summary of your own records and send it to the AI provider to answer personal finance questions."
-      :"Personal finance context is off. I can answer general finance questions, but I won't retrieve your account records.","bot");
+    setStatus(consent.checked
+      ?"NEXAFLOW AI · Personalised data enabled for your next question"
+      :"NEXAFLOW AI · Personal data off");
   });
   clear?.addEventListener("click",()=>{
-    if(!window.confirm("Clear this device's NEXAFLOW chat history? Your financial records will not be changed."))return;
-    history=[];saveHistory();messages.replaceChildren();
-    addMessage("Chat history cleared. Your financial records are untouched. What money question can I help with?","bot");
+    if(!window.confirm("Delete all saved NEXAFLOW AI conversations from this browser? Your financial records will not be changed."))return;
+    try{
+      const keys=[];
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(key&&key.startsWith("nexaflow-chat-history:"))keys.push(key);
+      }
+      keys.forEach(key=>localStorage.removeItem(key));
+    }catch(error){console.warn("Could not clear all local chat history:",error);}
+    history=[];
+    messages.replaceChildren();
+    addMessage("Chat history cleared. Your financial records are untouched. What money question can I help with?","bot",false);
+    setStatus("NEXAFLOW AI · Chat history cleared");
   });
   // Avoid downloading a large WebGPU model in the browser. Cloud AI is the
   // primary assistant; the lightweight built-in finance helper is the fast fallback.
