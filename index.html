@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10110f">
-  <meta name="description" content="FINOVA — Your Wealth. Your Way. A personal finance workspace.">
-  <title>FINOVA — Your Wealth. Your Way.</title>
+  <meta name="description" content="NEXAFLOW — Your Wealth. Your Way. A personal finance workspace.">
+  <title>NEXAFLOW — Your Wealth. Your Way.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
@@ -14,11 +14,11 @@
   <link rel="stylesheet" href="style.css?v=upi-repair-actions-20261217">
 </head>
 <body>
-  <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">F</span> FINOVA<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to FINOVA? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
+  <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">F</span> NEXAFLOW<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to NEXAFLOW? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
   <div class="app-shell" hidden>
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" aria-label="FINOVA home">
-        <span class="brand-mark">F</span><span class="brand-name">FINOVA</span>
+      <a class="brand" href="#overview" aria-label="NEXAFLOW home">
+        <span class="brand-mark">F</span><span class="brand-name">NEXAFLOW</span>
       </a>
       <div class="side-caption">YOUR FINANCES</div>
       <nav class="main-nav" aria-label="Main navigation">
@@ -47,7 +47,7 @@
           <strong>Money, made clearer.</strong>
           <p>Build better habits, one decision at a time.</p>
         </div>
-        <div class="side-user"><div class="avatar small-avatar">F</div><div><strong>FINOVA member</strong><span>Personal workspace</span></div><button class="signout-button" id="signOutButton" type="button">Sign out</button></div>
+        <div class="side-user"><div class="avatar small-avatar">F</div><div><strong>NEXAFLOW member</strong><span>Personal workspace</span></div><button class="signout-button" id="signOutButton" type="button">Sign out</button></div>
       </div>
     </aside>
     <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
@@ -58,8 +58,8 @@
         <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
         <div class="top-actions">
           
-          <div class="notification-wrap"><button class="icon-button notification" id="notificationToggle" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" title="Notifications">🔔<b id="notificationBadge" hidden></b></button><section class="notification-panel" id="notificationPanel" aria-label="Notifications" hidden><div class="notification-panel-head"><div><strong>Notifications</strong><span id="notificationSummary">You're all caught up.</span></div><button type="button" id="markNotificationsRead">Mark all read</button></div><div class="notification-list" id="notificationList"><div class="notification-empty">No notifications yet. FINOVA will let you know when something changes.</div></div><div class="notification-panel-foot">Updates from your FINOVA account</div></section></div>
-          <div class="more-menu-wrap"><button class="icon-button more-menu-toggle" id="moreMenuToggle" type="button" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋮</button><div class="more-menu" id="moreMenu" role="menu" aria-label="More options" hidden><button type="button" role="menuitem" data-more-action="account">👤 <span>Account &amp; profile</span></button><button type="button" role="menuitem" data-more-action="theme">◐ <span>Switch to light mode</span></button><button type="button" role="menuitem" data-more-action="privacy">🔐 <span>Privacy &amp; security</span></button><button type="button" role="menuitem" data-more-action="help">❔ <span>Help &amp; support</span></button><div class="more-menu-divider"></div><button type="button" role="menuitem" data-more-action="signout">↪ <span>Sign out</span></button><button type="button" role="menuitem" data-more-action="exit">× <span>Exit FINOVA</span></button></div></div>
+          <div class="notification-wrap"><button class="icon-button notification" id="notificationToggle" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" title="Notifications">🔔<b id="notificationBadge" hidden></b></button><section class="notification-panel" id="notificationPanel" aria-label="Notifications" hidden><div class="notification-panel-head"><div><strong>Notifications</strong><span id="notificationSummary">You're all caught up.</span></div><button type="button" id="markNotificationsRead">Mark all read</button></div><div class="notification-list" id="notificationList"><div class="notification-empty">No notifications yet. NEXAFLOW will let you know when something changes.</div></div><div class="notification-panel-foot">Updates from your NEXAFLOW account</div></section></div>
+          <div class="more-menu-wrap"><button class="icon-button more-menu-toggle" id="moreMenuToggle" type="button" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋮</button><div class="more-menu" id="moreMenu" role="menu" aria-label="More options" hidden><button type="button" role="menuitem" data-more-action="account">👤 <span>Account &amp; profile</span></button><button type="button" role="menuitem" data-more-action="theme">◐ <span>Switch to light mode</span></button><button type="button" role="menuitem" data-more-action="privacy">🔐 <span>Privacy &amp; security</span></button><button type="button" role="menuitem" data-more-action="help">❔ <span>Help &amp; support</span></button><div class="more-menu-divider"></div><button type="button" role="menuitem" data-more-action="signout">↪ <span>Sign out</span></button><button type="button" role="menuitem" data-more-action="exit">× <span>Exit NEXAFLOW</span></button></div></div>
           <button class="top-profile profile-open" id="profileOpen" type="button" aria-label="Open your profile"><span class="avatar">S</span><span class="profile-label"><strong>Welcome back</strong><span>Your personal finance</span></span></button>
         </div>
       </header>
@@ -128,7 +128,7 @@
             <div class="card-heading"><div><div class="eyebrow">THE FUTURE YOU'RE BUILDING</div><h2>Savings goals</h2></div><span class="goal-tag" id="goalCount">1 active goal</span></div>
             <div class="goal-content"><div class="goal-symbol">⌁</div><div class="goal-main"><div class="goal-title-row"><div><h3 id="goalName">Your first goal</h3><p>One step closer to your next big idea.</p></div><strong id="goalPercent">0%</strong></div><div class="goal-track"><span id="goalProgress" style="width:0%"></span></div><div class="goal-amounts"><span id="goalSaved">₹0 saved</span><span id="goalTarget">Target ₹0</span></div></div></div>
           </section>
-          <section class="insight-card" id="insights"><div class="insight-top"><span class="ai-star">✦</span><span>FINOVA INTELLIGENCE</span><span class="insight-live">PREVIEW</span></div><h2>A little more insight.<br><em>A lot more confidence.</em></h2><p>Explore an insight based on the transactions in your account.</p><div class="insight-result" id="insightResult">Add transactions to see insights based on your recorded finances.</div><button class="insight-button" id="askAI">Generate insight <span>↗</span></button></section>
+          <section class="insight-card" id="insights"><div class="insight-top"><span class="ai-star">✦</span><span>NEXAFLOW INTELLIGENCE</span><span class="insight-live">PREVIEW</span></div><h2>A little more insight.<br><em>A lot more confidence.</em></h2><p>Explore an insight based on the transactions in your account.</p><div class="insight-result" id="insightResult">Add transactions to see insights based on your recorded finances.</div><button class="insight-button" id="askAI">Generate insight <span>↗</span></button></section>
         </div>
 
 
@@ -191,9 +191,9 @@
               <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Repeated payments</h4><p>People you paid more than once</p></div></div><div id="upiRepeatPeople" class="upi-repeat-list"><p>Repeated recipients will appear here.</p></div></section>
               <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Repeated incoming payments</h4><p>People who sent you money more than once</p></div></div><div id="upiRepeatSenders" class="upi-repeat-list"><p>Repeated senders will appear here.</p></div></section>
             </div>
-            <p class="upi-analytics-note" id="upiAnalyticsNote">Analytics are calculated from transactions saved in your signed-in FINOVA account. Recipient names are inferred from statement descriptions, so check ambiguous labels.</p>
+            <p class="upi-analytics-note" id="upiAnalyticsNote">Analytics are calculated from transactions saved in your signed-in NEXAFLOW account. Recipient names are inferred from statement descriptions, so check ambiguous labels.</p>
           </div>
-          <p class="upi-privacy">Security: never upload a statement containing full account numbers, card numbers, PINs, CVVs or passwords. FINOVA only needs date, description, debit/credit and amount.</p>
+          <p class="upi-privacy">Security: never upload a statement containing full account numbers, card numbers, PINs, CVVs or passwords. NEXAFLOW only needs date, description, debit/credit and amount.</p>
         </section>
 
         <section class="section-block ai-money-lab" id="ai-money-lab">
@@ -206,8 +206,8 @@
           </div>
         </section>
 
-        <footer class="footer"><a class="footer-brand" href="#overview">FINOVA<span>.</span></a><span>Your Wealth. Your Way.</span><span>Secure account · User-entered data</span></footer>
-        <p class="disclaimer">FINOVA stores transactions you enter in your private Supabase account. It does not connect to bank accounts or fetch live card offers. Planning tools use transparent calculations and are educational, not financial advice.</p>
+        <footer class="footer"><a class="footer-brand" href="#overview">NEXAFLOW<span>.</span></a><span>Your Wealth. Your Way.</span><span>Secure account · User-entered data</span></footer>
+        <p class="disclaimer">NEXAFLOW stores transactions you enter in your private Supabase account. It does not connect to bank accounts or fetch live card offers. Planning tools use transparent calculations and are educational, not financial advice.</p>
       </div>
     </main>
   </div>
@@ -258,18 +258,18 @@
     </form>
   </dialog>
 
-  <button class="chat-launcher" id="chatLauncher" aria-label="Open FINOVA AI assistant"><span class="chat-launcher-spark">✦</span><span class="chat-launcher-label">Ask FINOVA AI</span><span class="chat-launcher-dot"></span></button>
-  <section class="chat-panel" id="chatPanel" aria-label="FINOVA AI assistant" aria-hidden="true">
-    <header class="chat-header"><div class="chat-avatar">F<span>✦</span></div><div class="chat-heading"><strong>FINOVA AI</strong><span><i></i> Personal finance assistant · English</span></div><button id="chatClear" class="chat-clear" type="button" aria-label="Clear chat history" title="Clear chat history">↺</button><button id="chatClose" class="chat-close" aria-label="Close assistant">×</button></header>
-    <div class="chat-trust-note">FINOVA AI · FREE ON-DEVICE MODEL · Your messages stay in this browser</div>
-    <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message bot-message"><div class="message-avatar">F</div><div class="message-bubble"><strong>Hey! I'm FINOVA.</strong><p>I'm your personal finance assistant. Ask about your spending, income, budgets, savings goals or money management. I always reply in English.</p></div></div></div>
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open NEXAFLOW AI assistant"><span class="chat-launcher-spark">✦</span><span class="chat-launcher-label">Ask NEXAFLOW AI</span><span class="chat-launcher-dot"></span></button>
+  <section class="chat-panel" id="chatPanel" aria-label="NEXAFLOW AI assistant" aria-hidden="true">
+    <header class="chat-header"><div class="chat-avatar">F<span>✦</span></div><div class="chat-heading"><strong>NEXAFLOW AI</strong><span><i></i> Personal finance assistant · English</span></div><button id="chatClear" class="chat-clear" type="button" aria-label="Clear chat history" title="Clear chat history">↺</button><button id="chatClose" class="chat-close" aria-label="Close assistant">×</button></header>
+    <div class="chat-trust-note">NEXAFLOW AI · FREE ON-DEVICE MODEL · Your messages stay in this browser</div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message bot-message"><div class="message-avatar">F</div><div class="message-bubble"><strong>Hey! I'm NEXAFLOW.</strong><p>I'm your personal finance assistant. Ask about your spending, income, budgets, savings goals or money management. I always reply in English.</p></div></div></div>
     <div class="chat-quick-prompts" id="chatQuickPrompts"><button data-prompt="Show my financial summary">My summary</button><button data-prompt="How much did I earn and spend this month?">Income &amp; spending</button><button data-prompt="Where does most of my money go?">Top spending</button><button data-prompt="Compare this month with last month">Month comparison</button><button data-prompt="Explain compound interest with an example">Learn finance</button><button data-prompt="Give me three practical ways to save money">Saving tips</button></div>
-    <label class="chat-ai-consent" for="chatFinanceConsent"><input id="chatFinanceConsent" type="checkbox"><span><strong>Personalise with my FINOVA data</strong><br>When enabled, a limited summary of your FINOVA transactions, budgets and savings is processed by the AI model on this device only. It is not sent to an AI provider. Off by default.</span></label>
-    <form class="chat-composer" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="1200" placeholder="Message FINOVA AI…" aria-label="Message FINOVA AI"><button type="submit" aria-label="Send message">➤</button></form>
+    <label class="chat-ai-consent" for="chatFinanceConsent"><input id="chatFinanceConsent" type="checkbox"><span><strong>Personalise with my NEXAFLOW data</strong><br>When enabled, a limited summary of your NEXAFLOW transactions, budgets and savings is processed by the AI model on this device only. It is not sent to an AI provider. Off by default.</span></label>
+    <form class="chat-composer" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="1200" placeholder="Message NEXAFLOW AI…" aria-label="Message NEXAFLOW AI"><button type="submit" aria-label="Send message">➤</button></form>
     <div class="chat-footnote">AI-generated answers can be wrong. Never share PINs, CVVs, OTPs, passwords or full card details.</div>
   </section>
 
-  <dialog class="more-info-dialog" id="moreInfoDialog" aria-labelledby="moreInfoTitle"><div class="more-info-content"><div class="dialog-heading"><div><div class="eyebrow">FINOVA WORKSPACE</div><h2 id="moreInfoTitle">Information</h2></div><button type="button" class="dialog-close" id="closeMoreInfo" aria-label="Close">×</button></div><div id="moreInfoBody" class="more-info-body"></div><div class="dialog-actions"><button type="button" class="primary-button" id="doneMoreInfo">Done</button></div></div></dialog>
+  <dialog class="more-info-dialog" id="moreInfoDialog" aria-labelledby="moreInfoTitle"><div class="more-info-content"><div class="dialog-heading"><div><div class="eyebrow">NEXAFLOW WORKSPACE</div><h2 id="moreInfoTitle">Information</h2></div><button type="button" class="dialog-close" id="closeMoreInfo" aria-label="Close">×</button></div><div id="moreInfoBody" class="more-info-body"></div><div class="dialog-actions"><button type="button" class="primary-button" id="doneMoreInfo">Done</button></div></div></dialog>
 
   <dialog class="transaction-dialog" id="renameCategoryDialog" aria-labelledby="renameCategoryTitle">
     <form id="renameCategoryForm">
@@ -279,9 +279,9 @@
       <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelRenameCategory" onclick="document.getElementById('renameCategoryDialog').close()">Cancel</button><button class="primary-button" type="submit">Save changes</button></div>
     </form>
   </dialog>
-  <dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitTitle"><div class="exit-dialog-content"><span class="eyebrow">FINOVA SESSION</span><h2 id="exitTitle">Do you want to exit?</h2><p>Your saved account data will remain safe. You can choose to stay in FINOVA or exit this app window.</p><div class="exit-dialog-actions"><button type="button" class="cancel-button" id="skipExit">Skip</button><button type="button" class="exit-confirm-button" id="confirmExit">Exit</button></div><p class="exit-dialog-note" id="exitNote" role="status" aria-live="polite"></p></div></dialog>
+  <dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitTitle"><div class="exit-dialog-content"><span class="eyebrow">NEXAFLOW SESSION</span><h2 id="exitTitle">Do you want to exit?</h2><p>Your saved account data will remain safe. You can choose to stay in NEXAFLOW or exit this app window.</p><div class="exit-dialog-actions"><button type="button" class="cancel-button" id="skipExit">Skip</button><button type="button" class="exit-confirm-button" id="confirmExit">Exit</button></div><p class="exit-dialog-note" id="exitNote" role="status" aria-live="polite"></p></div></dialog>
   <dialog class="transaction-dialog profile-dialog" id="profileDialog" aria-labelledby="profileDialogTitle">
- <div class="dialog-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h2 id="profileDialogTitle">Complete your profile</h2><p class="profile-intro">Add your personal and contact details. Your preferred name appears around FINOVA.</p></div><button class="dialog-close" id="profileClose" type="button" aria-label="Close profile">×</button></div>
+ <div class="dialog-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h2 id="profileDialogTitle">Complete your profile</h2><p class="profile-intro">Add your personal and contact details. Your preferred name appears around NEXAFLOW.</p></div><button class="dialog-close" id="profileClose" type="button" aria-label="Close profile">×</button></div>
  <form id="profileForm">
   <section class="profile-section"><h3>Personal information</h3><p>Tell us how to identify and address you.</p>
    <div class="profile-photo-row"><div id="profilePhotoPreview" class="profile-photo-preview" role="img" aria-label="Profile picture preview">F</div><div><strong>Profile picture</strong><small>Choose a clear photo. It is saved in this browser on this device.</small><label class="profile-photo-upload" for="profilePhotoInput">Upload picture</label><input id="profilePhotoInput" type="file" accept="image/*" hidden><button id="profilePhotoRemove" class="profile-photo-remove" type="button">Remove picture</button></div></div>
@@ -308,17 +308,17 @@
  </form>
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="finova-brain.js?v=finova-fallback-20261217b"></script>
-  <script src="script.js?v=finova-xss-hardening-20261217b"></script>
+  <script src="nexaflow-brain.js?v=nexaflow-fallback-20261217b"></script>
+  <script src="script.js?v=nexaflow-xss-hardening-20261217b"></script>
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>if(window.supabase && window.FINOVA_CONFIG && window.FINOVA_CONFIG.supabaseUrl && !window.FINOVA_CONFIG.supabaseUrl.includes("YOUR_PROJECT_REF")) window.finovaSupabase=window.supabase.createClient(window.FINOVA_CONFIG.supabaseUrl,window.FINOVA_CONFIG.supabaseAnonKey);</script>
+  <script>if(window.supabase && window.NEXAFLOW_CONFIG && window.NEXAFLOW_CONFIG.supabaseUrl && !window.NEXAFLOW_CONFIG.supabaseUrl.includes("YOUR_PROJECT_REF")) window.nexaflowSupabase=window.supabase.createClient(window.NEXAFLOW_CONFIG.supabaseUrl,window.NEXAFLOW_CONFIG.supabaseAnonKey);</script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <script src="auth.js?v=upi-analytics-payee-extract-20261217"></script>
   <script src="upi-tracker.js?v=upi-importer-audit-20261219"></script>
   <script src="upi-payments.js?v=1"></script>
-  <script src="exit.js?v=finova-password-mask-20261217"></script>
+  <script src="exit.js?v=nexaflow-password-mask-20261217"></script>
 </body>
 </html>
