@@ -598,123 +598,99 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
  track();forecast();saveTips();
 })();
 
-/* FINOVA top-right options menu — reliable direct button handlers */
+/* FINOVA top-right options menu — accessible, fully wired actions */
 (function initMoreOptions(){
-  const toggle=document.getElementById("moreMenuToggle");
-  const menu=document.getElementById("moreMenu");
-  const info=document.getElementById("moreInfoDialog");
-  const title=document.getElementById("moreInfoTitle");
-  const body=document.getElementById("moreInfoBody");
-  if(!toggle||!menu)return;
-
-  function closeMenu(){
-    menu.hidden=true;
-    toggle.setAttribute("aria-expanded","false");
-  }
-  function openInfo(heading,content){
-    if(!info||!title||!body){window.alert(content);return;}
-    title.textContent=heading;
-    body.textContent=content;
-    try{
-      if(typeof info.showModal==="function") info.showModal();
-      else info.setAttribute("open","");
-    }catch(error){
-      console.error("FINOVA information dialog:",error);
-      window.alert(content);
+ "use strict";
+ const wrap=document.querySelector(".more-menu-wrap");
+ const toggle=document.getElementById("moreMenuToggle");
+ const menu=document.getElementById("moreMenu");
+ const info=document.getElementById("moreInfoDialog");
+ const title=document.getElementById("moreInfoTitle");
+ const body=document.getElementById("moreInfoBody");
+ if(!wrap||!toggle||!menu)return;
+ const items=()=>Array.from(menu.querySelectorAll('[role="menuitem"]:not([disabled])'));
+ function closeMenu(returnFocus=false){
+  menu.hidden=true;
+  toggle.setAttribute("aria-expanded","false");
+  if(returnFocus)toggle.focus();
+ }
+ function openMenu(){
+  menu.hidden=false;
+  toggle.setAttribute("aria-expanded","true");
+  items()[0]?.focus();
+ }
+ function openInfo(heading,content){
+  if(!info||!title||!body){window.alert(content);return;}
+  title.textContent=heading;
+  body.textContent=content;
+  if(typeof info.showModal==="function")info.showModal();
+  else info.setAttribute("open","");
+ }
+ function feedback(message){
+  const toast=document.getElementById("toast");
+  if(!toast){window.alert(message);return;}
+  toast.textContent=message;toast.classList.add("show");
+  clearTimeout(feedback.timer);
+  feedback.timer=setTimeout(()=>toast.classList.remove("show"),2800);
+ }
+ toggle.addEventListener("click",event=>{
+  event.preventDefault();event.stopPropagation();
+  if(menu.hidden)openMenu();else closeMenu();
+ });
+ document.addEventListener("click",event=>{if(!wrap.contains(event.target))closeMenu();});
+ document.addEventListener("keydown",event=>{
+  if(menu.hidden)return;
+  const all=items(),index=all.indexOf(document.activeElement);
+  if(event.key==="Escape"){event.preventDefault();closeMenu(true);}
+  else if(event.key==="ArrowDown"){event.preventDefault();all[(index+1+all.length)%all.length]?.focus();}
+  else if(event.key==="ArrowUp"){event.preventDefault();all[(index-1+all.length)%all.length]?.focus();}
+  else if(event.key==="Home"){event.preventDefault();all[0]?.focus();}
+  else if(event.key==="End"){event.preventDefault();all[all.length-1]?.focus();}
+ });
+ menu.querySelectorAll("[data-more-action]").forEach(button=>{
+  button.addEventListener("click",async event=>{
+   event.preventDefault();event.stopPropagation();
+   const action=button.dataset.moreAction;
+   closeMenu();
+   try{
+    if(action==="account"){
+     const profile=document.getElementById("profileOpen");
+     if(profile){profile.click();return;}
+     let email="No account email is currently available.";
+     const client=window.finovaSupabase;
+     if(client){const result=await client.auth.getUser();if(result.data?.user?.email)email=result.data.user.email;}
+     openInfo("Account & profile",email+"\n\nYour account is managed securely through Supabase authentication.");
+    }else if(action==="theme"){
+     window.dispatchEvent(new CustomEvent("nexaflow:cycle-theme"));
+    }else if(action==="privacy"){
+     openInfo("Privacy & security","Your account is protected by Supabase authentication. Never share your password, UPI PIN, OTP, CVV or banking credentials. NexaFlow does not ask for your UPI PIN. Payment authorisation happens in your UPI app or payment provider.");
+    }else if(action==="help"){
+     openInfo("Help & support","Use the navigation to open your payments, transactions, budgets, savings goals and insights. For account access, check your registered email and Supabase sign-in. For payment issues, verify the status in your UPI app or payment provider before recording a transaction.");
+    }else if(action==="signout"){
+     const signOut=document.getElementById("signOutButton");
+     if(signOut){signOut.click();return;}
+     const client=window.finovaSupabase;
+     if(!client)throw new Error("Authentication is not ready. Refresh and try again.");
+     const result=await client.auth.signOut();
+     if(result.error)throw result.error;
+     window.location.reload();
+    }else if(action==="exit"){
+     const exitButton=document.getElementById("appExitButton");
+     if(exitButton){exitButton.click();return;}
+     const exitDialog=document.getElementById("exitDialog");
+     if(exitDialog){
+      const note=document.getElementById("exitNote");if(note)note.textContent="";
+      if(typeof exitDialog.showModal==="function")exitDialog.showModal();else exitDialog.setAttribute("open","");
+     }else openInfo("Exit NEXAFLOW","You can close this browser tab using its close button.");
     }
-  }
-  function applyTheme(light,announce=false){
-    document.body.classList.toggle("light-theme",light);
-    try{localStorage.setItem("finova-theme",light?"light":"dark");}catch(error){}
-    const label=menu.querySelector('[data-more-action="theme"] span');
-    if(label)label.textContent=light?"Switch to dark mode":"Switch to light mode";
-    const themeToggle=document.getElementById("themeToggle");
-    if(themeToggle){
-      themeToggle.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
-      themeToggle.setAttribute("title",light?"Switch to dark mode":"Switch to light mode");
-      const icon=themeToggle.querySelector("span");
-      if(icon)icon.textContent=light?"☾":"☀";
-    }
-    if(announce)feedback(light?"Day mode enabled.":"Night mode enabled.");
-  }
-  function feedback(message){
-    const toast=document.getElementById("toast");
-    if(!toast)return;
-    toast.textContent=message;
-    toast.classList.add("show");
-    clearTimeout(feedback.timer);
-    feedback.timer=setTimeout(()=>toast.classList.remove("show"),3000);
-  }
-
-  toggle.addEventListener("click",event=>{
-    event.preventDefault();
-    event.stopPropagation();
-    const opening=menu.hidden;
-    menu.hidden=!opening;
-    toggle.setAttribute("aria-expanded",String(opening));
+   }catch(error){
+    console.error("NEXAFLOW menu action failed:",error);
+    feedback(error?.message||"This option could not be opened. Please try again.");
+   }
   });
-  document.addEventListener("click",event=>{
-    if(!event.target.closest(".more-menu-wrap"))closeMenu();
-  });
-  document.addEventListener("keydown",event=>{
-    if(event.key==="Escape")closeMenu();
-  });
-
-  menu.querySelectorAll("[data-more-action]").forEach(button=>{
-    button.addEventListener("click",async event=>{
-      event.preventDefault();
-      event.stopPropagation();
-      const action=button.dataset.moreAction;
-      closeMenu();
-      try{
-        if(action==="account"){
-          let email="No account email is currently available.";
-          const client=window.finovaSupabase;
-          if(client){
-            const result=await client.auth.getUser();
-            if(result.data?.user?.email)email=result.data.user.email;
-          }
-          openInfo("Account & profile",email+"\n\nYour account is managed securely through Supabase authentication.");
-        }else if(action==="theme"){
-          window.dispatchEvent(new CustomEvent("nexaflow:cycle-theme"));
-        }else if(action==="privacy"){
-          openInfo("Privacy & security","FINOVA uses Supabase authentication for account access. Keep your password and verification codes private. Never enter your card PIN, CVV, OTP or banking password into the assistant. This prototype does not connect directly to bank accounts.");
-        }else if(action==="help"){
-          openInfo("Help & support","Use the left navigation to open Dashboard, Transactions, Budgets, Savings goals and AI Money Lab. Use Add transaction to record money activity. For sign-in problems, check your registered email and Supabase authentication settings.");
-        }else if(action==="signout"){
-          const signOut=document.getElementById("signOutButton");
-          if(signOut)signOut.click();
-          else if(window.finovaSupabase){
-            const result=await window.finovaSupabase.auth.signOut();
-            if(result.error)throw result.error;
-            window.location.reload();
-          }else throw new Error("Authentication is not ready. Please refresh and try again.");
-        }else if(action==="exit"){
-          const exitButton=document.getElementById("appExitButton");
-          if(exitButton)exitButton.click();
-          else{
-            const exitDialog=document.getElementById("exitDialog");
-            if(exitDialog){
-              const note=document.getElementById("exitNote");
-              if(note)note.textContent="";
-              if(typeof exitDialog.showModal==="function")exitDialog.showModal();
-              else exitDialog.setAttribute("open","");
-            }else openInfo("Exit FINOVA","You can close this browser tab using its close button.");
-          }
-        }
-      }catch(error){
-        console.error("FINOVA menu action failed:",error);
-        feedback(error.message||"This option could not be opened. Please try again.");
-      }
-    });
-  });
-
-  function closeInfo(){
-    if(!info)return;
-    if(typeof info.close==="function"&&info.open)info.close();
-    else info.removeAttribute("open");
-  }
-  document.getElementById("closeMoreInfo")?.addEventListener("click",closeInfo);
-  document.getElementById("doneMoreInfo")?.addEventListener("click",closeInfo);
-  info?.addEventListener("click",event=>{if(event.target===info)closeInfo();});
+ });
+ function closeInfo(){if(!info)return;if(typeof info.close==="function"&&info.open)info.close();else info.removeAttribute("open");}
+ document.getElementById("closeMoreInfo")?.addEventListener("click",closeInfo);
+ document.getElementById("doneMoreInfo")?.addEventListener("click",closeInfo);
+ info?.addEventListener("click",event=>{if(event.target===info)closeInfo();});
 })();
