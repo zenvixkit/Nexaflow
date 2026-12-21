@@ -53,7 +53,7 @@
       mobileNumber: $("nxTopBankMobile").value.replace(/\D/g, "")
     };
     if (!payload.accountHolderName || !/^\d{8,20}$/.test(payload.accountNumber) || !/^\d{10}$/.test(payload.mobileNumber)) {
-      say("Enter the account holder name, an 8–20 digit account number and a 10-digit registered mobile number.", true);
+      say("Enter a valid account holder name, an 8–20 digit account number and a 10-digit registered mobile number.", true);
       return;
     }
     const submit = $("nxTopBankMobileContinue");
@@ -72,7 +72,7 @@
         $("nxBankDemoSetup").hidden = false;
         $("nxBankDemoVerified").hidden = true;
         $("nxBankDemoBalance").hidden = true;
-        say("Details Not Found. Check the bank, account-holder name, dummy account number and dummy mobile number.", true);
+        say("Account details not found. Check the bank, account-holder name, account number and registered mobile number.", true);
         return;
       }
       current = data;
@@ -85,7 +85,10 @@
       $("nxBankDemoVerified").hidden = false;
       say("Verification Successful. Matching account record found.");
     } catch (error) {
-      say(error?.message || "Unable to verify account details. Please try again.", true);
+      const networkFailure = /failed to send a request|fetch failed|edge function.*(not found|unavailable)/i.test(error?.message || "");
+      say(networkFailure
+        ? "Bank verification service is not yet available. Backend deployment must be completed before account verification can proceed."
+        : (error?.message || "Unable to verify account details. Please try again."), true);
     } finally {
       submit.disabled = false;
       submit.textContent = "Verify & Continue";
