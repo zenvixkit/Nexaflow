@@ -3008,3 +3008,15 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .monthly-total.income strong{color:#32865f}
 .monthly-total.expense strong{color:#bd7447}
 @media(max-width:600px){.monthly-chart{gap:4px}.monthly-bars{gap:2px}.monthly-month-label{font-size:9px}.monthly-total{padding:9px}}
+
+
+/* Analytics line-chart styling */
+.analytics-line-svg{display:block;width:100%;height:auto;overflow:visible;margin-top:12px;color:var(--muted)}
+.analytics-gridline{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+.analytics-axis-label{fill:var(--muted);font-size:11px;font-family:inherit}
+.analytics-trend-line{stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.analytics-trend-line.income{stroke:#43a77b}
+.analytics-trend-line.expense{stroke:#d18b58}
+.analytics-trend-point{stroke:var(--surface);stroke-width:2;vector-effect:non-scaling-stroke;cursor:help}
+.analytics-trend-point.income{fill:#43a77b}
+.analytics-trend-point.expense{fill:#d18b58}
