@@ -165,7 +165,7 @@ function renderCategoryManagement(){
     });
   });
 }
-function render(){renderMetrics();renderTransactions();renderBudgets();renderGoal();renderCategoryControls();}
+function render(){renderMetrics();renderTransactions();renderBudgets();renderCategoryControls();}
 function showToast(message){
   const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
   clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600);
