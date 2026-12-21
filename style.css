@@ -2503,3 +2503,29 @@ body.dark-theme .nx-bank-dialog .form-field{
 .nx-demo-receipt-dialog{width:min(430px,calc(100% - 28px));border:1px solid var(--nx-line,#343126);border-radius:14px;background:var(--panel,#171916);color:var(--text-primary,#f3f0e8);padding:20px;box-shadow:0 25px 90px #000b}.nx-demo-receipt-dialog::backdrop{background:#050604bb;backdrop-filter:blur(4px)}.nx-demo-receipt-head{display:flex;justify-content:space-between;align-items:flex-start}.nx-demo-receipt-head h2{font:700 18px var(--display);margin:6px 0 17px}.nx-demo-receipt-head button{border:0;background:transparent;color:inherit;font-size:22px}.nx-demo-receipt-status{text-align:center;font-size:9px;font-weight:900;letter-spacing:1px;padding:10px;border-radius:7px;background:#253b2d;color:#9be0b2}.nx-demo-receipt-status.failed{background:#452a2a;color:#f0aaa4}.nx-demo-receipt-amount{text-align:center;font:800 29px var(--display);margin:15px 0}.nx-demo-receipt-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--nx-line,#343126);font-size:9px}.nx-demo-receipt-line span{color:var(--muted)}.nx-demo-receipt-line strong{text-align:right;overflow-wrap:anywhere}.nx-demo-receipt-disclaimer{padding:10px;background:rgba(190,140,55,.12);border-radius:7px;color:#d9bd83;font-size:8px;line-height:1.5}.nx-demo-receipt-actions{display:flex;gap:9px;margin-top:15px}.nx-demo-receipt-actions button:first-child{background:var(--gold,#c9a45e);color:#171710}.nx-demo-receipt-actions button:last-child{border-color:var(--nx-line,#343126);background:transparent;color:inherit}
 @media(max-width:560px){.nx-demo-panel{padding:15px}.nx-demo-heading{display:block}.nx-demo-ribbon{display:inline-block;margin-top:12px}.nx-demo-form{grid-template-columns:1fr}.nx-demo-actions{grid-column:auto;flex-direction:column}.nx-demo-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.nx-demo-receipt-link{grid-column:2}.nx-demo-wallet strong{font-size:19px}}
 @media print{body *{visibility:hidden!important}.nx-demo-receipt-dialog,.nx-demo-receipt-dialog *{visibility:visible!important}.nx-demo-receipt-dialog{position:absolute;inset:0;margin:0;box-shadow:none}}
+
+
+/* City Union Bank connection demo flow */
+.nx-bank-demo-dialog{max-width:510px}
+.nx-bank-demo-dialog .field-label{display:block;margin:14px 0 7px}
+.nx-bank-demo-dialog select.form-field{height:46px;width:100%;padding:0 12px;border:1px solid #d9dce3;border-radius:9px;background:#fff;color:#242833;font:inherit}
+.nx-bank-demo-success{display:flex;align-items:center;gap:12px;padding:16px;margin:16px 0;border:1px solid #a8d9b7;border-radius:12px;background:#effaf2;color:#176b36}
+.nx-bank-demo-success>span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#d4f1dc;font-size:22px;font-weight:800}
+.nx-bank-demo-success strong,.nx-bank-demo-success small{display:block}
+.nx-bank-demo-success small{margin-top:4px;color:#4b7358;font-size:11px;line-height:1.5}
+.nx-bank-demo-selected{padding:15px;border:1px solid var(--nx-line,#e4e6eb);border-radius:10px;margin:12px 0 16px}
+.nx-bank-demo-selected span,.nx-bank-demo-selected strong,.nx-bank-demo-selected small{display:block}
+.nx-bank-demo-selected span{font-size:10px;color:var(--muted)}
+.nx-bank-demo-selected strong{margin:6px 0;font-size:17px}
+.nx-bank-demo-selected small{font-size:11px;color:var(--muted)}
+.nx-bank-demo-check{width:100%;min-height:46px}
+.nx-bank-demo-balance-card{padding:22px 18px;text-align:center;border-radius:13px;background:linear-gradient(135deg,#142b22,#1f4936);color:#fff;margin:14px 0}
+.nx-bank-demo-balance-card span,.nx-bank-demo-balance-card strong,.nx-bank-demo-balance-card small{display:block}
+.nx-bank-demo-balance-card span{font-size:9px;letter-spacing:1.2px;color:#b5d8c3}
+.nx-bank-demo-balance-card strong{font-size:31px;margin:10px 0}
+.nx-bank-demo-balance-card small{font-size:10px;color:#c8dfd0}
+.nx-bank-demo-disclaimer{font-size:10px;line-height:1.6;color:var(--muted);padding:11px;border:1px dashed #b18b4c;border-radius:8px}
+body.dark-theme .nx-bank-demo-dialog select.form-field{background:#111216;color:#f3f4f7;border-color:#363943}
+body.dark-theme .nx-bank-demo-success{background:#1b3024;border-color:#315b40;color:#9be0b2}
+body.dark-theme .nx-bank-demo-success>span{background:#254b33}
+body.dark-theme .nx-bank-demo-success small{color:#b6d8c0}
