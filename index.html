@@ -223,7 +223,7 @@
   </div>
 
   <dialog class="transaction-dialog" id="transactionDialog">
-    <form id="transactionForm" method="dialog">
+    <form id="transactionForm" method="post" novalidate>
       <div class="dialog-heading"><div><div class="eyebrow">RECORD A MONEY MOVE</div><h2>Add transaction</h2></div><button type="button" class="dialog-close" id="closeDialog" aria-label="Close">×</button></div>
       <label class="field-label" for="transactionName">Description</label>
       <div class="description-picker"><label class="description-picker-label" for="descriptionSuggestion">Quick suggestions <span>(optional)</span></label><select class="form-field" id="descriptionSuggestion" aria-label="Choose a suggested transaction description"><option value="">Choose a description…</option><optgroup label="Food & groceries"><option>Groceries</option><option>Vegetables</option><option>Fruits</option><option>Supermarket</option><option>Restaurant</option><option>Food delivery</option><option>Coffee / snacks</option></optgroup><optgroup label="Travel & transport"><option>Fuel</option><option>Bus fare</option><option>Train ticket</option><option>Taxi / cab</option><option>Auto fare</option><option>Parking</option></optgroup><optgroup label="Home & bills"><option>House rent</option><option>Electricity bill</option><option>Water bill</option><option>Internet bill</option><option>Mobile recharge</option><option>Gas bill</option></optgroup><optgroup label="Shopping & lifestyle"><option>Clothing</option><option>Shopping</option><option>Entertainment</option><option>Movie tickets</option><option>Subscription</option><option>Personal care</option></optgroup><optgroup label="Health & education"><option>Medicines</option><option>Doctor / hospital</option><option>Books</option><option>College fees</option><option>Course fee</option></optgroup><optgroup label="Income"><option>Monthly salary</option><option>Freelance payment</option><option>Business income</option><option>Bonus</option><option>Gift received</option></optgroup><option value="__custom__">＋ Enter my own description</option></select></div>
@@ -319,7 +319,7 @@
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="finova-brain.js?v=nexaflow-v11-20261221"></script>
-  <script src="script.js?v=final-menu-cleanup-20261221"></script>
+  <script src="script.js?v=transaction-submit-fix-20261221"></script>
   <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
