@@ -76,22 +76,37 @@
         </div>
         <section class="nx-demo-panel" id="nxDemoPayments" aria-labelledby="nxDemoTitle">
           <div class="nx-demo-heading">
-            <div><span class="nx-pay-kicker">COLLEGE EVENT · SANDBOX</span><h2 id="nxDemoTitle">Try a demo transaction</h2><p>Practice a payment flow with a test wallet, sample results and printable receipts.</p></div>
+            <div><span class="nx-pay-kicker">P2P TRANSFERS · SANDBOX</span><h2 id="nxDemoTitle">Try a P2P demo transfer</h2><p>Test a two-sided transfer between sample NexaFlow users, with balances and receipts.</p></div>
             <span class="nx-demo-ribbon">SIMULATION ONLY</span>
           </div>
           <div class="nx-demo-warning"><strong>Demo environment</strong><span>No bank account or UPI network is connected. This does not transfer real money.</span></div>
           <div class="nx-demo-wallet">
-            <div><span>Available test balance</span><strong id="nxDemoBalance">₹10,000.00</strong></div>
-            <div><span>Demo transactions</span><strong id="nxDemoCount">0</strong></div>
+            <div><span>Available demo balance</span><strong id="nxDemoBalance">₹10,000.00</strong></div>
+            <div><span>Your demo transactions</span><strong id="nxDemoCount">0</strong></div>
           </div>
-          <form class="nx-demo-form" id="nxDemoPayForm">
-            <div class="nx-demo-field"><label for="nxDemoPayee">Recipient name</label><input id="nxDemoPayee" maxlength="60" placeholder="e.g. Arjun Kumar" required></div>
+          <div class="nx-demo-form" id="nxDemoPayForm">
+            <div class="nx-demo-field"><label for="nxDemoAccount">Acting demo account</label><select id="nxDemoAccount"><option value="meera">Meera Sharma · meera@nx-demo</option><option value="arjun">Arjun Kumar · arjun@nx-demo</option><option value="priya">Priya Nair · priya@nx-demo</option></select></div>
+            <div class="nx-demo-field"><label for="nxDemoPayee">Send to demo user</label><select id="nxDemoPayee"><option value="arjun">Arjun Kumar · arjun@nx-demo</option><option value="priya">Priya Nair · priya@nx-demo</option></select></div>
             <div class="nx-demo-field"><label for="nxDemoAmount">Amount (₹)</label><input id="nxDemoAmount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" placeholder="500" required></div>
-            <div class="nx-demo-field"><label for="nxDemoCategory">Category</label><select id="nxDemoCategory"><option>Personal transfer</option><option>Food & dining</option><option>Shopping</option><option>Education</option><option>Transport</option><option>Other</option></select></div>
-            <div class="nx-demo-field"><label for="nxDemoNote">Payment note</label><input id="nxDemoNote" maxlength="70" placeholder="College event demo"></div>
-            <div class="nx-demo-actions"><button class="nx-demo-success" id="nxDemoSuccess" type="button">✓ Simulate success</button><button class="nx-demo-failure" id="nxDemoFailure" type="button">× Simulate failure</button></div>
-          </form>
-          <p class="nx-demo-status" id="nxDemoStatus" role="status" aria-live="polite">Choose a recipient and amount, then select a simulated outcome.</p>
+            <div class="nx-demo-field"><label for="nxDemoCategory">Category</label><select id="nxDemoCategory"><option>Personal transfer</option><option>Food &amp; dining</option><option>Shopping</option><option>Education</option><option>Transport</option><option>Other</option></select></div>
+            <div class="nx-demo-field nx-demo-note-field"><label for="nxDemoNote">Payment note</label><input id="nxDemoNote" maxlength="70" placeholder="What's this transfer for?"></div>
+            <div class="nx-demo-actions"><button class="nx-demo-success" id="nxDemoSuccess" type="button">✓ Simulate successful transfer</button><button class="nx-demo-failure" id="nxDemoFailure" type="button">× Simulate failed transfer</button></div>
+          </div>
+          <p class="nx-demo-status" id="nxDemoStatus" role="status" aria-live="polite">Choose a demo account, recipient and amount. Successful simulations debit the sender and credit the recipient.</p>
+          <p class="nx-demo-account-note">Three sample profiles share this browser's demo ledger. Switch the acting account to view the recipient's credited balance and transaction history.</p>
+          <div class="nx-demo-history-head"><div><span class="nx-pay-kicker">LOCAL TEST LEDGER</span><h3>Demo transaction history</h3></div><button type="button" id="nxDemoReset" class="nx-demo-reset">Reset demo</button></div>
+          <div class="nx-demo-history" id="nxDemoHistory" aria-live="polite"></div>
+          <p class="nx-demo-footnote">Demo data is stored only in this browser on this device. These sample profiles are not bank accounts, UPI IDs or real users. No real money moves.</p>
+        </section>
+        <dialog class="nx-demo-receipt-dialog" id="nxDemoReceiptDialog" aria-labelledby="nxDemoReceiptTitle">
+          <div class="nx-demo-receipt-head"><div><span class="nx-pay-kicker">NEXAFLOW · TEST RECEIPT</span><h2 id="nxDemoReceiptTitle">P2P demo receipt</h2></div><button type="button" id="nxDemoReceiptClose" aria-label="Close receipt">×</button></div>
+          <div id="nxDemoReceiptBody"></div>
+          <div class="nx-demo-receipt-actions"><button type="button" id="nxDemoPrint">Print receipt</button><button type="button" id="nxDemoReceiptClose2">Done</button></div>
+        </dialog>
+        <div class="nx-pay-security"><span>🔒</span><div><strong>Your payments stay protected</strong><p>NexaFlow never asks for your UPI PIN, OTP or banking password. Payments are authorized only in your UPI app.</p></div></div>
+      </section>
+
+ id="nxDemoStatus" role="status" aria-live="polite">Choose a recipient and amount, then select a simulated outcome.</p>
           <div class="nx-demo-history-head"><div><span class="nx-pay-kicker">LOCAL TEST LEDGER</span><h3>Demo transaction history</h3></div><button type="button" id="nxDemoReset" class="nx-demo-reset">Reset demo</button></div>
           <div class="nx-demo-history" id="nxDemoHistory" aria-live="polite"></div>
           <p class="nx-demo-footnote">Demo data is stored only in this browser on this device. It is separate from your real NexaFlow account and transactions.</p>
@@ -344,7 +359,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <script src="upi-payments.js?v=bank-primary-tab-20261221"></script>
   <script src="payment-home.js?v=scan-category-20261221"></script>
-  <script src="demo-payments.js?v=college-event-demo-20261221"></script>
+  <script src="demo-payments.js?v=p2p-demo-wallet-20261221"></script>
   <script src="exit.js?v=nexaflow-password-mask-20261217"></script>\n  <script src="theme-controller.js?v=finova-gold-v3"></script>
 
       <dialog class="nx-scan-dialog" id="nxScanDialog" aria-labelledby="nxScanTitle">
