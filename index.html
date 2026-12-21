@@ -109,6 +109,23 @@
           </div>
         </section>
 
+        <section class="analytics-section" id="analytics" aria-labelledby="analyticsTitle">
+          <div class="analytics-heading"><div><div class="eyebrow">UNDERSTAND YOUR MONEY</div><h2 id="analyticsTitle">Spending analytics</h2><p class="muted-copy">Explore your monthly category spending and your activity across the last seven days.</p></div><span class="analytics-period">LIVE ACCOUNT DATA</span></div>
+          <div class="analytics-grid">
+            <article class="surface-card analytics-card" aria-labelledby="categoryAnalyticsTitle">
+              <div class="card-heading"><div><div class="eyebrow">THIS MONTH</div><h3 id="categoryAnalyticsTitle">Category analysis</h3></div><span class="analytics-card-icon">◒</span></div>
+              <p class="muted-copy">Expense breakdown by category.</p>
+              <div class="category-chart" id="monthlyCategoryChart" aria-live="polite"><p class="analytics-empty">Loading your category analysis…</p></div>
+            </article>
+            <article class="surface-card analytics-card" aria-labelledby="weeklyAnalyticsTitle">
+              <div class="card-heading"><div><div class="eyebrow">LAST 7 DAYS</div><h3 id="weeklyAnalyticsTitle">Weekly analysis</h3></div><span class="analytics-card-icon">▥</span></div>
+              <p class="muted-copy">Daily income compared with expenses.</p>
+              <div class="weekly-chart" id="weeklyAnalysisChart" aria-live="polite"><p class="analytics-empty">Loading your weekly analysis…</p></div>
+              <div class="weekly-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div>
+            </article>
+          </div>
+        </section>
+
         <div class="dashboard-grid">
           <section class="surface-card transactions-card" id="transactions">
             <div class="card-heading"><div><div class="eyebrow">YOUR MONEY MOVES</div><h2>Recent transactions</h2></div><button class="subtle-button" id="viewAllTransactions">View all <span>→</span></button></div>
