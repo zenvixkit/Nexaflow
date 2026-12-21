@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-  <link rel="stylesheet" href="style.css?v=city-union-demo-20261221">
+  <link rel="stylesheet" href="style.css?v=bank-demo-options-20261221">
 </head>
 <body>
   <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">N</span> NEXAFLOW<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to NEXAFLOW? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
@@ -367,8 +367,138 @@
         <input class="form-field" id="nxTopBankMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Enter your 10-digit mobile number" required>
         <label class="field-label" for="nxTopBankName">Select your bank</label>
         <select class="form-field" id="nxTopBankName" required>
-          <option value="City Union Bank" selected>City Union Bank</option>
-          <option value="State Bank of India">State Bank of India</option><option value="HDFC Bank">HDFC Bank</option><option value="ICICI Bank">ICICI Bank</option><option value="Axis Bank">Axis Bank</option><option value="Canara Bank">Canara Bank</option><option value="Indian Bank">Indian Bank</option><option value="Bank of Baroda">Bank of Baroda</option><option value="Punjab National Bank">Punjab National Bank</option><option value="Union Bank of India">Union Bank of India</option><option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+          <optgroup label="Public Sector Banks">
+            <option value="State Bank of India">State Bank of India</option>
+            <option value="Bank of Baroda">Bank of Baroda</option>
+            <option value="Bank of India">Bank of India</option>
+            <option value="Bank of Maharashtra">Bank of Maharashtra</option>
+            <option value="Canara Bank">Canara Bank</option>
+            <option value="Central Bank of India">Central Bank of India</option>
+            <option value="Indian Bank">Indian Bank</option>
+            <option value="Indian Overseas Bank">Indian Overseas Bank</option>
+            <option value="Punjab &amp; Sind Bank">Punjab &amp; Sind Bank</option>
+            <option value="Punjab National Bank">Punjab National Bank</option>
+            <option value="UCO Bank">UCO Bank</option>
+            <option value="Union Bank of India">Union Bank of India</option>
+          </optgroup>
+          <optgroup label="Private Sector Banks">
+            <option value="Axis Bank">Axis Bank Limited</option>
+            <option value="Bandhan Bank">Bandhan Bank Limited</option>
+            <option value="CSB Bank">CSB Bank Limited</option>
+            <option value="City Union Bank" selected>City Union Bank Limited</option>
+            <option value="DCB Bank">DCB Bank Limited</option>
+            <option value="Dhanlaxmi Bank">Dhanlaxmi Bank Limited</option>
+            <option value="Federal Bank">Federal Bank Limited</option>
+            <option value="HDFC Bank">HDFC Bank Limited</option>
+            <option value="ICICI Bank">ICICI Bank Limited</option>
+            <option value="IndusInd Bank">IndusInd Bank Limited</option>
+            <option value="IDFC FIRST Bank">IDFC FIRST Bank Limited</option>
+            <option value="Jammu &amp; Kashmir Bank">Jammu &amp; Kashmir Bank Limited</option>
+            <option value="Karnataka Bank">Karnataka Bank Limited</option>
+            <option value="Karur Vysya Bank">Karur Vysya Bank Limited</option>
+            <option value="Kotak Mahindra Bank">Kotak Mahindra Bank Limited</option>
+            <option value="Nainital Bank">Nainital Bank Limited</option>
+            <option value="RBL Bank">RBL Bank Limited</option>
+            <option value="South Indian Bank">South Indian Bank Limited</option>
+            <option value="Tamilnad Mercantile Bank">Tamilnad Mercantile Bank Limited</option>
+            <option value="YES Bank">YES Bank Limited</option>
+            <option value="IDBI Bank">IDBI Bank Limited</option>
+          </optgroup>
+          <optgroup label="Small Finance Banks">
+            <option value="AU Small Finance Bank">AU Small Finance Bank Limited</option>
+            <option value="Capital Small Finance Bank">Capital Small Finance Bank Limited</option>
+            <option value="Equitas Small Finance Bank">Equitas Small Finance Bank Limited</option>
+            <option value="ESAF Small Finance Bank">ESAF Small Finance Bank Limited</option>
+            <option value="Suryoday Small Finance Bank">Suryoday Small Finance Bank Limited</option>
+            <option value="Ujjivan Small Finance Bank">Ujjivan Small Finance Bank Limited</option>
+            <option value="Utkarsh Small Finance Bank">Utkarsh Small Finance Bank Limited</option>
+            <option value="slice Small Finance Bank">slice Small Finance Bank Limited</option>
+            <option value="Jana Small Finance Bank">Jana Small Finance Bank Limited</option>
+            <option value="Shivalik Small Finance Bank">Shivalik Small Finance Bank Limited</option>
+            <option value="Unity Small Finance Bank">Unity Small Finance Bank Limited</option>
+          </optgroup>
+          <optgroup label="Payments Banks">
+            <option value="India Post Payments Bank">India Post Payments Bank Limited</option>
+            <option value="Fino Payments Bank">Fino Payments Bank Limited</option>
+            <option value="Airtel Payments Bank">Airtel Payments Bank Limited</option>
+            <option value="NSDL Payments Bank">NSDL Payments Bank Limited</option>
+          </optgroup>
+          <optgroup label="Regional Rural Banks">
+            <option value="Andhra Pradesh Grameena Bank">Andhra Pradesh Grameena Bank</option>
+            <option value="Assam Gramin Bank">Assam Gramin Bank</option>
+            <option value="Arunachal Pradesh Rural Bank">Arunachal Pradesh Rural Bank</option>
+            <option value="Bihar Gramin Bank">Bihar Gramin Bank</option>
+            <option value="Chhattisgarh Gramin Bank">Chhattisgarh Gramin Bank</option>
+            <option value="Gujarat Gramin Bank">Gujarat Gramin Bank</option>
+            <option value="Haryana Gramin Bank">Haryana Gramin Bank</option>
+            <option value="Himachal Pradesh Gramin Bank">Himachal Pradesh Gramin Bank</option>
+            <option value="Jharkhand Gramin Bank">Jharkhand Gramin Bank</option>
+            <option value="Jammu and Kashmir Grameen Bank">Jammu and Kashmir Grameen Bank</option>
+            <option value="Karnataka Grameena Bank">Karnataka Grameena Bank</option>
+            <option value="Kerala Grameena Bank">Kerala Grameena Bank</option>
+            <option value="Maharashtra Gramin Bank">Maharashtra Gramin Bank</option>
+            <option value="Madhya Pradesh Gramin Bank">Madhya Pradesh Gramin Bank</option>
+            <option value="Manipur Rural Bank">Manipur Rural Bank</option>
+            <option value="Meghalaya Rural Bank">Meghalaya Rural Bank</option>
+            <option value="Mizoram Rural Bank">Mizoram Rural Bank</option>
+            <option value="Nagaland Rural Bank">Nagaland Rural Bank</option>
+            <option value="Odisha Grameen Bank">Odisha Grameen Bank</option>
+            <option value="Punjab Gramin Bank">Punjab Gramin Bank</option>
+            <option value="Puducherry Grama Bank">Puducherry Grama Bank</option>
+            <option value="Rajasthan Gramin Bank">Rajasthan Gramin Bank</option>
+            <option value="Tamil Nadu Grama Bank">Tamil Nadu Grama Bank</option>
+            <option value="Telangana Grameena Bank">Telangana Grameena Bank</option>
+            <option value="Tripura Gramin Bank">Tripura Gramin Bank</option>
+            <option value="Uttar Pradesh Gramin Bank">Uttar Pradesh Gramin Bank</option>
+            <option value="Uttarakhand Gramin Bank">Uttarakhand Gramin Bank</option>
+            <option value="West Bengal Gramin Bank">West Bengal Gramin Bank</option>
+          </optgroup>
+          <optgroup label="Foreign Banks Operating in India">
+            <option value="AB Bank PLC">AB Bank PLC</option>
+            <option value="American Express Banking Corporation">American Express Banking Corporation</option>
+            <option value="Australia and New Zealand Banking Group Ltd.">Australia and New Zealand Banking Group Ltd.</option>
+            <option value="Barclays Bank Plc.">Barclays Bank Plc.</option>
+            <option value="Bank of America National Association">Bank of America National Association</option>
+            <option value="Bank of Bahrain and Kuwait B.S.C.">Bank of Bahrain and Kuwait B.S.C.</option>
+            <option value="Bank of Ceylon">Bank of Ceylon</option>
+            <option value="Bank of China">Bank of China Limited</option>
+            <option value="Bank of Nova Scotia">Bank of Nova Scotia</option>
+            <option value="BNP Paribas">BNP Paribas</option>
+            <option value="Citibank N.A.">Citibank N.A.</option>
+            <option value="Cooperatieve Rabobank U.A.">Cooperatieve Rabobank U.A.</option>
+            <option value="Credit Agricole Corporate and Investment Bank">Credit Agricole Corporate and Investment Bank</option>
+            <option value="CTBC Bank Co., Ltd.">CTBC Bank Co., Ltd.</option>
+            <option value="DBS Bank India">DBS Bank India Limited</option>
+            <option value="Deutsche Bank A.G.">Deutsche Bank A.G.</option>
+            <option value="Doha Bank Q.P.S.C">Doha Bank Q.P.S.C</option>
+            <option value="Emirates NBD Bank P.J.S.C">Emirates NBD Bank P.J.S.C</option>
+            <option value="First Abu Dhabi Bank PJSC">First Abu Dhabi Bank PJSC</option>
+            <option value="FirstRand Bank">FirstRand Bank Limited</option>
+            <option value="Hong Kong and Shanghai Banking Corporation">Hong Kong and Shanghai Banking Corporation Limited</option>
+            <option value="Industrial and Commercial Bank of China">Industrial and Commercial Bank of China</option>
+            <option value="Industrial Bank of Korea">Industrial Bank of Korea</option>
+            <option value="J.P. Morgan Chase Bank N.A.">J.P. Morgan Chase Bank N.A.</option>
+            <option value="JSC VTB Bank">JSC VTB Bank</option>
+            <option value="KEB Hana Bank">KEB Hana Bank</option>
+            <option value="Kookmin Bank">Kookmin Bank</option>
+            <option value="Mashreqbank P.S.C">Mashreqbank P.S.C</option>
+            <option value="Mizuho Bank Ltd.">Mizuho Bank Ltd.</option>
+            <option value="MUFG Bank, Ltd.">MUFG Bank, Ltd.</option>
+            <option value="NatWest Markets Plc">NatWest Markets Plc</option>
+            <option value="NongHyup Bank">NongHyup Bank</option>
+            <option value="PT Bank Maybank Indonesia TBK">PT Bank Maybank Indonesia TBK</option>
+            <option value="Qatar National Bank (Q.P.S.C.)">Qatar National Bank (Q.P.S.C.)</option>
+            <option value="Sberbank">Sberbank</option>
+            <option value="SBM Bank (India)">SBM Bank (India) Limited</option>
+            <option value="Shinhan Bank">Shinhan Bank</option>
+            <option value="Societe Generale">Societe Generale</option>
+            <option value="Sonali Bank PLC">Sonali Bank PLC</option>
+            <option value="Standard Chartered Bank">Standard Chartered Bank</option>
+            <option value="Sumitomo Mitsui Banking Corporation">Sumitomo Mitsui Banking Corporation</option>
+            <option value="United Overseas Bank">United Overseas Bank Limited</option>
+            <option value="UBS AG">UBS AG</option>
+            <option value="Woori Bank">Woori Bank</option>
+          </optgroup>
         </select>
         <p class="nx-bank-dialog-warning">Demo mode: no OTP is sent and no real bank verification takes place. Never enter an OTP, UPI PIN or banking password.</p>
         <div class="nx-bank-dialog-actions">
@@ -377,20 +507,20 @@
         </div>
       </section>
       <section id="nxBankDemoVerified" hidden>
-        <div class="nx-bank-demo-success"><span>✓</span><div><strong>Demo verification successful</strong><small>Mobile number accepted for the NexaFlow demonstration.</small></div></div>
+        <div class="nx-bank-demo-success"><span>✓</span><div><strong>Verification Complete</strong><small>Your mobile number has been accepted for this NexaFlow demo.</small></div></div>
         <div class="nx-bank-demo-selected"><span>Selected bank</span><strong id="nxBankDemoSelectedName">City Union Bank</strong><small id="nxBankDemoMaskedMobile"></small></div>
-        <button type="button" class="primary-button nx-bank-demo-check" id="nxBankDemoCheckBalance">Check Balance</button>
+        <div class="nx-bank-dialog-actions"><button type="button" class="primary-button" id="nxBankDemoCheckBalance">Check Balance</button><button type="button" class="subtle-button" id="nxBankDemoExit">Exit to Main Menu</button></div>
       </section>
       <section id="nxBankDemoBalance" hidden>
         <div class="nx-bank-demo-success"><span>✓</span><div><strong>Demo account ready</strong><small>Sample account details loaded successfully.</small></div></div>
         <div class="nx-bank-demo-balance-card"><span>AVAILABLE DEMO BALANCE</span><strong id="nxBankDemoBalanceValue">₹25,000.00</strong><small id="nxBankDemoAccountName">City Union Bank · Demo account</small></div>
         <p class="nx-bank-demo-disclaimer">SIMULATED DATA · This balance is a sample value stored in this browser. It is not fetched from City Union Bank and does not represent real funds.</p>
-        <div class="nx-bank-dialog-actions"><button type="button" class="subtle-button" id="nxBankDemoBack">Back</button><button type="button" class="primary-button" id="nxBankDemoDone">Done</button></div>
+        <div class="nx-bank-dialog-actions"><button type="button" class="subtle-button" id="nxBankDemoBack">Back</button><button type="button" class="primary-button" id="nxBankDemoDone">Exit to Main Menu</button></div>
       </section>
       <p class="nx-bank-status" id="nxTopBankMobileStatus" role="status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script src="bank-demo.js?v=city-union-demo-20261221"></script>
+  <script src="bank-demo.js?v=bank-demo-options-20261221"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>\n  <script src="qr-scanner.js?v=20261221"></script>
   <script src="more-menu-fix.js?v=20261221a"></script>\n</body>
