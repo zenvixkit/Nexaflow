@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (for example v1.0.0)'
+        description: 'Release tag (for example v1.1.0)'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.1.0'
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build-android:
-    name: Build Android APK
+    name: Validate and build Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -37,16 +37,33 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Validate web source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s style.css
+          test -s config.js
+          test -s capacitor.config.ts
+          for file in ./*.js; do
+            test -f "$file"
+            node --check "$file"
+          done
+          echo "All root JavaScript files passed syntax validation."
+
       - name: Install dependencies
         run: npm install
 
       - name: Prepare bundled web application
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p www
           cp index.html style.css config.js ./*.js www/
           test -s www/index.html
+          test -s www/style.css
           test -s www/config.js
+          echo "Bundled $(find www -maxdepth 1 -type f | wc -l) web assets."
 
       - name: Add Android platform
         run: npx cap add android
@@ -60,12 +77,24 @@ jobs:
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Prepare release asset
+      - name: Prepare release assets
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p release-assets
+          test -s android/app/build/outputs/apk/debug/app-debug.apk
           cp android/app/build/outputs/apk/debug/app-debug.apk release-assets/NexaFlow-Android-debug.apk
           sha256sum release-assets/NexaFlow-Android-debug.apk > release-assets/SHA256SUMS.txt
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexaFlow-Android-APK
+          path: |
+            release-assets/NexaFlow-Android-debug.apk
+            release-assets/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Create GitHub Release and upload APK
         uses: softprops/action-gh-release@v2
