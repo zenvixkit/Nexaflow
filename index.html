@@ -236,35 +236,6 @@ ype="button" class="dialog-close all-transactions-close" id="allTransactionsClos
  </form>
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="finova-brain.js?v=nexaflow-v11-20261221"></script>
-  <script src="script.js?v=transaction-description-fix-20261221"></script>
-  <script src="config.js?v=supabase-init-fix-20261221"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // Keep the names aligned with config.js and auth.js.
-    (() => {
-      const cfg = window.FINOVA_CONFIG;
-      if (!window.supabase || !cfg?.supabaseUrl || !cfg?.supabaseAnonKey || cfg.supabaseUrl.includes("YOUR_PROJECT_REF")) {
-        console.error("NexaFlow: Supabase SDK or project configuration is missing.");
-        return;
-      }
-      try {
-        window.finovaSupabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-      } catch (error) {
-        console.error("NexaFlow: Supabase client initialization failed.", error);
-      }
-    })();
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-  <script src="auth.js?v=transaction-description-validation-fix-20261221b"></script>
-  <script src="upi-tracker.js?v=upi-importer-audit-20261219"></script>
-  <script src="bank-accounts.js?v=aa-bank-hub-20261221d"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
-  <script src="upi-payments.js?v=bank-primary-tab-20261221"></script>
-  <script src="payment-home.js?v=scan-category-20261221"></script>
-  <script src="exit.js?v=nexaflow-password-mask-20261217"></script>\n  <script src="theme-controller.js?v=finova-gold-v3"></script>
 
       <dialog class="nx-scan-dialog" id="nxScanDialog" aria-labelledby="nxScanTitle">
         <div class="nx-scan-dialog-head"><div><span class="nx-pay-kicker">NEXAFLOW SCANNER</span><h2 id="nxScanTitle">Scan &amp; pay</h2><p>Point your camera at a UPI QR code.</p></div><button type="button" id="nxScanClose" class="nx-scan-close" aria-label="Close scanner">×</button></div>
@@ -445,9 +416,8 @@ ype="button" class="dialog-close all-transactions-close" id="allTransactionsClos
   </dialog>
   <script src="bank-demo.js?v=bank-verification-service-status-20261221"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>\n  <script src="qr-scanner.js?v=20261221"></script>
-  <script src="more-menu-fix.js?v=20261221a"></script>\n</body>
-</html
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="qr-scanner.js?v=20261221"></script>
 
   
 
@@ -540,7 +510,8 @@ ype="button" class="dialog-close all-transactions-close" id="allTransactionsClos
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <script src="upi-payments.js?v=bank-primary-tab-20261221"></script>
   <script src="payment-home.js?v=scan-category-20261221"></script>
-  <script src="exit.js?v=nexaflow-password-mask-20261217"></script>\n  <script src="theme-controller.js?v=finova-gold-v3"></script>
+  <script src="exit.js?v=nexaflow-password-mask-20261217"></script>
+<script src="theme-controller.js?v=finova-gold-v3"></script>
 
       <dialog class="nx-scan-dialog" id="nxScanDialog" aria-labelledby="nxScanTitle">
         <div class="nx-scan-dialog-head"><div><span class="nx-pay-kicker">NEXAFLOW SCANNER</span><h2 id="nxScanTitle">Scan &amp; pay</h2><p>Point your camera at a UPI QR code.</p></div><button type="button" id="nxScanClose" class="nx-scan-close" aria-label="Close scanner">×</button></div>
@@ -721,6 +692,7 @@ ype="button" class="dialog-close all-transactions-close" id="allTransactionsClos
   </dialog>
   <script src="bank-demo.js?v=bank-verification-service-status-20261221"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>\n  <script src="qr-scanner.js?v=20261221"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="qr-scanner.js?v=20261221"></script>
   <script src="more-menu-fix.js?v=20261221a"></script>\n</body>
 </html>
