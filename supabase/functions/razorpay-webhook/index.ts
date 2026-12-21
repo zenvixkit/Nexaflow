@@ -20,26 +20,50 @@ Deno.serve(async(req:Request)=>{
   if(!signature||!equal(signature.toLowerCase(),expected))return new Response("Invalid signature",{status:401});
   const event=JSON.parse(raw);
   const eventId=req.headers.get("x-razorpay-event-id")||"";
-  if(!eventId||typeof event.event!=="string")return new Response("Missing event identity",{status:400});
-  const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
-  const {error:eventError}=await admin.from("payment_webhook_events").insert({provider_event_id:eventId,event_type:event.event});
-  if(eventError){if(eventError.code==="23505")return new Response("Already processed",{status:200});console.error("Webhook event insert failed",eventError.message);return new Response("Event persistence failed",{status:500});}
+  if(!eventId||typeof event.event!=="string")return new Response("Missing event identity", {status:400});
+
   const link=event.payload?.payment_link?.entity;
   const payment=event.payload?.payment?.entity;
   const linkId=link?.id||payment?.payment_link_id;
   const paid=event.event==="payment_link.paid"||event.event==="payment.captured";
   const failed=event.event==="payment.failed";
-  if(linkId&&(paid||failed)){
-   const update:Record<string,unknown>={status:paid?"paid":"failed"};
-   if(payment?.id)update.provider_payment_id=payment.id;
-   if(paid)update.paid_at=new Date().toISOString();
-   const {data:updated,error}=await admin.from("payment_orders").update(update).eq("provider_payment_link_id",linkId).select("id").maybeSingle();
-   if(error||!updated){
-    console.error("Payment status update failed",error?.message||"payment link record not found");
-    await admin.from("payment_webhook_events").delete().eq("provider_event_id",eventId);
-    return new Response("Status update failed; retry webhook",{status:500});
-   }
+  if(!linkId||( !paid&&!failed))return new Response("Unsupported or incomplete event", {status:200});
+
+  const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+  const {data:order,error:lookupError}=await admin.from("payment_orders")
+    .select("id,amount_paise,currency,reference_id,status")
+    .eq("provider_payment_link_id",linkId).maybeSingle();
+  if(lookupError){console.error("Payment order lookup failed",lookupError.message);return new Response("Order lookup failed",{status:500});}
+  if(!order)return new Response("Unknown payment link",{status:404});
+
+  const reportedAmount=Number(payment?.amount??(paid?link?.amount_paid:link?.amount));
+  const reportedCurrency=String(payment?.currency??link?.currency??"");
+  const reportedReference=String(link?.reference_id??"");
+  if(!Number.isSafeInteger(reportedAmount)||reportedAmount!==Number(order.amount_paise)||
+     reportedCurrency!==order.currency||
+     (reportedReference&&reportedReference!==order.reference_id)){
+    console.error("Razorpay event does not match stored order", {linkId,event:event.event});
+    return new Response("Payment details do not match the stored order",{status:422});
   }
+  if(paid&&payment?.id&&typeof payment.id!=="string")return new Response("Invalid provider payment identity",{status:422});
+
+  const {error:eventError}=await admin.from("payment_webhook_events").insert({provider_event_id:eventId,event_type:event.event});
+  if(eventError){
+    if(eventError.code==="23505")return new Response("Already processed",{status:200});
+    console.error("Webhook event insert failed",eventError.message);
+    return new Response("Event persistence failed",{status:500});
+  }
+
+  const update:Record<string,unknown>={status:paid?"paid":"failed"};
+  if(payment?.id)update.provider_payment_id=payment.id;
+  if(paid)update.paid_at=new Date().toISOString();
+  let query=admin.from("payment_orders").update(update).eq("id",order.id);
+  // A late failure notification must never downgrade a previously verified paid order.
+  if(failed)query=query.neq("status","paid");
+  const {data:updated,error}=await query.select("id").maybeSingle();
+  if(error){console.error("Payment status update failed",error.message);await admin.from("payment_webhook_events").delete().eq("provider_event_id",eventId);return new Response("Status update failed; retry webhook",{status:500});}
+  if(!updated&&failed&&order.status==="paid")return new Response("Paid order remains unchanged",{status:200});
+  if(!updated){await admin.from("payment_webhook_events").delete().eq("provider_event_id",eventId);return new Response("Payment order was not updated",{status:500});}
   return new Response("Webhook accepted",{status:200});
  }catch(error){console.error("Webhook failed",error instanceof Error?error.message:"unknown");return new Response("Webhook processing failed",{status:500});}
 });
