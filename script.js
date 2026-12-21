@@ -440,8 +440,17 @@ render();
   const clear=document.getElementById("chatClear"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput"),messages=document.getElementById("chatMessages");
   const consent=document.getElementById("chatFinanceConsent"),status=document.querySelector(".chat-trust-note");
   if(!launcher||!panel||!form||!input||!messages)return;
-  const MODEL_ID="Llama-3.2-1B-Instruct-q4f32_1-MLC";
-  let historyKey="nexaflow-chat-history:guest",history=[],historyPromise=null,sending=false,enginePromise=null,engine=null;
+  // Remove legacy chat transcripts once after this update; keep finance data untouched.
+  try{
+    const keys=[];
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(key&&key.startsWith("nexaflow-chat-history:"))keys.push(key);
+    }
+    keys.forEach(key=>localStorage.removeItem(key));
+    localStorage.setItem("nexaflow-chat-history-reset-20261221","done");
+  }catch(error){}
+  let historyKey="nexaflow-chat-history:guest",history=[],historyPromise=null,sending=false;
   const setStatus=text=>{if(status)status.textContent=text;};
   function saveHistory(){try{localStorage.setItem(historyKey,JSON.stringify(history.slice(-40)));}catch(error){}}
   function addMessage(text,who="bot",persist=true){
