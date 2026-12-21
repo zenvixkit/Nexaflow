@@ -54,7 +54,7 @@
     const q=normalizeThanglish(question);
     if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q))return "greeting";
     if(/(help|what can you do|capabilit|how to use)/.test(q))return "help";
-    if(/(nexaflow|this app|the app|website|dashboard|feature|qr code|scan and pay|scan pay|upi|bank account|bank verification|add transaction|save transaction|edit transaction|delete transaction|analytics|category chart|weekly analysis|monthly analysis|dark mode|light mode|theme|sign in|sign up|password reset|login|log in|profile|export|import|not working|doesn't work|cannot|can't|error|failed|stuck)|where do i|how do i|how to)/.test(q))return "app_help";
+    if(/(nexaflow|this app|the app|website|dashboard|feature|qr code|scan and pay|scan pay|upi|bank account|bank verification|add transaction|save transaction|edit transaction|delete transaction|analytics|category chart|weekly analysis|monthly analysis|dark mode|light mode|theme|sign in|sign up|password reset|login|log in|profile|export|import|not working|doesn\x27t work|cannot|can\x27t|error|failed|stuck)/.test(q))return "app_help";
     if(/(financial health|health score|money health)/.test(q))return "health";
     if(/(compare|comparison|versus|vs\.?|difference).*(month|spend|expense)|this month.*last month|last month.*this month/.test(q))return "month_compare";
     if(/(last month|previous month|prior month)/.test(q))return "previous_month";
