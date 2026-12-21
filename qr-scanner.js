@@ -1,11 +1,12 @@
-/* Reliable camera-based UPI QR scanner for NexaFlow.
-   Camera starts only after an explicit user action. Payment is never submitted automatically. */
+/* Desktop-friendly UPI QR scanner for NexaFlow.
+   Camera starts only after an explicit user action. Scanning only prefills the form; it never submits a payment. */
 (() => {
  "use strict";
  const $=id=>document.getElementById(id);
  const openButton=$("nxScanPayButton"),dialog=$("nxScanDialog"),video=$("nxScanVideo");
  if(!openButton||!dialog||!video)return;
  const status=$("nxScanStatus"),startButton=$("nxScanStart"),stopButton=$("nxScanStop"),placeholder=$("nxScanPlaceholder");
+ const cameraSelect=$("nxScanCameraSelect"),imageInput=$("nxScanImageInput");
  const manualInput=$("nxScanManualInput");
  if(!status||!startButton||!stopButton)return;
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
@@ -21,7 +22,7 @@
  function closeDialog(){stopCamera();if(dialog.open)dialog.close();}
  function parseUpi(raw){
   const value=String(raw||"").trim().replace(/^["']|["']$/g,"");
-  if(!/^upi:\/\/pay\?/i.test(value))throw new Error("This QR is not a supported UPI payment QR. Please scan a merchant UPI QR code.");
+  if(!/^upi:\/\/pay\?/i.test(value))throw new Error("This QR is not a supported UPI payment QR. Please use a merchant UPI QR code.");
   let url;try{url=new URL(value);}catch(_){throw new Error("The QR code was detected, but its UPI payment link is invalid.");}
   const params=url.searchParams,upi=(params.get("pa")||"").trim();
   if(!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/.test(upi))throw new Error("The QR code does not contain a valid UPI ID.");
@@ -38,43 +39,60 @@
   if(note&&payment.note){note.value=payment.note;note.dispatchEvent(new Event("input",{bubbles:true}));}
   if(category&&!category.value)category.value="Other";
   stopCamera();if(dialog.open)dialog.close();
-  const form=$("nxHomeSendForm");form?.scrollIntoView({behavior:"smooth",block:"center"});
+  $("nxHomeSendForm")?.scrollIntoView({behavior:"smooth",block:"center"});
   const payee=payment.payee!==payment.upi?" ("+payment.payee+")":"";
   const homeStatus=$("nxHomePayStatus");
   if(homeStatus){homeStatus.textContent="UPI QR scanned for "+payment.upi+payee+". "+(payment.amount?"QR amount: ₹"+Number(payment.amount).toLocaleString("en-IN")+". ":"")+"Review the recipient and amount, then choose Continue to UPI app. No payment has been made.";homeStatus.dataset.error="false";}
   return true;
  }
+ async function refreshCameraList(preferredId=""){
+  if(!cameraSelect||!navigator.mediaDevices?.enumerateDevices)return;
+  try{
+   const devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="videoinput");
+   const previous=preferredId||cameraSelect.value;
+   cameraSelect.replaceChildren();
+   devices.forEach((device,index)=>{
+    const option=document.createElement("option");option.value=device.deviceId;
+    option.textContent=device.label||("Camera "+(index+1));cameraSelect.append(option);
+   });
+   if(previous&&devices.some(d=>d.deviceId===previous))cameraSelect.value=previous;
+   cameraSelect.disabled=devices.length<2;
+   if(!devices.length)setStatus("No camera was detected. Check Windows camera privacy settings or connect a webcam.",true);
+  }catch(error){console.warn("Could not list cameras:",error);}
+ }
  async function getCameraStream(){
-  const preferred={audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}};
-  try{return await navigator.mediaDevices.getUserMedia(preferred);}
+  const selected=cameraSelect?.value;
+  if(selected){
+   try{return await navigator.mediaDevices.getUserMedia({audio:false,video:{deviceId:{exact:selected},width:{ideal:1280},height:{ideal:720}}});}
+   catch(error){if(error?.name!=="OverconstrainedError"&&error?.name!=="NotFoundError")throw error;}
+  }
+  try{return await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});}
   catch(error){
-   // Some desktop webcams and older mobile browsers reject the facingMode constraint.
-   if(error?.name==="OverconstrainedError"||error?.name==="ConstraintNotSatisfiedError"||error?.name==="NotFoundError"){
+   if(["OverconstrainedError","ConstraintNotSatisfiedError","NotFoundError"].includes(error?.name))
     return await navigator.mediaDevices.getUserMedia({audio:false,video:true});
-   }
    throw error;
   }
  }
  async function startCamera(){
-  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setStatus("Camera access needs a secure HTTPS page. Open the official GitHub Pages address in Chrome or Edge.",true);return;}
-  if(!("BarcodeDetector" in window)&&typeof window.jsQR!=="function"){
-   setStatus("The QR scanner engine did not load. Check your internet connection, refresh NexaFlow, and try again.",true);return;
-  }
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setStatus("Camera access needs a secure HTTPS page. Open NexaFlow in Chrome or Edge.",true);return;}
+  if(!("BarcodeDetector" in window)&&typeof window.jsQR!=="function"){setStatus("The QR scanner engine did not load. Check your internet connection and refresh NexaFlow.",true);return;}
   stopCamera();startButton.disabled=true;setStatus("Requesting camera access… choose Allow if your browser asks.");
   try{
    stream=await getCameraStream();
    video.setAttribute("playsinline","");video.muted=true;video.autoplay=true;video.srcObject=stream;
    await new Promise((resolve,reject)=>{
     if(video.readyState>=1){resolve();return;}
-    const timer=setTimeout(()=>reject(new Error("Camera opened but video did not become ready. Try another camera or reload the page.")),8000);
+    const timer=setTimeout(()=>reject(new Error("Camera opened but video did not become ready. Try another camera.")),8000);
     video.onloadedmetadata=()=>{clearTimeout(timer);resolve();};
     video.onerror=()=>{clearTimeout(timer);reject(new Error("The camera preview could not be opened."));};
    });
    await video.play();
    if(placeholder)placeholder.hidden=true;
    stopButton.disabled=false;
-   if("BarcodeDetector" in window){try{detector=new BarcodeDetector({formats:["qr_code"]});}catch(_){detector=null;}}
-   if(!detector&&typeof window.jsQR!=="function")throw new Error("Camera opened, but no QR decoder is available. Refresh the page and check the connection.");
+   const track=stream.getVideoTracks()[0],activeId=track?.getSettings?.().deviceId||"";
+   await refreshCameraList(activeId);
+   try{detector=("BarcodeDetector" in window)?new BarcodeDetector({formats:["qr_code"]}):null;}catch(_){detector=null;}
+   if(!detector&&typeof window.jsQR!=="function")throw new Error("Camera opened, but no QR decoder is available. Refresh and check your connection.");
    scanning=true;setStatus("Camera is active. Hold the entire UPI QR code steady inside the frame.");
    stream.getVideoTracks().forEach(track=>{track.onended=()=>{if(scanning){stopCamera();setStatus("Camera connection ended. Press Start camera to try again.",true);}};});
    scanFrame();
@@ -83,7 +101,7 @@
    const messages={
     NotAllowedError:"Camera permission was blocked. In Chrome/Edge, select the site icon beside the address, set Camera to Allow, then reload NexaFlow.",
     PermissionDeniedError:"Camera permission was blocked. Allow camera access for this website in browser site settings, then reload.",
-    NotFoundError:"No camera was found. Connect or enable a camera and try again.",
+    NotFoundError:"No camera was found. Enable your laptop camera in Windows settings or connect a webcam.",
     NotReadableError:"The camera is busy or unavailable. Close Camera, Teams, Zoom or other apps using it, then retry.",
     AbortError:"The camera request was interrupted. Reload the page and try again.",
     SecurityError:"The browser blocked camera access. Open NexaFlow over HTTPS."
@@ -98,27 +116,38 @@
   if(scanBusy||video.readyState<2||!video.videoWidth){raf=requestAnimationFrame(scanFrame);return;}
   scanBusy=true;
   try{
-   const width=video.videoWidth,height=video.videoHeight;
-   canvas.width=width;canvas.height=height;ctx.drawImage(video,0,0,width,height);
+   const width=video.videoWidth,height=video.videoHeight;canvas.width=width;canvas.height=height;ctx.drawImage(video,0,0,width,height);
    let raw=null;
-   if(detector){const codes=await detector.detect(canvas);if(codes.length)raw=codes[0].rawValue;}
-   else if(typeof window.jsQR==="function"){
-    const frame=ctx.getImageData(0,0,width,height);
-    const code=window.jsQR(frame.data,width,height,{inversionAttempts:"attemptBoth"});
-    if(code)raw=code.data;
-   }
+   if(detector){try{const codes=await detector.detect(canvas);if(codes.length)raw=codes[0].rawValue;}catch(error){if(typeof window.jsQR!=="function")throw error;}}
+   if(!raw&&typeof window.jsQR==="function"){const frame=ctx.getImageData(0,0,width,height);const code=window.jsQR(frame.data,width,height,{inversionAttempts:"attemptBoth"});if(code)raw=code.data;}
    if(raw&&useScannedCode(raw))return;
   }catch(error){console.warn("NexaFlow QR scan attempt failed:",error);}
   finally{scanBusy=false;}
   if(scanning)raf=requestAnimationFrame(scanFrame);
  }
+ async function scanImage(file){
+  if(!file)return;
+  if(!/^image\/(png|jpeg|webp|gif|bmp)$/i.test(file.type)){setStatus("Choose a PNG, JPG, WEBP, GIF or BMP QR image.",true);return;}
+  try{
+   setStatus("Reading QR code from the selected image…");
+   const bitmap=await createImageBitmap(file);
+   canvas.width=bitmap.width;canvas.height=bitmap.height;ctx.drawImage(bitmap,0,0);bitmap.close?.();
+   let raw=null;
+   if("BarcodeDetector" in window){try{const imageDetector=new BarcodeDetector({formats:["qr_code"]});const codes=await imageDetector.detect(canvas);if(codes.length)raw=codes[0].rawValue;}catch(_){}}
+   if(!raw&&typeof window.jsQR==="function"){const frame=ctx.getImageData(0,0,canvas.width,canvas.height);const code=window.jsQR(frame.data,canvas.width,canvas.height,{inversionAttempts:"attemptBoth"});if(code)raw=code.data;}
+   if(raw)useScannedCode(raw);else setStatus("No readable QR code was found in that image. Try a clearer, uncropped image.",true);
+  }catch(error){setStatus("Could not read that image. Try a PNG or JPG file.",true);}
+ }
  openButton.addEventListener("click",()=>{
   if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
-  setStatus("Press Start camera and allow access. If access was blocked earlier, change this site's Camera permission to Allow.");
+  setStatus("Choose a camera and press Start camera. Allow camera access when your browser asks.");
+  refreshCameraList();
  });
  $("nxScanClose")?.addEventListener("click",closeDialog);
  startButton.addEventListener("click",startCamera);
  stopButton.addEventListener("click",()=>{stopCamera();setStatus("Camera stopped. Press Start camera to scan again.");});
+ cameraSelect?.addEventListener("change",()=>{if(scanning){stopCamera();setStatus("Camera changed. Press Start camera to use the selected device.");}});
+ imageInput?.addEventListener("change",()=>{scanImage(imageInput.files?.[0]);imageInput.value="";});
  dialog.addEventListener("click",event=>{if(event.target===dialog)closeDialog();});
  dialog.addEventListener("close",stopCamera);
  $("nxScanManualSubmit")?.addEventListener("click",()=>{const raw=manualInput?.value||"";if(!raw.trim()){setStatus("Paste a UPI QR payment link first.",true);return;}useScannedCode(raw);});
