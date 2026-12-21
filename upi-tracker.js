@@ -57,24 +57,8 @@
     }
     throw new Error("Couldn't identify statement columns. Include a date, description/narration and amount or debit/credit columns.");
   }
-  // Normalize only exact, verified recipient-name fragments during file import.
-  // The source statement remains unchanged; preview and imported descriptions use the corrected spelling.
-  const importPayeeAliases = [
-    ["harsan v", "THARSAN V"], ["harsan", "THARSAN V"], ["tharsan v", "THARSAN V"], ["tharsan", "THARSAN V"],
-    ["aster annan", "Master Kannan"], ["wiggy td", "Swiggy Ltd"], ["endolite ndia", "VendoliteIndia 09"],
-    ["aga kit", "Alagar kit"], ["yderabad riyani td", "SS Hyderabad Briyani P Ltd Coimbatore"],
-    ["eesho echnologies rivate imited", "Meesho Technologies Private Limited"], ["eesho", "Meesho"],
-    ["arath hinnaiyan", "Barath Chinnaiyan"], ["rs aradhadevi bramaniyam", "Mrs Saradhadevi Subramaniyam"],
-    ["hanikai alajee", "Thanikai Balajee S"]
-  ];
-  function normalizeImportedPayee(description) {
-    let result=clean(description);
-    const lookup=new Map(importPayeeAliases.map(([raw,correct])=>[raw.toLowerCase(),correct]));
-    const alternatives=[...importPayeeAliases].sort((a,b)=>b[0].length-a[0].length)
-      .map(([raw])=>raw.replace(/ /g,"\\s+"));
-    const pattern=new RegExp("(^|[^A-Za-z0-9])("+alternatives.join("|")+")(?=$|[^A-Za-z0-9])","gi");
-    return result.replace(pattern,(match,prefix,name)=>prefix+lookup.get(name.toLowerCase().replace(/\s+/g," ").trim()));
-  }
+  // Preserve statement narration as supplied by the user; do not embed personal payee mappings in public code.
+  const normalizeImportedPayee = description => clean(description);
   function makeRow(dateValue,description,amount,type,category) {
     const date=parseDate(dateValue),desc=normalizeImportedPayee(description),value=amountValue(amount);
     if(!date||!desc||!value||!type)return null;
@@ -380,27 +364,6 @@
       .replace(/\s+(?:State\s+Bank\s+of\s+India|HDFC\s+Bank|ICICI\s+Bank|Axis\s+Bank).*$/i,"")
       .replace(/\s+[–—-]\s*\d{6,}.*$/,"")
       .replace(/^[*:\-| ]+|[*:\-| ]+$/g,"").trim();
-    // Repair exact, known first-character truncations in legacy saved narrations.
-    // These aliases were checked against the user's uploaded Navi statement.
-    // Keep this display/analytics-only: never rewrite the saved transaction text.
-    const verifiedPayeeAliases = new Map([
-      ["harsan", "THARSAN V"],
-      ["harsan v", "THARSAN V"],
-      ["tharsan", "THARSAN V"],
-      ["tharsan v", "THARSAN V"],
-      ["aster annan", "Master Kannan"],
-      ["wiggy td", "Swiggy Ltd"],
-      ["endolite ndia", "VendoliteIndia 09"],
-      ["aga kit", "Alagar kit"],
-      ["yderabad riyani td", "SS Hyderabad Briyani P Ltd Coimbatore"],
-      ["eesho echnologies rivate imited", "Meesho Technologies Private Limited"],
-      ["eesho", "Meesho"],
-      ["arath hinnaiyan", "Barath Chinnaiyan"],
-      ["rs aradhadevi bramaniyam", "Mrs Saradhadevi Subramaniyam"],
-      ["hanikai alajee", "Thanikai Balajee S"]
-    ]);
-    const aliasKey=person.toLocaleLowerCase().replace(/\s+/g," ").trim();
-    if(verifiedPayeeAliases.has(aliasKey))person=verifiedPayeeAliases.get(aliasKey);
     if(!person||/^(UPI|VPA|PAYMENT|TRANSFER|DEBIT|CREDIT|DR|CR)$/i.test(person))person="";
     return {person:person.slice(0,90),direction};
   }
