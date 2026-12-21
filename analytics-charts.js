@@ -12,6 +12,33 @@
     return Number.isNaN(date.getTime())?null:date;
   };
   const getData = () => window.FINOVA_APP?.getData?.() || {};
+  function createTrendSvg(labels,income,expenses,description){
+    const ns="http://www.w3.org/2000/svg",width=640,height=250,left=58,right=18,top=18,bottom=42,plotWidth=width-left-right,plotHeight=height-top-bottom;
+    const max=Math.max(1,...income,...expenses)*1.16;
+    const x=index=>left+(labels.length===1?plotWidth/2:index*plotWidth/(labels.length-1));
+    const y=value=>top+plotHeight-(value/max)*plotHeight;
+    const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.setAttribute("role","img");svg.setAttribute("aria-label",description);svg.classList.add("analytics-line-svg");
+    const add=(tag,attrs,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));parent.append(el);return el;};
+    for(let tick=0;tick<=4;tick++){
+      const value=max*tick/4,yy=y(value);
+      add("line",{x1:left,y1:yy,x2:width-right,y2:yy,class:"analytics-gridline"});
+      const label=add("text",{x:left-9,y:yy+4,"text-anchor":"end",class:"analytics-axis-label"});
+      label.textContent=value>=1000?"₹"+(value/1000).toFixed(0)+"k":"₹"+Math.round(value);
+    }
+    labels.forEach((label,index)=>{
+      const text=add("text",{x:x(index),y:height-12,"text-anchor":"middle",class:"analytics-axis-label"});
+      text.textContent=label;
+    });
+    [[income,"income","Income"],[expenses,"expense","Expenses"]].forEach(([values,type,name])=>{
+      const points=values.map((value,index)=>x(index)+","+y(value)).join(" ");
+      add("polyline",{points,fill:"none",class:"analytics-trend-line "+type});
+      values.forEach((value,index)=>{
+        const circle=add("circle",{cx:x(index),cy:y(value),r:4.5,class:"analytics-trend-point "+type,tabindex:"0"});
+        circle.append(document.createElementNS(ns,"title")).textContent=name+": "+money(value);
+      });
+    });
+    return svg;
+  }
   function renderMonthlyChart(transactions){
     const root=document.getElementById("monthlyCategoryChart");if(!root)return;
     const now=new Date();
@@ -24,21 +51,8 @@
       if(item.type==="income"||item.type==="credit")m.income+=amount;
       else if(item.type==="expense"||item.type==="debit")m.expense+=amount;
     });
-    const max=Math.max(1,...months.flatMap(m=>[m.income,m.expense]));
     root.replaceChildren();
-    const chart=document.createElement("div");chart.className="monthly-chart";
-    months.forEach(m=>{
-      const col=document.createElement("div");col.className="monthly-month";
-      const bars=document.createElement("div");bars.className="monthly-bars";
-      [["income",m.income],["expense",m.expense]].forEach(([type,value])=>{
-        const bar=document.createElement("div");bar.className="monthly-bar "+type;
-        bar.style.setProperty("--bar-height",Math.max(2,value/max*100)+"%");
-        bar.title=(type==="income"?"Income: ":"Expenses: ")+money(value);bar.setAttribute("aria-label",bar.title);bars.append(bar);
-      });
-      const label=document.createElement("span");label.className="monthly-month-label";label.textContent=m.date.toLocaleDateString("en-IN",{month:"short"});
-      col.append(bars,label);chart.append(col);
-    });
-    root.append(chart);
+    root.append(createTrendSvg(months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),months.map(m=>m.income),months.map(m=>m.expense),"Monthly income and expenses"));
     const totals=document.createElement("div");totals.className="monthly-totals";
     [["Income",months.reduce((s,m)=>s+m.income,0),"income"],["Expenses",months.reduce((s,m)=>s+m.expense,0),"expense"]].forEach(([label,value,type])=>{
       const item=document.createElement("div");item.className="monthly-total "+type;
@@ -47,7 +61,7 @@
     });
     root.append(totals);
   }
-  function renderWeeklyChart(transactions){
+  function function renderWeeklyChart(transactions){
     const root=document.getElementById("weeklyAnalysisChart");if(!root)return;
     const today=new Date();today.setHours(0,0,0,0);
     const days=Array.from({length:7},(_,index)=>{const date=new Date(today);date.setDate(today.getDate()-6+index);return {date,key:dateKey(date),income:0,expense:0};});
@@ -55,38 +69,30 @@
     transactions.forEach(item=>{
       const date=localDate(item.occurredAt||item.date);if(!date)return;
       const day=byDay.get(dateKey(date));if(!day)return;
-      if(item.type==="income")day.income+=Number(item.amount||0);
-      else if(item.type==="expense")day.expense+=Number(item.amount||0);
+      if(item.type==="income"||item.type==="credit")day.income+=Number(item.amount||0);
+      else if(item.type==="expense"||item.type==="debit")day.expense+=Number(item.amount||0);
     });
-    const max=Math.max(1,...days.flatMap(day=>[day.income,day.expense]));
     root.replaceChildren();
-    days.forEach(day=>{
-      const column=document.createElement("div");column.className="weekly-day";
-      const bars=document.createElement("div");bars.className="weekly-bars";
-      [["income",day.income],["expense",day.expense]].forEach(([type,value])=>{
-        const bar=document.createElement("div");bar.className="weekly-bar "+type;
-        bar.style.setProperty("--bar-height",Math.max(2,value/max*100)+"%");
-        bar.title=(type==="income"?"Income: ":"Expenses: ")+money(value);
-        bar.setAttribute("aria-label",bar.title);bars.append(bar);
-      });
-      const label=document.createElement("span");label.className="weekly-day-label";label.textContent=day.date.toLocaleDateString("en-IN",{weekday:"short"});
-      column.append(bars,label);root.append(column);
-    });
+    root.append(createTrendSvg(days.map(day=>day.date.toLocaleDateString("en-IN",{weekday:"short"})),days.map(day=>day.income),days.map(day=>day.expense),"Daily income and expenses"));
   }
-  let previewEnabled=false;
+  function let previewEnabled=false;
   function makePreviewTransactions(){
-    const now=new Date(),items=[];
+    const now=new Date(),items=[],random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
     for(let offset=5;offset>=0;offset--){
-      const month=new Date(now.getFullYear(),now.getMonth()-offset,1);
-      const incomeDate=new Date(month.getFullYear(),month.getMonth(),5,12);
-      const expenseDate=new Date(month.getFullYear(),month.getMonth(),16,12);
-      items.push({id:"preview-income-"+offset,type:"income",amount:42000+offset*1750,occurredAt:incomeDate.toISOString()});
-      items.push({id:"preview-expense-"+offset,type:"expense",amount:18500+offset*920,occurredAt:expenseDate.toISOString()});
+      const month=new Date(now.getFullYear(),now.getMonth()-offset,1),daysInMonth=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+      for(let entry=0;entry<14;entry++){
+        const date=new Date(month.getFullYear(),month.getMonth(),random(1,daysInMonth),random(8,21),random(0,59));
+        const type=entry%2===0?"income":"expense";
+        items.push({id:"preview-month-"+offset+"-"+entry,type,amount:type==="income"?random(1800,12500):random(250,6200),occurredAt:date.toISOString()});
+      }
     }
     for(let daysAgo=6;daysAgo>=0;daysAgo--){
-      const date=new Date(now);date.setHours(12,0,0,0);date.setDate(date.getDate()-daysAgo);
-      if(daysAgo%2===0)items.push({id:"preview-week-income-"+daysAgo,type:"income",amount:1200+daysAgo*180,occurredAt:date.toISOString()});
-      items.push({id:"preview-week-expense-"+daysAgo,type:"expense",amount:350+daysAgo*95,occurredAt:date.toISOString()});
+      const date=new Date(now);date.setHours(0,0,0,0);date.setDate(date.getDate()-daysAgo);
+      for(let entry=0;entry<8;entry++){
+        const occurredAt=new Date(date);occurredAt.setHours(random(7,22),random(0,59),0,0);
+        const type=entry%2===0?"income":"expense";
+        items.push({id:"preview-week-"+daysAgo+"-"+entry,type,amount:type==="income"?random(350,4800):random(90,2100),occurredAt:occurredAt.toISOString()});
+      }
     }
     return items;
   }
