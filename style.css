@@ -985,3 +985,27 @@ body.light-theme .chat-ai-consent strong{color:#71572a}
 .nx-upi-security{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding:13px;border-radius:12px;background:rgba(255,255,255,.025)}
 .nx-upi-security p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:650px){.nx-upi-payments{padding:15px}.nx-upi-panel{padding:14px}.nx-upi-tab{font-size:13px}}
+
+
+/* NexaFlow payment UI */
+.nx-payment-subpanel{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.nx-payment-subpanel h4{margin:0 0 12px;font-size:15px}
+.nx-payment-subpanel .muted-copy{font-size:13px;line-height:1.6}
+.nx-payment-subpanel .form-field{box-sizing:border-box;width:100%;min-height:46px}
+.nx-payment-subpanel .field-label{display:block;margin:14px 0 8px}
+.nx-payment-subpanel .nx-upi-submit{width:100%;justify-content:center}
+.nx-payment-subpanel canvas,.nx-upi-receive-preview canvas{display:block;max-width:100%;height:auto;margin:0 auto 14px;background:#fff;padding:8px;border-radius:10px}
+.nx-upi-link-result{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.nx-upi-link-result[hidden]{display:none}
+.nx-upi-link-result a{color:var(--gold-light);font-weight:700}
+.nx-payment-history{display:grid;gap:10px}
+.nx-payment-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.nx-payment-history-row:last-child{border-bottom:0}
+.nx-payment-history-row>div:first-child{display:grid;gap:4px;min-width:0}
+.nx-payment-history-row small{color:var(--muted)}
+.nx-payment-history-right{display:grid;justify-items:end;gap:4px}
+.nx-payment-status{font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.nx-payment-status.is-paid{color:#59c58b}
+.nx-payment-history-row>a{grid-column:1/-1;color:var(--gold-light);font-size:12px}
+.nx-upi-status[data-error="true"]{color:#ff9b9b;background:rgba(220,60,60,.08)}
+@media(max-width:650px){.nx-payment-subpanel{padding:13px}.nx-payment-history-row{grid-template-columns:minmax(0,1fr) auto}}
