@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="FINOVA — Your Wealth. Your Way. A personal finance workspace.">
+  <title>FINOVA — Your Wealth. Your Way.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+  <link rel="stylesheet" href="style.css?v=upi-repair-actions-20261217">
+</head>
+<body>
+  <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">F</span> FINOVA<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to FINOVA? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
+  <div class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="FINOVA home">
+        <span class="brand-mark">F</span><span class="brand-name">FINOVA</span>
+      </a>
+      <div class="side-caption">YOUR FINANCES</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <span class="nav-group-label">OVERVIEW</span>
+          <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">MONEY MANAGEMENT</span>
+          <a class="nav-link" href="#transactions"><span class="nav-icon">↔</span><span>Transactions</span></a>
+          <a class="nav-link" href="#budgets"><span class="nav-icon">▥</span><span>Budgets</span></a>
+          <a class="nav-link" href="#upi-tracker"><span class="nav-icon">↗</span><span>UPI tracker</span></a>
+          <a class="nav-link" href="#categories"><span class="nav-icon">▦</span><span>Categories</span></a>
+          <a class="nav-link" href="#savings"><span class="nav-icon">◎</span><span>Savings goals</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">SMART TOOLS</span>
+          <a class="nav-link" href="#insights"><span class="nav-icon">✧</span><span>AI insights</span></a>
+          <a class="nav-link" href="#ai-money-lab"><span class="nav-icon">✦</span><span>AI money lab</span><span class="nav-badge">NEW</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <span class="sparkle">✦</span>
+          <strong>Money, made clearer.</strong>
+          <p>Build better habits, one decision at a time.</p>
+        </div>
+        <div class="side-user"><div class="avatar small-avatar">F</div><div><strong>FINOVA member</strong><span>Personal workspace</span></div><button class="signout-button" id="signOutButton" type="button">Sign out</button></div>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
+
+    <main class="main-area" id="overview">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          
+          <div class="notification-wrap"><button class="icon-button notification" id="notificationToggle" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" title="Notifications">🔔<b id="notificationBadge" hidden></b></button><section class="notification-panel" id="notificationPanel" aria-label="Notifications" hidden><div class="notification-panel-head"><div><strong>Notifications</strong><span id="notificationSummary">You're all caught up.</span></div><button type="button" id="markNotificationsRead">Mark all read</button></div><div class="notification-list" id="notificationList"><div class="notification-empty">No notifications yet. FINOVA will let you know when something changes.</div></div><div class="notification-panel-foot">Updates from your FINOVA account</div></section></div>
+          <div class="more-menu-wrap"><button class="icon-button more-menu-toggle" id="moreMenuToggle" type="button" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋮</button><div class="more-menu" id="moreMenu" role="menu" aria-label="More options" hidden><button type="button" role="menuitem" data-more-action="account">👤 <span>Account &amp; profile</span></button><button type="button" role="menuitem" data-more-action="theme">◐ <span>Switch to light mode</span></button><button type="button" role="menuitem" data-more-action="privacy">🔐 <span>Privacy &amp; security</span></button><button type="button" role="menuitem" data-more-action="help">❔ <span>Help &amp; support</span></button><div class="more-menu-divider"></div><button type="button" role="menuitem" data-more-action="signout">↪ <span>Sign out</span></button><button type="button" role="menuitem" data-more-action="exit">× <span>Exit FINOVA</span></button></div></div>
+          <button class="top-profile profile-open" id="profileOpen" type="button" aria-label="Open your profile"><span class="avatar">S</span><span class="profile-label"><strong>Welcome back</strong><span>Your personal finance</span></span></button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-heading">
+          <div><div class="eyebrow">MONDAY, FINANCIAL RESET</div><h1>Your money, <em>in focus.</em></h1><p class="subheading">A clearer view of your finances starts here.</p></div>
+          <button class="primary-button" id="openTransaction"><span>＋</span> Add transaction</button>
+        </section>
+
+        <section class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="tiny-star">✦</span> YOUR FINANCIAL SNAPSHOT</div>
+            <h2>Make every rupee<br><em>move with purpose.</em></h2>
+            <p>Track what comes in, understand what goes out, and make room for what matters.</p>
+            <a href="#insights" class="text-link">Explore your insights <span>↗</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="coin coin-back">₹</div><div class="coin coin-front">F<span>.</span></div>
+            <div class="art-label">FINANCIAL<br>CLARITY</div>
+          </div>
+          <div class="hero-index">01 <span>/ 04</span></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title-row"><div><div class="eyebrow">AT A GLANCE</div><h2>Financial overview</h2></div><span class="period-label">This month <span>⌄</span></span></div>
+          <div class="metrics-grid">
+            <article class="metric-card balance-card"><div class="metric-top"><span>Net recorded cash flow</span><span class="metric-icon gold-icon">₹</span></div><div class="metric-value" id="balance">₹0</div><div class="metric-foot"><span class="status-dot"></span> All recorded income minus expenses</div><div class="metric-decoration"></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Income</span><span class="metric-icon green-icon">↙</span></div><div class="metric-value" id="income">₹0</div><div class="metric-foot"><span class="trend-up">↗</span> Money received this month</div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Expenses</span><span class="metric-icon rose-icon">↗</span></div><div class="metric-value" id="expense">₹0</div><div class="metric-foot">Money spent this month</div><div class="mini-bars rose-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Savings rate</span><span class="metric-icon violet-icon">％</span></div><div class="metric-value" id="savingsRate">0.0%</div><div class="metric-foot">Income kept after expenses</div><div class="rate-ring"><span>↗</span></div></article>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="surface-card transactions-card" id="transactions">
+            <div class="card-heading"><div><div class="eyebrow">YOUR MONEY MOVES</div><h2>Recent transactions</h2></div><button class="subtle-button" id="viewAllTransactions">View all <span>→</span></button></div>
+            <div class="transaction-toolbar"><label class="search-box"><span>⌕</span><input id="transactionSearch" type="search" placeholder="Search transactions..." aria-label="Search transactions"></label><select id="transactionFilter" aria-label="Filter transactions"><option value="all">All activity</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+            <div class="transaction-list" id="transactionList" aria-live="polite"></div>
+            <div class="empty-state" id="emptyTransactions" hidden>No transactions match your search.</div>
+          </section>
+
+          <section class="surface-card budget-card" id="budgets">
+            <div class="card-heading"><div><div class="eyebrow">SPEND WITH INTENTION</div><h2>Budget overview</h2></div><button class="subtle-button" id="openBudgetDialog" type="button">＋ Set budget</button></div>
+            <p class="muted-copy">A quick look at your monthly category limits.</p>
+            <div id="budgetList" class="budget-list"></div>
+            <div id="budgetAlerts" class="budget-alerts" aria-live="polite" hidden></div>
+            <div class="budget-note"><span>✦</span><p>Small choices add up. Keep an eye on the categories that matter most.</p></div>
+          </section>
+        </div>
+
+        <section class="surface-card category-manager" id="categories">
+          <div class="card-heading"><div><div class="eyebrow">PERSONALISE YOUR TRACKING</div><h2>Category management</h2></div></div>
+          <p class="muted-copy">Create custom income and expense categories. Default categories are protected. Categories linked to financial records cannot be deleted.</p>
+          <form id="categoryForm" class="category-create-form">
+            <label class="field-label" for="newCategoryName">Category name</label><input class="form-field" id="newCategoryName" name="name" maxlength="40" placeholder="e.g. Education" required>
+            <label class="field-label" for="newCategoryType">Category type</label><select class="form-field" id="newCategoryType" name="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+            <button class="primary-button" type="submit">＋ Add category</button>
+          </form>
+          <div class="category-columns"><div><h3>Expense categories</h3><div id="expenseCategoryList" class="category-list"></div></div><div><h3>Income categories</h3><div id="incomeCategoryList" class="category-list"></div></div></div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="surface-card savings-card" id="savings">
+            <div class="card-heading"><div><div class="eyebrow">THE FUTURE YOU'RE BUILDING</div><h2>Savings goals</h2></div><span class="goal-tag" id="goalCount">1 active goal</span></div>
+            <div class="goal-content"><div class="goal-symbol">⌁</div><div class="goal-main"><div class="goal-title-row"><div><h3 id="goalName">Your first goal</h3><p>One step closer to your next big idea.</p></div><strong id="goalPercent">0%</strong></div><div class="goal-track"><span id="goalProgress" style="width:0%"></span></div><div class="goal-amounts"><span id="goalSaved">₹0 saved</span><span id="goalTarget">Target ₹0</span></div></div></div>
+          </section>
+          <section class="insight-card" id="insights"><div class="insight-top"><span class="ai-star">✦</span><span>FINOVA INTELLIGENCE</span><span class="insight-live">PREVIEW</span></div><h2>A little more insight.<br><em>A lot more confidence.</em></h2><p>Explore an insight based on the transactions in your account.</p><div class="insight-result" id="insightResult">Add transactions to see insights based on your recorded finances.</div><button class="insight-button" id="askAI">Generate insight <span>↗</span></button></section>
+        </div>
+
+
+        <section class="surface-card upi-tracker" id="upi-tracker">
+          <div class="card-heading"><div><div class="eyebrow">SMART PAYMENT IMPORT</div><h2>UPI transaction tracker</h2></div><span class="upi-tag">MULTI-FORMAT IMPORT</span></div>
+          <p class="muted-copy">Import a statement from your bank or payment app. Supports CSV, PDF, Excel, OFX, QIF and TXT; files are read locally and previewed before saving.</p>
+          <div class="upi-import-grid">
+            <label class="upi-file-label" for="upiCsvFile"><strong>Choose transaction statement</strong><span id="upiFileName">No file selected · CSV, TSV, PDF, Excel, OFX, QFX, QIF, JSON, XML or images</span><input id="upiCsvFile" type="file" accept=".csv,.txt,.tsv,.pdf,.xlsx,.xls,.ofx,.qfx,.qif,.json,.xml,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,text/csv,text/tab-separated-values,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/json"></label>
+            <div class="upi-options"><label>Default category<select id="upiCategory" class="form-field"><option value="UPI transfers">UPI transfers</option><option value="Food & dining">Food &amp; dining</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Travel">Travel</option><option value="Education">Education</option><option value="Other">Other</option></select></label><label>Rows to import<select id="upiType" class="form-field"><option value="auto">Detect debit / credit</option><option value="expense">Treat all as expenses</option><option value="income">Treat all as income</option></select></label></div>
+          </div>
+          <div class="upi-actions"><button class="primary-button" id="upiPreviewBtn" type="button" disabled>Preview statement</button><span id="upiStatus" role="status" aria-live="polite">Your statement stays in this browser until you confirm an import.</span></div>
+          <div id="upiPreviewWrap" class="upi-preview-wrap" hidden><div class="upi-preview-head"><strong id="upiPreviewCount">Preview</strong><div class="upi-preview-actions"><button class="subtle-button" id="upiRepairBtn" type="button" disabled>Repair saved descriptions</button><button class="subtle-button" id="upiImportBtn" type="button" disabled>Import valid rows →</button></div></div><div class="upi-table-scroll"><table class="upi-table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="upiPreviewRows"></tbody></table></div></div>
+          <div class="upi-analytics" id="upiAnalytics">
+            <div class="upi-analytics-heading"><div><div class="eyebrow">PAYMENT BEHAVIOUR</div><h3>Your UPI spending analytics</h3><p>See how often you send money, who receives it and which people you pay repeatedly.</p></div><label class="upi-period-label">Period<select id="upiAnalyticsPeriod" class="form-field"><option value="all">All recorded time</option><option value="month">This month</option><option value="30">Last 30 days</option></select></label></div>
+            <div class="upi-analytics-metrics">
+              <article><span>Total money sent</span><strong id="upiSentTotal">₹0</strong><small id="upiSentCount">0 outgoing payments</small></article>
+              <article><span>People paid</span><strong id="upiPeopleCount">0</strong><small>Unique recipients identified</small></article>
+              <article><span>Most paid person</span><strong id="upiTopPerson">—</strong><small id="upiTopPersonMeta">No recipient data yet</small></article>
+              <article><span>Money received</span><strong id="upiReceivedTotal">₹0</strong><small id="upiReceivedCount">0 incoming payments</small></article>
+              <article><span>Top sender</span><strong id="upiTopSender">—</strong><small id="upiTopSenderMeta">No sender data yet</small></article><article><span>People who sent you money</span><strong id="upiSenderPeopleCount">0</strong><small id="upiSenderPeopleMeta">0 unique senders identified</small></article>
+            </div>
+            <div class="upi-analytics-columns">
+              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Who you pay</h4><p>Ranked by number of payments</p></div><span id="upiRecipientCount">0 recipients</span></div><div class="upi-recipient-table-wrap"><table class="upi-recipient-table"><thead><tr><th>Person / payee</th><th>Times paid</th><th>Total sent</th><th>Average</th></tr></thead><tbody id="upiRecipientRows"><tr><td colspan="4">Import a statement to see recipient insights.</td></tr></tbody></table></div></section>
+              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Who sent you money</h4><p>Incoming payments grouped by sender</p></div><span id="upiSenderCount">0 senders</span></div><div class="upi-recipient-table-wrap"><table class="upi-recipient-table"><thead><tr><th>Person / sender</th><th>Times received</th><th>Total received</th><th>Average</th></tr></thead><tbody id="upiSenderRows"><tr><td colspan="4">Import a statement with incoming payments to see senders.</td></tr></tbody></table></div></section>
+              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Repeated payments</h4><p>People you paid more than once</p></div></div><div id="upiRepeatPeople" class="upi-repeat-list"><p>Repeated recipients will appear here.</p></div></section>
+              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Repeated incoming payments</h4><p>People who sent you money more than once</p></div></div><div id="upiRepeatSenders" class="upi-repeat-list"><p>Repeated senders will appear here.</p></div></section>
+            </div>
+            <p class="upi-analytics-note" id="upiAnalyticsNote">Analytics are calculated from transactions saved in your signed-in FINOVA account. Recipient names are inferred from statement descriptions, so check ambiguous labels.</p>
+          </div>
+          <p class="upi-privacy">Security: never upload a statement containing full account numbers, card numbers, PINs, CVVs or passwords. FINOVA only needs date, description, debit/credit and amount.</p>
+        </section>
+
+        <section class="section-block ai-money-lab" id="ai-money-lab">
+          <div class="section-title-row"><div><div class="eyebrow">YOUR PERSONAL MONEY CO-PILOT</div><h2>AI money lab</h2><p class="muted-copy">Smart expense tracking, budget planning, forecasts and savings suggestions.</p></div><span class="ai-lab-badge">✦ SMART TOOLS</span></div>
+          <div class="ai-tools-grid">
+            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">⌁</div><div class="eyebrow">01 · SMART EXPENSE TRACKER</div><h3>Where is your money going?</h3><p>Groups your recorded expenses by category and highlights the largest spend area.</p><div id="aiExpenseBreakdown" class="ai-tool-result"></div><button class="ai-tool-button" id="refreshExpenseInsights">Analyse my expenses ↗</button></article>
+            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">▤</div><div class="eyebrow">02 · AI BUDGET PLANNER</div><h3>Build a balanced monthly plan.</h3><div class="ai-plan-fields"><label>Monthly take-home income (₹)<input id="planIncome" type="number" min="0" value="50000"></label><label>Fixed monthly costs (₹)<input id="planFixed" type="number" min="0" value="18000"></label><label>Savings target (₹)<input id="planSavings" type="number" min="0" value="10000"></label></div><button class="ai-tool-button" id="createBudgetPlan">Create my budget plan ↗</button><div id="aiBudgetResult" class="ai-tool-result" aria-live="polite">Enter your figures and generate a suggested plan.</div></article>
+            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">⌁</div><div class="eyebrow">03 · EXPENSE PREDICTION</div><h3>See where this month may end.</h3><p>Projects a simple month-end estimate from your recorded expense run-rate.</p><div id="aiForecastResult" class="ai-tool-result"></div><button class="ai-tool-button" id="runExpenseForecast">Predict month-end spend ↗</button></article>
+            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">✧</div><div class="eyebrow">04 · SMART SAVINGS ASSISTANT</div><h3>Make room for your next goal.</h3><p>Finds a practical savings opportunity using your recorded expenses and savings goal.</p><div id="aiSavingsResult" class="ai-tool-result"></div><button class="ai-tool-button" id="getSavingsTips">Find savings opportunities ↗</button></article>
+          </div>
+        </section>
+
+        <footer class="footer"><a class="footer-brand" href="#overview">FINOVA<span>.</span></a><span>Your Wealth. Your Way.</span><span>Secure account · User-entered data</span></footer>
+        <p class="disclaimer">FINOVA stores transactions you enter in your private Supabase account. It does not connect to bank accounts or fetch live card offers. Planning tools use transparent calculations and are educational, not financial advice.</p>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="transaction-dialog" id="transactionDialog">
+    <form id="transactionForm" method="dialog">
+      <div class="dialog-heading"><div><div class="eyebrow">RECORD A MONEY MOVE</div><h2>Add transaction</h2></div><button type="button" class="dialog-close" id="closeDialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="transactionName">Description</label>
+      <div class="description-picker"><label class="description-picker-label" for="descriptionSuggestion">Quick suggestions <span>(optional)</span></label><select class="form-field" id="descriptionSuggestion" aria-label="Choose a suggested transaction description"><option value="">Choose a description…</option><optgroup label="Food & groceries"><option>Groceries</option><option>Vegetables</option><option>Fruits</option><option>Supermarket</option><option>Restaurant</option><option>Food delivery</option><option>Coffee / snacks</option></optgroup><optgroup label="Travel & transport"><option>Fuel</option><option>Bus fare</option><option>Train ticket</option><option>Taxi / cab</option><option>Auto fare</option><option>Parking</option></optgroup><optgroup label="Home & bills"><option>House rent</option><option>Electricity bill</option><option>Water bill</option><option>Internet bill</option><option>Mobile recharge</option><option>Gas bill</option></optgroup><optgroup label="Shopping & lifestyle"><option>Clothing</option><option>Shopping</option><option>Entertainment</option><option>Movie tickets</option><option>Subscription</option><option>Personal care</option></optgroup><optgroup label="Health & education"><option>Medicines</option><option>Doctor / hospital</option><option>Books</option><option>College fees</option><option>Course fee</option></optgroup><optgroup label="Income"><option>Monthly salary</option><option>Freelance payment</option><option>Business income</option><option>Bonus</option><option>Gift received</option></optgroup><option value="__custom__">＋ Enter my own description</option></select></div>
+      <input class="form-field" id="transactionName" name="name" placeholder="Or type your own description (e.g. Weekly groceries)" maxlength="50" required autocomplete="off" aria-describedby="transactionNameHint">
+      <small class="description-hint" id="transactionNameHint">Select a suggestion above or enter any description you like.</small>
+      <div class="form-row"><div><label class="field-label" for="transactionAmount">Amount (₹)</label><input class="form-field" id="transactionAmount" name="amount" type="number" min="1" step="0.01" placeholder="0.00" required></div><div><label class="field-label" for="transactionType">Type</label><select class="form-field" id="transactionType" name="type"><option value="expense">Expense</option><option value="income">Income</option></select></div></div>
+      <label class="field-label" for="transactionCategory">Category</label><select class="form-field" id="transactionCategory" name="category"><option>Food & dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Salary</option><option>Other</option></select>
+      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="all-transactions-dialog" id="allTransactionsDialog" aria-labelledby="allTransactionsTitle">
+    <div class="all-transactions-shell">
+      <header class="all-transactions-header">
+        <div>
+          <div class="eyebrow">YOUR MONEY MOVES</div>
+          <h2 id="allTransactionsTitle">All transactions</h2>
+          <p>Search, review, edit, or remove your recorded transactions.</p>
+        </div>
+        <button type="button" class="dialog-close all-transactions-close" id="allTransactionsClose" aria-label="Close all transactions">×</button>
+      </header>
+      <div class="all-transactions-summary"><span>Transaction history</span><strong id="allTransactionCount">0 transactions</strong></div>
+      <div class="transaction-toolbar all-transactions-toolbar">
+        <label class="search-box"><span>⌕</span><input id="allTransactionSearch" type="search" placeholder="Search description or category..." aria-label="Search all transactions"></label>
+        <select id="allTransactionFilter" aria-label="Filter all transactions"><option value="all">All activity</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+      </div>
+      <div class="all-transactions-content">
+        <div class="transaction-list" id="allTransactionList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyAllTransactions" hidden>No transactions yet. Add your first transaction to get started.</div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="transaction-dialog" id="budgetDialog">
+    <form id="budgetForm" method="dialog">
+      <div class="dialog-heading"><div><div class="eyebrow">PLAN WITH PURPOSE</div><h2>Set monthly budget</h2></div><button type="button" class="dialog-close" id="closeBudgetDialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="budgetCategory">Category</label>
+      <select class="form-field" id="budgetCategory" name="category" required><option>Food &amp; dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Other</option></select>
+      <label class="field-label" for="budgetLimit">Monthly limit (₹)</label><input class="form-field" id="budgetLimit" name="limit" type="number" min="1" step="0.01" placeholder="e.g. 5000" required>
+      <p class="muted-copy">Saving an existing category updates its monthly limit. Your recorded expenses are kept.</p>
+      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelBudgetDialog">Cancel</button><button class="primary-button" type="submit">Save budget</button></div>
+    </form>
+  </dialog>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open FINOVA AI assistant"><span class="chat-launcher-spark">✦</span><span class="chat-launcher-label">Ask FINOVA AI</span><span class="chat-launcher-dot"></span></button>
+  <section class="chat-panel" id="chatPanel" aria-label="FINOVA AI assistant" aria-hidden="true">
+    <header class="chat-header"><div class="chat-avatar">F<span>✦</span></div><div class="chat-heading"><strong>FINOVA AI</strong><span><i></i> Personal finance assistant · English</span></div><button id="chatClear" class="chat-clear" type="button" aria-label="Clear chat history" title="Clear chat history">↺</button><button id="chatClose" class="chat-close" aria-label="Close assistant">×</button></header>
+    <div class="chat-trust-note">FINOVA AI · FREE ON-DEVICE MODEL · Your messages stay in this browser</div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message bot-message"><div class="message-avatar">F</div><div class="message-bubble"><strong>Hey! I'm FINOVA.</strong><p>I'm your personal finance assistant. Ask about your spending, income, budgets, savings goals or money management. I always reply in English.</p></div></div></div>
+    <div class="chat-quick-prompts" id="chatQuickPrompts"><button data-prompt="Show my financial summary">My summary</button><button data-prompt="How much did I earn and spend this month?">Income &amp; spending</button><button data-prompt="Where does most of my money go?">Top spending</button><button data-prompt="Compare this month with last month">Month comparison</button><button data-prompt="Explain compound interest with an example">Learn finance</button><button data-prompt="Give me three practical ways to save money">Saving tips</button></div>
+    <label class="chat-ai-consent" for="chatFinanceConsent"><input id="chatFinanceConsent" type="checkbox"><span><strong>Personalise with my FINOVA data</strong><br>When enabled, a limited summary of your FINOVA transactions, budgets and savings is processed by the AI model on this device only. It is not sent to an AI provider. Off by default.</span></label>
+    <form class="chat-composer" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="1200" placeholder="Message FINOVA AI…" aria-label="Message FINOVA AI"><button type="submit" aria-label="Send message">➤</button></form>
+    <div class="chat-footnote">AI-generated answers can be wrong. Never share PINs, CVVs, OTPs, passwords or full card details.</div>
+  </section>
+
+  <dialog class="more-info-dialog" id="moreInfoDialog" aria-labelledby="moreInfoTitle"><div class="more-info-content"><div class="dialog-heading"><div><div class="eyebrow">FINOVA WORKSPACE</div><h2 id="moreInfoTitle">Information</h2></div><button type="button" class="dialog-close" id="closeMoreInfo" aria-label="Close">×</button></div><div id="moreInfoBody" class="more-info-body"></div><div class="dialog-actions"><button type="button" class="primary-button" id="doneMoreInfo">Done</button></div></div></dialog>
+
+  <dialog class="transaction-dialog" id="renameCategoryDialog" aria-labelledby="renameCategoryTitle">
+    <form id="renameCategoryForm">
+      <div class="dialog-heading"><div><div class="eyebrow">PERSONALISE YOUR TRACKING</div><h2 id="renameCategoryTitle">Rename category</h2></div><button type="button" class="dialog-close" id="closeRenameCategory" aria-label="Close">×</button></div>
+      <label class="field-label" for="renameCategoryName">New category name</label>
+      <input class="form-field" id="renameCategoryName" name="name" maxlength="40" required>
+      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelRenameCategory" onclick="document.getElementById('renameCategoryDialog').close()">Cancel</button><button class="primary-button" type="submit">Save changes</button></div>
+    </form>
+  </dialog>
+  <dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitTitle"><div class="exit-dialog-content"><span class="eyebrow">FINOVA SESSION</span><h2 id="exitTitle">Do you want to exit?</h2><p>Your saved account data will remain safe. You can choose to stay in FINOVA or exit this app window.</p><div class="exit-dialog-actions"><button type="button" class="cancel-button" id="skipExit">Skip</button><button type="button" class="exit-confirm-button" id="confirmExit">Exit</button></div><p class="exit-dialog-note" id="exitNote" role="status" aria-live="polite"></p></div></dialog>
+  <dialog class="transaction-dialog profile-dialog" id="profileDialog" aria-labelledby="profileDialogTitle">
+ <div class="dialog-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h2 id="profileDialogTitle">Complete your profile</h2><p class="profile-intro">Add your personal and contact details. Your preferred name appears around FINOVA.</p></div><button class="dialog-close" id="profileClose" type="button" aria-label="Close profile">×</button></div>
+ <form id="profileForm">
+  <section class="profile-section"><h3>Personal information</h3><p>Tell us how to identify and address you.</p>
+   <div class="profile-photo-row"><div id="profilePhotoPreview" class="profile-photo-preview" role="img" aria-label="Profile picture preview">F</div><div><strong>Profile picture</strong><small>Choose a clear photo. It is saved in this browser on this device.</small><label class="profile-photo-upload" for="profilePhotoInput">Upload picture</label><input id="profilePhotoInput" type="file" accept="image/*" hidden><button id="profilePhotoRemove" class="profile-photo-remove" type="button">Remove picture</button></div></div>
+   <div class="profile-grid"><div class="profile-field"><label class="field-label" for="profileFullName">Full legal name <span>*</span></label><input class="form-field" id="profileFullName" name="fullName" maxlength="80" autocomplete="name" required placeholder="e.g. Sivaprasath"></div>
+   <div class="profile-field"><label class="field-label" for="profileDisplayName">Preferred name <span>*</span></label><input class="form-field" id="profileDisplayName" name="displayName" maxlength="30" autocomplete="nickname" required placeholder="e.g. Siva"></div>
+   <div class="profile-field"><label class="field-label" for="profileAge">Age</label><input class="form-field" id="profileAge" name="age" type="number" min="13" max="120" inputmode="numeric" placeholder="Your age"></div>
+   <div class="profile-field"><label class="field-label" for="profileEmail">Email address</label><input class="form-field" id="profileEmail" name="email" type="email" readonly aria-describedby="profileEmailNote"><small id="profileEmailNote" class="profile-hint">Your registered sign-in email.</small></div></div>
+  </section>
+  <section class="profile-section"><h3>Contact information</h3><p>Select your country code, then enter your mobile number.</p>
+   <div class="profile-field"><label class="field-label" for="profileMobile">Mobile number <span>*</span></label><input class="form-field" id="profileMobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Enter mobile number"><small class="profile-hint">Choose your country from the flag selector. We validate international number formats.</small><small class="profile-error" id="profileMobileError" aria-live="polite"></small></div>
+  </section>
+  <section class="profile-section"><h3>Address details</h3><p>Enter your current residential or mailing address.</p>
+   <div class="profile-field"><label class="field-label" for="profileAddressLine1">Address line 1 <span>*</span></label><input class="form-field" id="profileAddressLine1" name="addressLine1" maxlength="120" autocomplete="address-line1" required placeholder="House / flat number, street name"></div>
+   <div class="profile-field"><label class="field-label" for="profileAddressLine2">Address line 2</label><input class="form-field" id="profileAddressLine2" name="addressLine2" maxlength="120" autocomplete="address-line2" placeholder="Apartment, area, landmark (optional)"></div>
+   <div class="profile-grid"><div class="profile-field"><label class="field-label" for="profileCity">City <span>*</span></label><input class="form-field" id="profileCity" name="city" maxlength="80" autocomplete="address-level2" required placeholder="City"></div>
+   <div class="profile-field"><label class="field-label" for="profileDistrict">District / County</label><input class="form-field" id="profileDistrict" name="district" maxlength="80" autocomplete="address-level3" placeholder="District or county"></div>
+   <div class="profile-field"><label class="field-label" for="profileState">State / Province / Region <span>*</span></label><input class="form-field" id="profileState" name="state" maxlength="80" autocomplete="address-level1" required placeholder="State or province"></div>
+   <div class="profile-field"><label class="field-label" for="profilePostalCode">PIN / Postal code <span>*</span></label><input class="form-field" id="profilePostalCode" name="postalCode" maxlength="20" autocomplete="postal-code" required placeholder="Postal code"></div>
+   <div class="profile-field profile-country-field"><label class="field-label" for="profileCountry">Country <span>*</span></label><select class="form-field" id="profileCountry" name="country" autocomplete="country-name" required><option value="">Select country</option></select></div></div>
+  </section>
+  <div class="profile-password-row"><div><strong>Password</strong><span>For security, passwords aren't stored in profile details.</span></div><button class="cancel-button" id="profilePasswordReset" type="button">Send reset link</button></div>
+  <div class="dialog-actions"><button class="cancel-button" id="profileCancel" type="button">Close</button><button class="cancel-button" id="profileEdit" type="button" hidden>Edit profile</button><button class="primary-button" id="profileSave" type="submit">Save profile</button></div>
+  <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
+ </form>
+</dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="finova-brain.js?v=finova-fallback-20261217b"></script>
+  <script src="script.js?v=finova-xss-hardening-20261217b"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>if(window.supabase && window.FINOVA_CONFIG && window.FINOVA_CONFIG.supabaseUrl && !window.FINOVA_CONFIG.supabaseUrl.includes("YOUR_PROJECT_REF")) window.finovaSupabase=window.supabase.createClient(window.FINOVA_CONFIG.supabaseUrl,window.FINOVA_CONFIG.supabaseAnonKey);</script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="auth.js?v=upi-analytics-payee-extract-20261217"></script>
+  <script src="upi-tracker.js?v=upi-importer-audit-20261219"></script>
+  <script src="exit.js?v=finova-password-mask-20261217"></script>
+</body>
+</html>
