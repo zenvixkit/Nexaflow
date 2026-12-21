@@ -57,11 +57,6 @@ function renderTransactions(){
   renderTransactionList({searchId:"transactionSearch",filterId:"transactionFilter",listId:"transactionList",emptyId:"emptyTransactions",limit:5});
   renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"});
 }
-function openAllTransactions(){
-  renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"});
-  if(typeof allTransactionsDialog.showModal==="function")allTransactionsDialog.showModal();else allTransactionsDialog.setAttribute("open","");
-  document.getElementById("allTransactionSearch").focus();
-}
 function renderBudgets(){
   const list=document.getElementById("budgetList");list.replaceChildren();
   data.budgets.forEach(item=>{
@@ -386,14 +381,13 @@ document.getElementById("categoryForm").addEventListener("submit",async event=>{
   }catch(error){showToast("Could not add category: "+(error.message||"Please try again."));}
   finally{button.disabled=false;}
 });
-const allTransactionsDialog=document.getElementById("allTransactionsDialog");
 document.getElementById("transactionSearch").addEventListener("input",renderTransactions);
 document.getElementById("transactionFilter").addEventListener("change",renderTransactions);
-document.getElementById("allTransactionSearch").addEventListener("input",()=>renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"}));
-document.getElementById("allTransactionFilter").addEventListener("change",()=>renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"}));
-document.getElementById("viewAllTransactions").addEventListener("click",openAllTransactions);
-document.getElementById("allTransactionsClose").addEventListener("click",()=>allTransactionsDialog.close());
-allTransactionsDialog.addEventListener("click",event=>{if(event.target===allTransactionsDialog)allTransactionsDialog.close();});
+
+
+
+
+
 document.getElementById("askAI").addEventListener("click",()=>{
   const totalBudget=data.budgets.reduce((sum,item)=>sum+item.limit,0);
   const totalSpent=data.budgets.reduce((sum,item)=>sum+item.spent,0);
