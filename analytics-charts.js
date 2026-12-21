@@ -39,6 +39,35 @@
     });
     return svg;
   }
+  function createMonthlyBarSvg(labels,income,expenses){
+    const ns="http://www.w3.org/2000/svg",width=720,height=292,left=66,right=18,top=22,bottom=48;
+    const plotWidth=width-left-right,plotHeight=height-top-bottom,maxValue=Math.max(1000,...income,...expenses);
+    const scale=Math.pow(10,Math.floor(Math.log10(maxValue))),step=scale/2;
+    const ceiling=Math.ceil(maxValue*1.12/step)*step;
+    const y=value=>top+plotHeight-(value/ceiling)*plotHeight;
+    const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.setAttribute("role","img");svg.setAttribute("aria-label","Grouped monthly bar chart comparing income and expenses for the last six months");svg.classList.add("analytics-monthly-svg");
+    const add=(tag,attrs,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));parent.append(el);return el;};
+    const defs=add("defs",{});
+    [["incomeGradient","#55b88a","#328b66"],["expenseGradient","#e2ad72","#c27b48"]].forEach(([id,from,to])=>{const gradient=add("linearGradient",{id,x1:"0",y1:"0",x2:"0",y2:"1"},defs);add("stop",{offset:"0%","stop-color":from},gradient);add("stop",{offset:"100%","stop-color":to},gradient);});
+    for(let tick=0;tick<=4;tick++){
+      const value=ceiling*tick/4,yy=y(value);
+      add("line",{x1:left,y1:yy,x2:width-right,y2:yy,class:"analytics-gridline"});
+      const label=add("text",{x:left-11,y:yy+4,"text-anchor":"end",class:"analytics-axis-label"});
+      label.textContent=value>=1000?"₹"+(value/1000).toFixed(value%1000?1:0)+"k":"₹"+Math.round(value);
+    }
+    const groupWidth=plotWidth/labels.length,barWidth=Math.min(25,groupWidth*.25),gap=7;
+    labels.forEach((label,index)=>{
+      const center=left+groupWidth*(index+.5);
+      [[income[index],"incomeGradient","Income"],[expenses[index],"expenseGradient","Expenses"]].forEach(([value,fill,name],series)=>{
+        const barHeight=Math.max(0,(value/ceiling)*plotHeight),x=center+(series===0?-barWidth-gap/2:gap/2);
+        const rect=add("rect",{x,y:y(value),width:barWidth,height:Math.max(0,top+plotHeight-y(value)),rx:5,fill:"url(#"+fill+")",class:"analytics-monthly-bar"});
+        rect.append(document.createElementNS(ns,"title")).textContent=label+" · "+name+": "+money(value);
+      });
+      const monthLabel=add("text",{x:center,y:height-16,"text-anchor":"middle",class:"analytics-axis-label"});
+      monthLabel.textContent=label;
+    });
+    return svg;
+  }
   function renderMonthlyChart(transactions){
     const root=document.getElementById("monthlyCategoryChart");if(!root)return;
     const now=new Date();
@@ -52,7 +81,7 @@
       else if(item.type==="expense"||item.type==="debit")m.expense+=amount;
     });
     root.replaceChildren();
-    root.append(createTrendSvg(months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),months.map(m=>m.income),months.map(m=>m.expense),"Monthly income and expenses"));
+    root.append(createMonthlyBarSvg(months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),months.map(m=>m.income),months.map(m=>m.expense)));
     const totals=document.createElement("div");totals.className="monthly-totals";
     [["Income",months.reduce((s,m)=>s+m.income,0),"income"],["Expenses",months.reduce((s,m)=>s+m.expense,0),"expense"]].forEach(([label,value,type])=>{
       const item=document.createElement("div");item.className="monthly-total "+type;
