@@ -33,8 +33,12 @@ Deno.serve(async(req:Request)=>{
    const update:Record<string,unknown>={status:paid?"paid":"failed"};
    if(payment?.id)update.provider_payment_id=payment.id;
    if(paid)update.paid_at=new Date().toISOString();
-   const {error}=await admin.from("payment_orders").update(update).eq("provider_payment_link_id",linkId);
-   if(error){console.error("Payment status update failed",error.message);return new Response("Status update failed",{status:500});}
+   const {data:updated,error}=await admin.from("payment_orders").update(update).eq("provider_payment_link_id",linkId).select("id").maybeSingle();
+   if(error||!updated){
+    console.error("Payment status update failed",error?.message||"payment link record not found");
+    await admin.from("payment_webhook_events").delete().eq("provider_event_id",eventId);
+    return new Response("Status update failed; retry webhook",{status:500});
+   }
   }
   return new Response("Webhook accepted",{status:200});
  }catch(error){console.error("Webhook failed",error instanceof Error?error.message:"unknown");return new Response("Webhook processing failed",{status:500});}
