@@ -2529,3 +2529,10 @@ body.dark-theme .nx-bank-demo-dialog select.form-field{background:#111216;color:
 body.dark-theme .nx-bank-demo-success{background:#1b3024;border-color:#315b40;color:#9be0b2}
 body.dark-theme .nx-bank-demo-success>span{background:#254b33}
 body.dark-theme .nx-bank-demo-success small{color:#b6d8c0}
+
+/* Multi-user P2P demo wallet */
+.nx-demo-account-note{margin:10px 0 0;padding:10px 12px;border:1px solid var(--nx-line,#343126);border-radius:8px;color:var(--muted);font-size:9px;line-height:1.55}
+.nx-demo-note-field{grid-column:1/-1}
+.nx-demo-field select:focus,.nx-demo-field input:focus{outline:2px solid var(--gold,#c9a45e);outline-offset:1px}
+.nx-demo-actions button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:650px){.nx-demo-note-field{grid-column:auto}.nx-demo-wallet{grid-template-columns:1fr 1fr}.nx-demo-account-note{font-size:8px}}
