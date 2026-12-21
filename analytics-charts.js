@@ -12,38 +12,40 @@
     return Number.isNaN(date.getTime())?null:date;
   };
   const getData = () => window.FINOVA_APP?.getData?.() || {};
-  function renderCategoryChart(transactions){
+  function renderMonthlyChart(transactions){
     const root=document.getElementById("monthlyCategoryChart");if(!root)return;
-    const now=new Date(),month=now.getMonth(),year=now.getFullYear();
-    const totals=new Map();
+    const now=new Date();
+    const months=Array.from({length:6},(_,i)=>{const date=new Date(now.getFullYear(),now.getMonth()-5+i,1);return {date,income:0,expense:0};});
+    const map=new Map(months.map(m=>[m.date.getFullYear()+"-"+m.date.getMonth(),m]));
     transactions.forEach(item=>{
-      const date=localDate(item.occurredAt||item.date);
-      if(item.type!=="expense"||!date||date.getMonth()!==month||date.getFullYear()!==year)return;
-      const name=String(item.category||"Uncategorised");
-      totals.set(name,(totals.get(name)||0)+Number(item.amount||0));
+      const date=localDate(item.occurredAt||item.date);if(!date)return;
+      const m=map.get(date.getFullYear()+"-"+date.getMonth());if(!m)return;
+      const amount=Number(item.amount)||0;
+      if(item.type==="income"||item.type==="credit")m.income+=amount;
+      else if(item.type==="expense"||item.type==="debit")m.expense+=amount;
     });
-    const rows=[...totals.entries()].sort((a,b)=>b[1]-a[1]);
-    const total=rows.reduce((sum,row)=>sum+row[1],0);
+    const max=Math.max(1,...months.flatMap(m=>[m.income,m.expense]));
     root.replaceChildren();
-    if(!rows.length){const empty=document.createElement("p");empty.className="analytics-empty";empty.textContent="No expense records this month yet. Add an expense to see your category breakdown.";root.append(empty);return;}
-    rows.forEach(([name,amount],index)=>{
-      const row=document.createElement("div");row.className="category-chart-row";
-      const meta=document.createElement("div");meta.className="category-chart-meta";
-      const label=document.createElement("span");label.className="category-chart-name";label.textContent=name;
-      const value=document.createElement("strong");value.className="category-chart-value";value.textContent=money(amount);
-      meta.append(label,value);
-      const track=document.createElement("div");track.className="category-chart-track";
-      const fill=document.createElement("div");fill.className="category-chart-fill";
-      fill.style.setProperty("--bar-width",Math.max(2,amount/total*100)+"%");
-      fill.style.setProperty("--bar-color",palette[index%palette.length]);
-      track.append(fill);
-      const share=document.createElement("span");share.className="category-chart-share";share.textContent=(amount/total*100).toFixed(1)+"% of monthly expenses";
-      row.append(meta,track,share);root.append(row);
+    const chart=document.createElement("div");chart.className="monthly-chart";
+    months.forEach(m=>{
+      const col=document.createElement("div");col.className="monthly-month";
+      const bars=document.createElement("div");bars.className="monthly-bars";
+      [["income",m.income],["expense",m.expense]].forEach(([type,value])=>{
+        const bar=document.createElement("div");bar.className="monthly-bar "+type;
+        bar.style.setProperty("--bar-height",Math.max(2,value/max*100)+"%");
+        bar.title=(type==="income"?"Income: ":"Expenses: ")+money(value);bar.setAttribute("aria-label",bar.title);bars.append(bar);
+      });
+      const label=document.createElement("span");label.className="monthly-month-label";label.textContent=m.date.toLocaleDateString("en-IN",{month:"short"});
+      col.append(bars,label);chart.append(col);
     });
-    const summary=document.createElement("div");summary.className="analytics-total";
-    const caption=document.createElement("span");caption.textContent="Total expenses this month";
-    const amount=document.createElement("strong");amount.textContent=money(total);
-    summary.append(caption,amount);root.append(summary);
+    root.append(chart);
+    const totals=document.createElement("div");totals.className="monthly-totals";
+    [["Income",months.reduce((s,m)=>s+m.income,0),"income"],["Expenses",months.reduce((s,m)=>s+m.expense,0),"expense"]].forEach(([label,value,type])=>{
+      const item=document.createElement("div");item.className="monthly-total "+type;
+      const name=document.createElement("span");name.textContent=label;
+      const amount=document.createElement("strong");amount.textContent=money(value);item.append(name,amount);totals.append(item);
+    });
+    root.append(totals);
   }
   function renderWeeklyChart(transactions){
     const root=document.getElementById("weeklyAnalysisChart");if(!root)return;
@@ -74,7 +76,7 @@
   function render(){
     const data=getData();
     const transactions=Array.isArray(data.transactions)?data.transactions:[];
-    renderCategoryChart(transactions);renderWeeklyChart(transactions);
+    renderMonthlyChart(transactions);renderWeeklyChart(transactions);
   }
   document.addEventListener("finova:data-loaded",render);
   ["finova:transaction-added","finova:transaction-updated","finova:transaction-deleted"].forEach(name=>document.addEventListener(name,render));
