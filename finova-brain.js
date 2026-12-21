@@ -54,6 +54,7 @@
     const q=normalizeThanglish(question);
     if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q))return "greeting";
     if(/(help|what can you do|capabilit|how to use)/.test(q))return "help";
+    if(/(nexaflow|this app|the app|website|dashboard|feature|qr code|scan and pay|scan pay|upi|bank account|bank verification|add transaction|save transaction|edit transaction|delete transaction|analytics|category chart|weekly analysis|monthly analysis|dark mode|light mode|theme|sign in|sign up|password reset|login|log in|profile|export|import|not working|doesn't work|cannot|can't|error|failed|stuck|where can i|where do i|how do i|how to)/.test(q))return "app_help";
     if(/(financial health|health score|money health)/.test(q))return "health";
     if(/(compare|comparison|versus|vs\.?|difference).*(month|spend|expense)|this month.*last month|last month.*this month/.test(q))return "month_compare";
     if(/(last month|previous month|prior month)/.test(q))return "previous_month";
@@ -124,6 +125,21 @@
     const requested=amountMatch?Number((amountMatch[1]||amountMatch[2]).replace(/,/g,"")):0;
     let title="",body="";
     switch(intent){
+      case "app_help":{
+        title="NexaFlow app guide";
+        if(/qr|scan|upi/.test(q))body="To scan: open Payments, choose <b>Scan &amp; pay</b>, press <b>Start camera</b>, and allow camera access. Hold a UPI payment QR in view. The scanner reads UPI payment links; it does not itself transfer money or confirm that a payment succeeded. Check the recipient and amount in your UPI app before approving. Camera access needs the HTTPS website and browser permission. Never enter your UPI PIN in NexaFlow.";
+        else if(/bank|account aggregator|verification/.test(q))body="Use <b>Add bank account</b> in Payments and follow the on-screen bank and account verification steps. Entering details in NexaFlow is not the same as connecting to a live bank. Account Aggregator access requires an approved provider connection and your consent. I cannot confirm a live bank connection unless the app explicitly reports that service as active.";
+        else if(/transaction|income|expense|save transaction/.test(q))body="Open the transaction form, choose <b>Income</b> or <b>Expense</b>, enter the amount, description, category and date, then press <b>Save transaction</b>. Check that you are signed in and that the save confirmation appears. If saving fails, share the exact error text; I should not assume the record was saved.";
+        else if(/analytics|chart|weekly|monthly|category/.test(q))body="Open <b>Analytics</b> from the app navigation. The monthly category view groups recorded expenses by category for the current month. The weekly view compares recorded income and expenses across the latest seven days. Charts depend on transactions successfully loaded into your account.";
+        else if(/budget/.test(q))body="Open <b>Budgets</b> to create or review category spending limits. Budget insights compare recorded spending with the limits you have saved. They cannot include bills or purchases that have not been entered.";
+        else if(/saving|goal/.test(q))body="Open <b>Savings goals</b> to create a target and update the saved amount. NexaFlow can show progress and the remaining amount using the values recorded in your account.";
+        else if(/theme|dark mode|light mode|appearance/.test(q))body="Use the theme or appearance control in NexaFlow to switch between the available display themes. Your choice changes the app's appearance; it does not change financial records.";
+        else if(/sign in|sign up|login|log in|password|account access|profile/.test(q))body="NexaFlow uses account sign-in to load each user's own workspace. Use the sign-in or sign-up screen to access your account. If you forget your password, use the password-reset option and follow the email link. If sign-in succeeds but the dashboard does not load, share the exact error message so the database-loading issue can be diagnosed.";
+        else if(/payment|pay|razorpay|receive/.test(q))body="NexaFlow can prepare UPI payment intents for you to review and authorise in a supported UPI app. Merchant collection and payment confirmation require the configured payment provider and verified server-side status. A screen redirect or button click alone is not proof that money was received.";
+        else if(/not working|doesn't work|cannot|can't|error|failed|stuck/.test(q))body="I can help troubleshoot this. Tell me which NexaFlow screen or button you used, what you expected to happen, and the exact error message. Avoid sharing passwords, OTPs, UPI PINs, CVVs or full card details.";
+        else body="I can guide you through transactions, payments and QR scanning, bank-account connection status, analytics, budgets, savings goals, themes, sign-in and profile settings. Tell me the feature name or button you are trying to use, and I’ll give you the steps and explain any service limitations.";
+        break;
+      }
       case "greeting":
         title="👋 Hi, welcome to Nexaflow!";
         body="I can help you understand your recorded income, spending, budgets and savings goals, or explain everyday money topics like loans and interest. What would you like to figure out today? 😊";
@@ -266,7 +282,7 @@
     }
     if(intent!=="help")lastIntent=intent;
     if(matchedCategory)lastCategory=matchedCategory.name;
-    return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>Nexaflow BRAIN V9 · ENGLISH-ONLY FINANCIAL ASSISTANT</span>";
+    return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>Nexaflow AI · App and finance support</span>";
   }
   window.Nexaflow_BRAIN={reply,getIntent,version:"9.0.0"};
 })();
