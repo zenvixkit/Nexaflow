@@ -1300,3 +1300,145 @@ body.light-theme .nx-home-confirm small{color:#718096}
  body.light-theme .category-create-form{grid-template-columns:1fr}
  body.light-theme .page-heading{align-items:flex-start;gap:12px;flex-direction:column}
 }
+
+/* NEXAFLOW GLOBAL LIGHT THEME — white surfaces, blue fintech accents */
+:root{
+ --bg:#f5f8fc;--panel:#ffffff;--panel-2:#f1f6fc;--line:#e1e9f3;
+ --gold:#2864ad;--gold-light:#3978c5;--text:#172b45;--muted:#687b93;
+ --green:#18865b;--rose:#c65353;--violet:#6756ad;
+ color-scheme:light;
+}
+html{background:#f5f8fc;color-scheme:light}
+body{background:#f5f8fc!important;color:#172b45!important;color-scheme:light!important}
+.app-shell,.main-area,.page-content,.workspace,.content-area{background:#f5f8fc!important;color:#172b45!important}
+.sidebar{background:#fff!important;color:#172b45!important;border-right:1px solid #e3eaf3!important;box-shadow:4px 0 22px rgba(30,64,110,.045)}
+.brand,.brand-name,.footer-brand{color:#172b45!important}
+.brand-mark{background:#245fa8!important;color:#fff!important}
+.brand-dot,.footer-brand span{color:#397bc4!important}
+.side-caption,.eyebrow{color:#7890ad!important}
+.nav-link{color:#526983!important}
+.nav-link:hover,.nav-link.active{background:#edf4fc!important;color:#245fa8!important;box-shadow:inset 3px 0 #2864ad!important}
+.upgrade-card{background:#f0f6fd!important;border:1px solid #dce8f6!important;color:#1e3552!important}
+.upgrade-card p,.side-user span{color:#71849b!important}
+.side-user{border-color:#e6edf5!important}
+.topbar{background:rgba(255,255,255,.96)!important;color:#172b45!important;border-bottom:1px solid #e3eaf3!important;box-shadow:0 2px 12px rgba(30,64,110,.025)}
+.breadcrumb,.breadcrumb strong{color:#536983!important}
+.breadcrumb span{color:#a6b5c7!important}
+.top-profile strong{color:#1d3553!important}
+.top-profile span{color:#71849b!important}
+.avatar{background:#eaf2fc!important;color:#245fa8!important;border-color:#d6e4f4!important}
+.icon-button{color:#426487!important}
+.icon-button:hover{background:#edf4fc!important;color:#245fa8!important}
+.demo-pill{color:#245fa8!important;background:#f0f6fd!important;border-color:#d8e6f5!important}
+.page-heading h1,.page-heading h1 em,.section-title-row h2,.card-heading h2,.hero-copy h2,.hero-copy h2 em{color:#172f4e!important}
+.subheading,.hero-copy p,.muted-copy,.card-heading p{color:#6c7f96!important}
+.hero-card{background:linear-gradient(115deg,#fff 0%,#f0f6fd 65%,#e7f0fb 100%)!important;border:1px solid #dce7f4!important;box-shadow:0 8px 26px rgba(31,75,130,.06)}
+.hero-kicker,.text-link,.hero-index{color:#2864ad!important}
+.orbit{border-color:rgba(40,100,173,.17)!important}
+.coin-back{background:linear-gradient(140deg,#d9e8fa,#9dbce0)!important;color:#1f4f84!important;border-color:#b6cde9!important}
+.coin-front{background:linear-gradient(145deg,#fff,#eaf2fc)!important;color:#245fa8!important;border-color:#a9c3e2!important;box-shadow:inset 0 0 0 6px #f5f8fc,0 16px 38px rgba(35,77,126,.14)!important}
+.metric-card,.surface-card,.card,.transactions-card,.budget-card,.savings-card,.ai-tool-card,
+.category-manager,.upi-tracker,.nx-upi-payments,.nx-pay-card,.nx-pay-category-card,
+.insight-card,.goal-card,.analytics-card,.chart-card,.transaction-card{
+ background:#fff!important;color:#1b304c!important;border:1px solid #e2eaf3!important;
+ box-shadow:0 5px 22px rgba(25,57,96,.045)!important;
+}
+.metric-top,.metric-value,.metric-foot,.transaction-details strong,.section-title-row h2,
+.card-heading h2,.upi-analytics-heading h3{color:#1d3553!important}
+.metric-foot,.transaction-details span,.card-heading p,.section-title-row p{color:#71849b!important}
+.metric-icon,.transaction-symbol,.goal-symbol,.ai-tool-icon{background:#edf4fc!important;color:#2864ad!important}
+.gold-icon,.green-icon,.rose-icon,.violet-icon{background:#edf4fc!important;color:#2864ad!important}
+.insight-card{background:linear-gradient(135deg,#1d4f87,#286bb0)!important;color:#fff!important;border-color:#2c6fb3!important}
+.insight-card h2,.insight-card h2 em,.insight-card .eyebrow,.insight-card>p{color:#fff!important}
+.insight-result{background:rgba(255,255,255,.12)!important;color:#f5f9ff!important;border-left:3px solid #a8c9ed!important}
+.insight-button{color:#e4f0ff!important}
+.primary-button,.nx-pay-primary,.nx-pay-confirm,.nx-upi-submit,.ai-tool-button.primary{
+ background:#2864ad!important;color:#fff!important;border:1px solid #2864ad!important;
+ box-shadow:0 4px 12px rgba(40,100,173,.16)!important;
+}
+.primary-button:hover,.nx-pay-primary:hover,.nx-pay-confirm:hover,.nx-upi-submit:hover{
+ background:#1e4f8c!important;color:#fff!important;border-color:#1e4f8c!important;
+}
+button:not(.icon-button):not(.nav-link):not(.primary-button):not(.nx-pay-primary):not(.nx-pay-confirm):not(.nx-upi-submit){
+ color:#36516f;
+}
+input,select,textarea,.form-field,.search-box,.nx-home-form input,.nx-home-form select,
+.nx-home-amount,.transaction-toolbar select,.all-transactions-toolbar select{
+ color-scheme:light!important;background:#fff!important;color:#1c304a!important;
+ border:1px solid #d7e2ef!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder,.form-field::placeholder{color:#91a1b4!important;opacity:1}
+input:focus,select:focus,textarea:focus,.form-field:focus{
+ outline:none!important;border-color:#6a96c8!important;box-shadow:0 0 0 3px rgba(40,100,173,.12)!important
+}
+select option,select optgroup{background:#fff!important;color:#1c304a!important}
+label,.field-label{color:#425b78!important}
+.search-box{background:#fff!important}
+.search-box input{background:transparent!important}
+.transaction-row,.notification-item{border-color:#e8eef5!important}
+.transaction-row:hover{background:#f6f9fd!important}
+.transaction-toolbar,.all-transactions-toolbar{background:transparent!important}
+.subtle-button,.cancel-button,.transaction-action{background:#f5f8fc!important;color:#365a82!important;border:1px solid #d9e4f0!important}
+.transaction-action.delete{background:#fff5f4!important;color:#b34444!important;border-color:#f0d1ce!important}
+.category-create-form{background:#f7f9fc!important;border:1px solid #e5ecf4!important}
+.category-columns>div{background:#fff!important;border-color:#e5ecf4!important}
+.category-row{background:#f8fafd!important;color:#253b57!important;border-color:#e3ebf4!important}
+.category-row:hover{background:#f0f5fb!important;border-color:#cbdced!important}
+.category-row-actions button{background:#fff!important;color:#315f9f!important;border-color:#cfdaea!important}
+.category-row-actions .category-delete{color:#b34444!important;border-color:#f0d1ce!important}
+.budget-track,.goal-track{background:#e8eef6!important}
+.budget-track span,.goal-track span{background:#2864ad!important}
+.goal-title-row strong,.goal-amounts span:first-child{color:#2864ad!important}
+.goal-tag,.period-label,.nx-secure-pill{background:#edf4fc!important;color:#2864ad!important;border-color:#dce8f6!important}
+.upi-file-label{background:#f7f9fc!important;border:1px dashed #b8cbe1!important;color:#263e5d!important}
+.upi-file-label strong{color:#263e5d!important}.upi-file-label span{color:#71849b!important}
+.upi-analytics{border-top:1px solid #e4ebf4!important}
+.upi-analytics-metrics article{background:#f7f9fc!important;border:1px solid #e4ebf4!important;border-radius:14px;color:#1d304b!important;box-shadow:0 3px 12px rgba(24,45,75,.035)!important}
+.upi-analytics-metrics article span,.upi-analytics-metrics article small{color:#71849b!important}
+.upi-analytics-metrics article strong{color:#2864ad!important}
+.upi-analytics-panel{background:#fff!important;border:1px solid #e3eaf3!important;border-radius:15px;color:#1d304b!important}
+.upi-analytics-panel h4{color:#1d304b!important}
+.upi-analytics-panel p,.upi-analytics-panel-head>span{color:#71849b!important}
+.upi-recipient-table,.upi-table{color:#344d69!important}
+.upi-recipient-table th,.upi-table th{background:#f2f6fb!important;color:#5b718d!important;border-color:#e4ebf4!important}
+.upi-recipient-table td,.upi-table td{border-color:#e8eef5!important;color:#344d69!important}
+.upi-recipient-table tbody tr:hover,.upi-table tbody tr:hover{background:#f7fafe!important}
+.upi-repeat-list,.upi-preview-wrap,.upi-preview-head,.upi-payment-subpanel,.nx-upi-panel,.nx-upi-receive-preview{
+ background:#f7f9fc!important;color:#263d5a!important;border-color:#e3eaf3!important
+}
+.nx-upi-tab.active,.nx-upi-icon,.nx-upi-status,.nx-home-status{background:#edf4fc!important;color:#2864ad!important;border-color:#dce8f6!important}
+.nx-upi-tab{color:#657a94!important}
+.nx-upi-security,.nx-pay-security{background:#eff8f3!important;border-color:#d9eee2!important}
+.nx-upi-security p,.nx-pay-security p{color:#527763!important}
+.ai-tool-card h3,.ai-tool-card p{color:#263d5a!important}
+.ai-plan-fields input{background:#fff!important;color:#1d304b!important;border-color:#d7e2ef!important}
+.ai-tool-result{background:#f6f9fc!important;color:#405873!important;border-color:#e4ebf4!important}
+.ai-tool-button{color:#2864ad!important;border-color:#d3e0ef!important}
+.footer{border-color:#e2eaf3!important;color:#71849b!important}
+.disclaimer{color:#8796a9!important}
+.more-menu,.notification-panel,.profile-dialog,.transaction-dialog,.all-transactions-dialog,
+.more-info-dialog,.exit-dialog,.chat-panel,.chat-window{
+ background:#fff!important;color:#1d304b!important;border-color:#e1e9f2!important;
+ box-shadow:0 20px 60px rgba(22,42,70,.16)!important
+}
+.more-menu button,.notification-item-body p,.dialog-heading h2,.profile-dialog h2{color:#1d304b!important}
+.more-menu button:hover{background:#f1f6fc!important}
+.chat-messages,.chat-input-wrap{background:#fff!important;color:#1d304b!important}
+.chat-message .message-bubble{background:#f1f6fc!important;color:#1d304b!important}
+.transaction-dialog::backdrop,.profile-dialog::backdrop,.more-info-dialog::backdrop{background:rgba(22,36,56,.36)!important}
+.toast{background:#fff!important;color:#2864ad!important;border-color:#d7e2f0!important;box-shadow:0 8px 28px rgba(22,42,70,.12)!important}
+.auth-gate{background:#f3f7fc!important;color:#182b44!important}
+.auth-card{background:#fff!important;color:#182b44!important;border-color:#e2eaf3!important;box-shadow:0 24px 80px rgba(24,45,75,.12)!important}
+.auth-card p,.auth-security{color:#657991!important}
+.auth-field input{background:#fff!important;color:#1d304b!important;border-color:#d7e2ef!important}
+.auth-brand{color:#182b44!important}
+.nx-home-qr{background:#fff!important;border-color:#e2eaf3!important}
+.nx-home-qr p{color:#657991!important}.nx-home-qr a{color:#fff!important}
+.nx-home-confirm{background:#f7f9fc!important;border-color:#e2eaf3!important}
+.nx-home-confirm p{color:#405873!important}.nx-home-confirm small{color:#71849b!important}
+/* Theme switch stays within the requested white/blue family. */
+body.theme-blue{--bg:#f0f6fd;--panel:#fff;--panel-2:#eaf2fb;--line:#d8e5f3;--text:#16365c;--muted:#617c9c}
+body.theme-blue .page-content,body.theme-blue .main-area{background:#f0f6fd!important}
+body.theme-blue .topbar,body.theme-blue .sidebar,body.theme-blue .surface-card,body.theme-blue .metric-card{background:#fff!important}
+@media(max-width:760px){.page-content{padding:22px 16px}.topbar{padding:0 16px}.upi-analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.upi-analytics-columns{grid-template-columns:1fr}}
+@media(max-width:480px){.upi-analytics-metrics{grid-template-columns:1fr 1fr}.category-create-form{grid-template-columns:1fr}.page-heading{align-items:flex-start;gap:12px;flex-direction:column}}
