@@ -193,9 +193,9 @@ ACCURACY AND SAFETY:
 - Never request or repeat passwords, OTPs, UPI PINs, CVVs, card PINs or full card numbers. Never claim to access bank accounts or live financial markets.
 - Use ₹ and Indian number formatting for INR amounts. Be concise by default, but explain step by step when asked.`;
 
-    // Use the stable Gemini generateContent API. The Interactions API has a
-    // different supported-model matrix and was rejecting the configured 2.5 model.
-    const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+    // Use the current stable Flash model when GEMINI_MODEL is not explicitly set.
+    // Keep the model configurable through the server-side secret for controlled rollouts.
+    const model = (Deno.env.get("GEMINI_MODEL") || "gemini-3.8-flash").trim();
     const requestBody = JSON.stringify({
       systemInstruction: { parts: [{ text: systemRules }] },
       contents: [{ role: "user", parts: [{ text: [
