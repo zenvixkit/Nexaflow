@@ -1021,3 +1021,43 @@ body{background:var(--nx-bg);color:var(--nx-ink)}.app-shell,.main-area{backgroun
 @media(max-width:850px){.nx-pay-home{padding:22px 18px}.nx-pay-grid{grid-template-columns:1fr}.nx-pay-shortcuts{gap:9px}.nx-pay-shortcuts a{min-height:96px}.nx-pay-card{padding:20px}}@media(max-width:520px){.nx-pay-home{padding:17px 13px}.nx-pay-welcome{margin-top:2px}.nx-pay-welcome h1{font-size:25px}.nx-pay-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.nx-pay-shortcuts a{min-height:87px;border-radius:13px;gap:7px}.nx-pay-shortcuts strong{font-size:10px}.nx-shortcut-icon{width:37px;height:37px;border-radius:12px}.nx-pay-card{padding:17px;border-radius:16px}}
 
 .nx-home-qr{margin-top:14px;padding:15px;background:#fff;border:1px solid #e9e5f2;border-radius:13px;text-align:center}.nx-home-qr canvas{display:block;max-width:100%;height:auto;margin:0 auto}.nx-home-qr p{font-size:11px;color:#777486;margin:9px 0}.nx-home-qr a{display:block;text-decoration:none;padding:13px;margin-top:9px}.nx-home-qr[hidden]{display:none}
+
+/* Professional light theme refinement — consistent surfaces, legible controls and category manager */
+:root{--nx-purple:#2457a7;--nx-purple-dark:#1d4588;--nx-ink:#17243a;--nx-muted:#64748b;--nx-line:#e2e8f0;--nx-bg:#f4f7fb}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f7fb;color:#17243a}
+#categories.category-manager{padding:28px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,35,65,.055)}
+#categories .eyebrow{color:#4772ad;letter-spacing:1.35px;font-weight:750}
+#categories .card-heading h2{font-size:22px;font-weight:750;letter-spacing:-.45px;color:#17243a}
+#categories>p.muted-copy{max-width:760px;color:#64748b;font-size:13px;line-height:1.7;margin:8px 0 22px}
+#categories .category-create-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.72fr) auto;align-items:end;gap:14px;margin:0 0 28px;padding:18px;background:#f8fafc;border:1px solid #e8edf4;border-radius:14px}
+#categories .category-form-field{display:grid;gap:8px;min-width:0}
+#categories .category-form-field .field-label{display:block;grid-row:auto;margin:0;color:#34445c;font-size:12px;font-weight:650}
+#categories .category-form-field .form-field{width:100%;min-width:0;height:46px;min-height:46px;padding:0 13px;border:1px solid #d6deea;border-radius:9px;background:#fff;color:#17243a;font-size:13px;font-weight:500;box-shadow:0 1px 2px rgba(15,35,65,.025);color-scheme:light}
+#categories .category-form-field .form-field::placeholder{color:#9aa6b6;opacity:1}
+#categories .category-form-field .form-field:focus{outline:none;border-color:#4777bb;box-shadow:0 0 0 3px rgba(48,104,177,.12)}
+#categories .category-create-form .primary-button{height:46px;min-height:46px;padding:0 22px;border:1px solid #2457a7;border-radius:9px;background:#2457a7;color:#fff;font-size:12px;font-weight:700;box-shadow:0 3px 8px rgba(36,87,167,.16);white-space:nowrap}
+#categories .category-create-form .primary-button:hover{background:#1d4588}
+#categories .category-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#categories .category-columns>div{min-width:0;padding:18px;border:1px solid #e8edf4;border-radius:14px;background:#fff}
+#categories .category-columns h3{margin:0 0 14px;color:#27364d;font-size:13px;font-weight:750;letter-spacing:.1px}
+#categories .category-list{gap:9px}
+#categories .category-row{min-height:48px;padding:9px 11px 9px 14px;border:1px solid #e8edf4;border-radius:10px;background:#f8fafc;color:#26364d;font-size:12px;font-weight:600;transition:background .15s,border-color .15s}
+#categories .category-row:hover{background:#f1f5fa;border-color:#d8e2ef}
+#categories .category-row-actions{gap:7px;flex-shrink:0}
+#categories .category-row-actions button{min-height:30px;padding:6px 10px;border:1px solid #c9d7e9;border-radius:7px;background:#fff;color:#2457a7;font-size:10px;font-weight:700}
+#categories .category-row-actions button:hover{background:#edf4fc;border-color:#9fb8d9}
+#categories .category-row-actions .category-delete{border-color:#f0d4d4;background:#fff;color:#b44d4d}
+#categories .category-row-actions .category-delete:hover{background:#fff1f1;border-color:#e6b5b5}
+.nx-pay-home{color:#17243a}
+.nx-pay-kicker{color:#2457a7}
+.nx-pay-avatar{background:linear-gradient(145deg,#3974bd,#1d4588);box-shadow:0 8px 20px rgba(36,87,167,.18)}
+.nx-pay-shortcuts a{border-color:#e3e9f1;box-shadow:0 4px 16px rgba(25,48,78,.045)}
+.nx-pay-shortcuts a:hover{border-color:#b9cbe2}
+.nx-purple{background:#eaf1fa;color:#2457a7}
+.nx-blue{background:#edf4ff;color:#356fb8}
+.nx-pay-primary{background:#2457a7;box-shadow:0 6px 16px rgba(36,87,167,.16)}
+.nx-pay-primary:hover{background:#1d4588}
+.nx-secure-pill{background:#edf3fb;color:#2457a7}
+.nx-category-link{color:#2457a7}
+@media(max-width:760px){#categories.category-manager{padding:20px}#categories .category-create-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#categories .category-create-form .primary-button{grid-column:1/-1;width:100%}#categories .category-columns{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:480px){#categories.category-manager{padding:16px}#categories .category-create-form{grid-template-columns:minmax(0,1fr);padding:14px}#categories .category-create-form .primary-button{grid-column:auto}#categories .category-columns>div{padding:14px}#categories .category-row{align-items:flex-start;flex-wrap:wrap}#categories .category-row-actions{margin-left:auto}}
