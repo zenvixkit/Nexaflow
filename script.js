@@ -442,13 +442,16 @@ render();
   if(!launcher||!panel||!form||!input||!messages)return;
   // Remove legacy chat transcripts once after this update; keep finance data untouched.
   try{
-    const keys=[];
-    for(let i=0;i<localStorage.length;i++){
-      const key=localStorage.key(i);
-      if(key&&key.startsWith("nexaflow-chat-history:"))keys.push(key);
+    const resetKey="nexaflow-chat-history-reset-20261221";
+    if(localStorage.getItem(resetKey)!=="done"){
+      const keys=[];
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(key&&key.startsWith("nexaflow-chat-history:"))keys.push(key);
+      }
+      keys.forEach(key=>localStorage.removeItem(key));
+      localStorage.setItem(resetKey,"done");
     }
-    keys.forEach(key=>localStorage.removeItem(key));
-    localStorage.setItem("nexaflow-chat-history-reset-20261221","done");
   }catch(error){}
   let historyKey="nexaflow-chat-history:guest",history=[],historyPromise=null,sending=false;
   const setStatus=text=>{if(status)status.textContent=text;};
