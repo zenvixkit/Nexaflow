@@ -156,6 +156,41 @@
           <div class="category-columns"><div><h3>Expense categories</h3><div id="expenseCategoryList" class="category-list"></div></div><div><h3>Income categories</h3><div id="incomeCategoryList" class="category-list"></div></div></div>
         </section>
 
+        <section class="section-block" id="ai-money-lab" aria-labelledby="aiMoneyLabTitle">
+          <div class="section-title-row">
+            <div><div class="eyebrow">NEXAFLOW SMART TOOLS</div><h2 id="aiMoneyLabTitle">AI money lab</h2><p class="muted-copy">Explore your recorded spending, build a practical budget and estimate your month-end expenses.</p></div>
+            <span class="period-label">ACCOUNT DATA</span>
+          </div>
+          <div class="ai-tools-grid">
+            <article class="surface-card ai-tool-card">
+              <div class="ai-tool-icon" aria-hidden="true">◉</div><h3>Expense breakdown</h3><p>See where your recorded expenses are going by category.</p>
+              <div class="ai-tool-result" id="aiExpenseBreakdown" aria-live="polite">Loading your expense breakdown…</div>
+              <button class="ai-tool-button" id="refreshExpenseInsights" type="button">Refresh expense insights</button>
+            </article>
+            <article class="surface-card ai-tool-card">
+              <div class="ai-tool-icon" aria-hidden="true">▤</div><h3>Build a budget plan</h3><p>Enter monthly figures to split your flexible money into essentials, wants and a buffer.</p>
+              <div class="ai-plan-fields">
+                <label for="planIncome">Monthly income (₹)<input id="planIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 30000"></label>
+                <label for="planFixed">Fixed costs (₹)<input id="planFixed" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 10000"></label>
+                <label for="planSavings">Savings target (₹)<input id="planSavings" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 5000"></label>
+              </div>
+              <div class="ai-tool-result" id="aiBudgetResult" aria-live="polite">Enter your monthly figures to create a suggested plan.</div>
+              <button class="ai-tool-button" id="createBudgetPlan" type="button">Create budget plan</button>
+            </article>
+            <article class="surface-card ai-tool-card">
+              <div class="ai-tool-icon" aria-hidden="true">↗</div><h3>Monthly expense forecast</h3><p>A simple run-rate estimate based on expenses recorded so far this month.</p>
+              <div class="ai-tool-result" id="aiForecastResult" aria-live="polite">Your month-end estimate will appear here.</div>
+              <button class="ai-tool-button" id="runExpenseForecast" type="button">Run expense forecast</button>
+            </article>
+            <article class="surface-card ai-tool-card">
+              <div class="ai-tool-icon" aria-hidden="true">◎</div><h3>Savings suggestions</h3><p>Review your largest spending category and your current savings-goal gap.</p>
+              <div class="ai-tool-result" id="aiSavingsResult" aria-live="polite">Your savings suggestions will appear here.</div>
+              <button class="ai-tool-button" id="getSavingsTips" type="button">Get savings tips</button>
+            </article>
+          </div>
+          <p class="muted-copy">These tools calculate from transactions in your NexaFlow account. Forecasts and suggestions are estimates, not financial advice or bank-confirmed information.</p>
+        </section>
+
         <div class="lower-grid">
           <section class="surface-card savings-card" id="savings">
             <div class="card-heading"><div><div class="eyebrow">THE FUTURE YOU'RE BUILDING</div><h2>Savings goals</h2></div><span class="goal-tag" id="goalCount">1 active goal</span></div>
