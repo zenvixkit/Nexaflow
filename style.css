@@ -2310,3 +2310,17 @@ body.dark-theme .nx-pay-shortcuts .nx-add-bank-shortcut{background:#171916!impor
 body.dark-theme .nx-pay-shortcuts .nx-add-bank-shortcut strong{color:#f3f0e8!important}
 @media(max-width:850px){.nx-pay-shortcuts .nx-add-bank-shortcut{min-height:96px}}
 @media(max-width:520px){.nx-pay-shortcuts .nx-add-bank-shortcut{min-height:87px;border-radius:13px;gap:7px;padding:8px}.nx-pay-shortcuts .nx-add-bank-shortcut strong{font-size:10px}}
+
+
+/* Add bank account shortcut: match the shared payment-card theme and dimensions. */
+.nx-pay-shortcuts .nx-add-bank-shortcut{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:110px!important;margin:0!important;padding:12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;border:1px solid var(--nx-line,#e8e2d5)!important;border-radius:17px!important;background:var(--card,#fff)!important;color:var(--nx-ink,#24251f)!important;box-shadow:0 5px 20px rgba(38,28,80,.035)!important;font:inherit!important;text-decoration:none!important;cursor:pointer!important;transition:transform .18s,border-color .18s,background-color .18s,color .18s!important}
+.nx-pay-shortcuts .nx-add-bank-shortcut:hover{transform:translateY(-2px)!important;border-color:var(--nx-accent,#c9a45e)!important}
+.nx-pay-shortcuts .nx-add-bank-shortcut:focus-visible{outline:3px solid var(--nx-accent,#c9a45e)!important;outline-offset:3px!important}
+.nx-pay-shortcuts .nx-add-bank-shortcut .nx-shortcut-icon{flex:0 0 43px!important}
+.nx-pay-shortcuts .nx-add-bank-shortcut strong{display:block!important;margin:0!important;padding:0!important;font-size:12px!important;font-weight:700!important;line-height:1.3!important;color:inherit!important}
+body.light-theme .nx-pay-shortcuts .nx-add-bank-shortcut{background:#fff!important;color:#24251f!important;border-color:#e8e2d5!important}
+body.dark-theme .nx-pay-shortcuts .nx-add-bank-shortcut{background:#171916!important;color:#f3f0e8!important;border-color:#343126!important}
+body.light-theme .nx-pay-shortcuts .nx-add-bank-shortcut .nx-shortcut-icon{background:#fff1e7!important;color:#b7792e!important}
+body.dark-theme .nx-pay-shortcuts .nx-add-bank-shortcut .nx-shortcut-icon{background:#3b321e!important;color:#e5ca91!important}
+@media(max-width:850px){.nx-pay-shortcuts .nx-add-bank-shortcut{min-height:96px!important}}
+@media(max-width:520px){.nx-pay-shortcuts .nx-add-bank-shortcut{min-height:87px!important;border-radius:13px!important;gap:7px!important;padding:8px!important}.nx-pay-shortcuts .nx-add-bank-shortcut strong{font-size:10px!important}.nx-pay-shortcuts .nx-add-bank-shortcut .nx-shortcut-icon{flex-basis:37px!important}}
