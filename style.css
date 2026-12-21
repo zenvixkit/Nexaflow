@@ -2686,3 +2686,39 @@ body.dark-theme .nx-scan-camera-select{
 }
 body.dark-theme .nx-scan-upload{background:#1d201b!important;border-color:#51452e!important}
 body.dark-theme .nx-scan-upload input{color:#c5c1b5!important}
+
+
+/* NexaFlow AI Money Lab — complete dark-theme surfaces */
+body.dark-theme .ai-lab-badge{
+  background:#242116!important;color:#e5ca91!important;border-color:#665638!important;
+}
+body.dark-theme .ai-tools-grid .ai-tool-card,
+body.dark-theme .ai-tool-card{
+  background:#191c17!important;color:#f3f0e8!important;border-color:#393a30!important;
+}
+body.dark-theme .ai-tool-card h3,
+body.dark-theme .ai-tool-card strong{color:#f3f0e8!important}
+body.dark-theme .ai-tool-card>p,
+body.dark-theme .ai-plan-fields label{color:#b9b9ad!important}
+body.dark-theme .ai-tool-icon{
+  background:#29271f!important;color:#e5ca91!important;border-color:#665638!important;
+}
+body.dark-theme .ai-tool-result{
+  background:#11130f!important;color:#e2e0d7!important;border-color:#3d3d32!important;
+}
+body.dark-theme .ai-tool-result strong{color:#e5ca91!important}
+body.dark-theme .ai-tool-result .ai-result-row{border-color:#34362d!important}
+body.dark-theme .ai-tool-button{
+  background:#29271f!important;color:#e5ca91!important;border-color:#76613a!important;
+}
+body.dark-theme .ai-tool-button:hover{background:#393426!important}
+body.dark-theme .ai-plan-fields input,
+body.dark-theme .ai-plan-fields select,
+body.dark-theme .ai-tool-card input,
+body.dark-theme .ai-tool-card select,
+body.dark-theme .ai-tool-card textarea{
+  background:#11130f!important;color:#f3f0e8!important;border-color:#454638!important;color-scheme:dark!important;
+}
+body.dark-theme .ai-tool-card input::placeholder,
+body.dark-theme .ai-tool-card textarea::placeholder{color:#858779!important}
+body.dark-theme .ai-tool-card :focus-visible{outline-color:#c9a45e!important}
