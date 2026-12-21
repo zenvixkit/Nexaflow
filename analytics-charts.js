@@ -61,7 +61,7 @@
     });
     root.append(totals);
   }
-  function function renderWeeklyChart(transactions){
+  function renderWeeklyChart(transactions){
     const root=document.getElementById("weeklyAnalysisChart");if(!root)return;
     const today=new Date();today.setHours(0,0,0,0);
     const days=Array.from({length:7},(_,index)=>{const date=new Date(today);date.setDate(today.getDate()-6+index);return {date,key:dateKey(date),income:0,expense:0};});
