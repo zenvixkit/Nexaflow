@@ -11,3 +11,6 @@ verify_jwt = true
 
 [functions.razorpay-webhook]
 verify_jwt = false
+
+[functions.bank-account-aa]
+verify_jwt = true
