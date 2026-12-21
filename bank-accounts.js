@@ -48,13 +48,19 @@
     const button = $("nxBankConsentSubmit"), mobile = $("nxBankMobile").value.replace(/\D/g, "");
     if (!/^\d{10}$/.test(mobile) || !$("nxBankConsentCheck").checked) return;
     button.disabled = true;
+    const approvalWindow = window.open("about:blank", "_blank");
+    if (approvalWindow) approvalWindow.opener = null;
     $("nxBankConsentStatus").textContent = "Creating a secure consent request…";
     try {
       const result = await invoke({ action: "create-consent", mobileNumber: mobile });
       if (!result.approvalUrl) throw new Error("The provider did not return a consent approval link.");
       $("nxBankConsentDialog").close();
       say("Consent request created. Complete the approval journey in the secure Account Aggregator page.");
-      window.open(result.approvalUrl, "_blank", "noopener,noreferrer");
+      if (approvalWindow) approvalWindow.location.href = result.approvalUrl;
+      else {
+        const link = document.createElement("a"); link.href = result.approvalUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Open secure bank approval";
+        statusEl.append(" ", link);
+      }
       await loadConnections();
     } catch (error) {
       $("nxBankConsentStatus").textContent = error.message || "Could not start bank linking.";
