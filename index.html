@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-  <link rel="stylesheet" href="style.css?v=nexaflow-ai-white-gold-20261222">
+  <link rel="stylesheet" href="style.css?v=nexaflow-two-major-charts-20261222">
 </head>
 <body>
   <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">N</span> NEXAFLOW<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to NEXAFLOW? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
@@ -112,16 +112,16 @@
         </section>
 
         <section class="analytics-section" id="analytics" aria-labelledby="analyticsTitle">
-          <div class="analytics-heading"><div><div class="eyebrow">UNDERSTAND YOUR MONEY</div><h2 id="analyticsTitle">Spending analytics</h2><p class="muted-copy">Explore your monthly category spending and your activity across the last seven days.</p></div><span class="analytics-period">LIVE ACCOUNT DATA</span></div>
+          <div class="analytics-heading"><div><div class="eyebrow">UNDERSTAND YOUR MONEY</div><h2 id="analyticsTitle">Spending analytics</h2><p class="muted-copy">Compare monthly income and expenses, then review the last seven days.</p></div><span class="analytics-period">LIVE ACCOUNT DATA</span></div>
           <div class="analytics-grid">
             <article class="surface-card analytics-card" aria-labelledby="categoryAnalyticsTitle">
-              <div class="card-heading"><div><div class="eyebrow">THIS MONTH</div><h3 id="categoryAnalyticsTitle">Category analysis</h3></div><span class="analytics-card-icon">◒</span></div>
-              <p class="muted-copy">Expense breakdown by category.</p>
-              <div class="category-chart" id="monthlyCategoryChart" aria-live="polite"><p class="analytics-empty">Loading your category analysis…</p></div>
+              <div class="card-heading"><div><div class="eyebrow">THIS MONTH</div><h3 id="categoryAnalyticsTitle">Monthly analysis</h3></div><span class="analytics-card-icon">◒</span></div>
+              <p class="muted-copy">Income vs expenses over the last six months.</p>
+              <div class="monthly-analysis-chart" id="monthlyCategoryChart" aria-live="polite"><p class="analytics-empty">Loading your monthly analysis…</p></div><div class="weekly-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div>
             </article>
             <article class="surface-card analytics-card" aria-labelledby="weeklyAnalyticsTitle">
               <div class="card-heading"><div><div class="eyebrow">LAST 7 DAYS</div><h3 id="weeklyAnalyticsTitle">Weekly analysis</h3></div><span class="analytics-card-icon">▥</span></div>
-              <p class="muted-copy">Daily income compared with expenses.</p>
+              <p class="muted-copy">Daily income vs expenses over the last seven days.</p>
               <div class="weekly-chart" id="weeklyAnalysisChart" aria-live="polite"><p class="analytics-empty">Loading your weekly analysis…</p></div>
               <div class="weekly-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div>
             </article>
@@ -540,7 +540,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="finova-brain.js?v=nexaflow-ai-app-help-v10b-20261221"></script>
   <script src="script.js?v=nexaflow-ai-app-guide-20261221"></script>
-  <script src="analytics-charts.js?v=monthly-category-weekly-analytics-20261221"></script>
+  <script src="analytics-charts.js?v=monthly-weekly-income-expense-20261222" defer></script>
   <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
