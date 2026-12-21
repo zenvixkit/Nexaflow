@@ -272,13 +272,13 @@
       return mapMatrix([headers,...rows.map(row=>headers.map(key=>row[key]??""))],forcedType);
     }
     if(ext==="xlsx"||ext==="xls"){
-      if(!window.XLSX)throw new Error("Excel reader didn't load. Check your internet connection and refresh FINOVA.");
+      if(!window.XLSX)throw new Error("Excel reader didn't load. Check your internet connection and refresh Nexaflow.");
       const workbook=window.XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});
       const sheet=workbook.Sheets[workbook.SheetNames[0]];
       return mapMatrix(window.XLSX.utils.sheet_to_json(sheet,{header:1,raw:false,defval:""}),forcedType);
     }
     if(ext==="pdf"){
-      if(!window.pdfjsLib)throw new Error("PDF reader didn't load. Check your internet connection and refresh FINOVA.");
+      if(!window.pdfjsLib)throw new Error("PDF reader didn't load. Check your internet connection and refresh Nexaflow.");
       window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
       const pdf=await window.pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
       if(pdf.numPages>100)throw new Error("For safety, PDF statements are limited to 100 pages per file.");
@@ -460,9 +460,9 @@
     if(!window.confirm("Repair only missing or 'undefined' saved descriptions by matching each existing transaction to exactly one statement row with the same date, amount and debit/credit type? No transactions will be added and no financial values will be changed."))return;
     button.disabled=true;status("Safely matching preview rows to existing transactions…");
     try{
-      if(!window.FINOVA_DB?.repairTransactionDescriptions)throw new Error("Safe repair is unavailable. Refresh FINOVA and try again.");
+      if(!window.FINOVA_DB?.repairTransactionDescriptions)throw new Error("Safe repair is unavailable. Refresh Nexaflow and try again.");
       const result=await window.FINOVA_DB.repairTransactionDescriptions(previewRows,message=>status(message));
-      status("Descriptions repaired: "+result.repaired+". Refreshing FINOVA analytics…");
+      status("Descriptions repaired: "+result.repaired+". Refreshing Nexaflow analytics…");
       await window.FINOVA_DB.refreshAccountData();
       status("Description repair complete: "+result.repaired+" repaired, "+result.ambiguous+" skipped as ambiguous, "+result.unmatched+" unmatched, "+(result.invalidRows||0)+" invalid preview rows skipped. "+result.remainingMissing+" missing descriptions remain. Import is disabled to prevent accidental duplicates.");
       $("upiImportBtn").disabled=true;
@@ -472,10 +472,10 @@
   });
   $("upiImportBtn").addEventListener("click",async()=>{
     const button=$("upiImportBtn");if(button.disabled||!previewRows.length)return;
-    if(!window.confirm("Import the valid statement rows into this signed-in FINOVA account? Existing records will not be deleted. Possible duplicates will be skipped."))return;
+    if(!window.confirm("Import the valid statement rows into this signed-in Nexaflow account? Existing records will not be deleted. Possible duplicates will be skipped."))return;
     button.disabled=true;status("Checking existing records and importing…");
     try{
-      if(!window.FINOVA_DB?.importTransactions)throw new Error("Secure import unavailable. Refresh FINOVA and try again.");
+      if(!window.FINOVA_DB?.importTransactions)throw new Error("Secure import unavailable. Refresh Nexaflow and try again.");
       const result=await window.FINOVA_DB.importTransactions(previewRows);await window.FINOVA_DB.refreshAccountData();
       status("Import complete: "+result.imported+" added, "+result.duplicates+" possible duplicates skipped.");previewRows=[];$("upiPreviewCount").textContent="Import complete";
       document.dispatchEvent(new CustomEvent("finova:transaction-added"));
