@@ -1,0 +1,47 @@
+name: Deploy NexaFlow bank account integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+      - ".github/workflows/supabase-bank-deploy.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' && secrets.SUPABASE_DB_PASSWORD != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Link Supabase project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase link --project-ref kofsvbivhxwqgojnprqf --password "$SUPABASE_DB_PASSWORD"
+      - name: Apply database migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase db push
+      - name: Deploy authenticated bank account function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy bank-account-aa --project-ref kofsvbivhxwqgojnprqf
+      - name: Configure Setu AA credentials when available
+        if: ${{ secrets.SETU_AA_CLIENT_ID != '' && secrets.SETU_AA_CLIENT_SECRET != '' && secrets.SETU_AA_PRODUCT_INSTANCE_ID != '' }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SETU_AA_CLIENT_ID: ${{ secrets.SETU_AA_CLIENT_ID }}
+          SETU_AA_CLIENT_SECRET: ${{ secrets.SETU_AA_CLIENT_SECRET }}
+          SETU_AA_PRODUCT_INSTANCE_ID: ${{ secrets.SETU_AA_PRODUCT_INSTANCE_ID }}
+          SETU_AA_ENV: ${{ secrets.SETU_AA_ENV }}
+          SETU_AA_BASE_URL: ${{ secrets.SETU_AA_BASE_URL }}
+          APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
+        run: |
+          supabase secrets set SETU_AA_CLIENT_ID="$SETU_AA_CLIENT_ID" SETU_AA_CLIENT_SECRET="$SETU_AA_CLIENT_SECRET" SETU_AA_PRODUCT_INSTANCE_ID="$SETU_AA_PRODUCT_INSTANCE_ID" SETU_AA_ENV="${SETU_AA_ENV:-sandbox}" SETU_AA_BASE_URL="$SETU_AA_BASE_URL" APP_ORIGIN="${APP_ORIGIN:-https://zenvixkit.github.io}"
+      - name: Explain missing Supabase deployment credentials
+        if: ${{ secrets.SUPABASE_ACCESS_TOKEN == '' || secrets.SUPABASE_DB_PASSWORD == '' }}
+        run: echo "Skipped deployment because SUPABASE_ACCESS_TOKEN and/or SUPABASE_DB_PASSWORD are not configured as GitHub Actions secrets."
