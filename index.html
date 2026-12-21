@@ -333,9 +333,23 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="nexaflow-brain.js?v=nexaflow-fallback-20261217b"></script>
   <script src="script.js?v=nexaflow-xss-hardening-20261217b"></script>
-  <script src="config.js"></script>
+  <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>if(window.supabase && window.NEXAFLOW_CONFIG && window.NEXAFLOW_CONFIG.supabaseUrl && !window.NEXAFLOW_CONFIG.supabaseUrl.includes("YOUR_PROJECT_REF")) window.nexaflowSupabase=window.supabase.createClient(window.NEXAFLOW_CONFIG.supabaseUrl,window.NEXAFLOW_CONFIG.supabaseAnonKey);</script>
+  <script>
+    // Keep the names aligned with config.js and auth.js.
+    (() => {
+      const cfg = window.FINOVA_CONFIG;
+      if (!window.supabase || !cfg?.supabaseUrl || !cfg?.supabaseAnonKey || cfg.supabaseUrl.includes("YOUR_PROJECT_REF")) {
+        console.error("NexaFlow: Supabase SDK or project configuration is missing.");
+        return;
+      }
+      try {
+        window.finovaSupabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+      } catch (error) {
+        console.error("NexaFlow: Supabase client initialization failed.", error);
+      }
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
