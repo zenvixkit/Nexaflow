@@ -174,7 +174,6 @@
     $("nxBankMobile")?.focus();
   };
   $("nxBankLink").addEventListener("click", openBankLinkDialog);
-  $("nxAddBankShortcut")?.addEventListener("click", openBankLinkDialog);
   $("nxBankImport").addEventListener("click", () => {
     $("upi-tracker").scrollIntoView({ behavior: "smooth", block: "start" });
     $("upiCsvFile")?.click();
