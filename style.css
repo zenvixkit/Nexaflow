@@ -3020,3 +3020,13 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .analytics-trend-point{stroke:var(--surface);stroke-width:2;vector-effect:non-scaling-stroke;cursor:help}
 .analytics-trend-point.income{fill:#43a77b}
 .analytics-trend-point.expense{fill:#d18b58}
+
+/* Professional monthly income and expense comparison */
+.analytics-monthly-svg{display:block;width:100%;height:auto;overflow:visible;margin:14px 0 4px}
+.analytics-monthly-bar{transition:opacity .18s ease,filter .18s ease;cursor:help}
+.analytics-monthly-bar:hover{filter:brightness(1.12)}
+.monthly-totals{gap:12px}
+.monthly-total{padding:14px 15px;border:1px solid var(--line);border-radius:12px}
+.monthly-total span{font-size:11px;letter-spacing:.02em}
+.monthly-total strong{font:700 17px var(--display);margin-top:2px}
+@media(max-width:520px){.analytics-monthly-svg{margin-top:8px}.monthly-totals{gap:8px}.monthly-total{padding:11px 10px}.monthly-total strong{font-size:14px}}
