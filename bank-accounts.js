@@ -168,7 +168,13 @@
     } catch (error) { say(error.message || "Bank account action failed.", true); }
     finally { button.disabled = false; }
   });
-  $("nxBankLink").addEventListener("click", () => createConsentDialog().showModal());
+  const openBankLinkDialog = () => {
+    const dialog = createConsentDialog();
+    if (!dialog.open) dialog.showModal();
+    $("nxBankMobile")?.focus();
+  };
+  $("nxBankLink").addEventListener("click", openBankLinkDialog);
+  $("nxAddBankShortcut")?.addEventListener("click", openBankLinkDialog);
   $("nxBankImport").addEventListener("click", () => {
     $("upi-tracker").scrollIntoView({ behavior: "smooth", block: "start" });
     $("upiCsvFile")?.click();
