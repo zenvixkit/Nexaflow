@@ -18,7 +18,7 @@
     clearTimeout(notify.timer);
     notify.timer=setTimeout(()=>toast.classList.remove("show"),4500);
   };
-  const setMode=next=>{mode=next;recoveryMode=false;modeLabel.textContent=mode==="signin"?"Welcome back":mode==="signup"?"Create your FINOVA account":"Reset your password";submit.textContent=mode==="signin"?"Sign in":mode==="signup"?"Create account":"Update password";toggle.hidden=mode==="reset";forgot.hidden=mode!=="signin";confirmField.hidden=mode!=="signup"&&mode!=="reset";password2.required=mode==="signup"||mode==="reset";document.getElementById("authPassword").autocomplete=mode==="reset"?"new-password":"current-password";say("");};
+  const setMode=next=>{mode=next;recoveryMode=false;modeLabel.textContent=mode==="signin"?"Welcome back":mode==="signup"?"Create your Nexaflow account":"Reset your password";submit.textContent=mode==="signin"?"Sign in":mode==="signup"?"Create account":"Update password";toggle.hidden=mode==="reset";forgot.hidden=mode!=="signin";confirmField.hidden=mode!=="signup"&&mode!=="reset";password2.required=mode==="signup"||mode==="reset";document.getElementById("authPassword").autocomplete=mode==="reset"?"new-password":"current-password";say("");};
   toggle.addEventListener("click",()=>setMode(mode==="signin"?"signup":"signin"));
   forgot.addEventListener("click",async()=>{
     const email=document.getElementById("authEmail").value.trim();
@@ -80,7 +80,7 @@
     if(edit)edit.hidden=editing;
   };
   const refreshProfileHeader=(metadata,email)=>{
-    const fullName=String(metadata.display_name||metadata.full_name||metadata.name||email?.split("@")[0]||"FINOVA member").trim();
+    const fullName=String(metadata.display_name||metadata.full_name||metadata.name||email?.split("@")[0]||"Nexaflow member").trim();
     const top=document.querySelector(".top-profile");
     if(top){const avatar=top.querySelector(".avatar"),name=top.querySelector("strong"),detail=top.querySelector(".profile-label>span");setAvatar(avatar,email||fullName,storedProfilePhoto());if(name)name.textContent=fullName;if(detail)detail.textContent=email||"Personal finance workspace";}
     const side=document.querySelector(".side-user strong");if(side)side.textContent=email||fullName;
@@ -200,19 +200,19 @@
       const email=String(user.email||"");
       const metadata=user.user_metadata||{};
       const fullName=String(metadata.display_name||metadata.full_name||metadata.name||[metadata.first_name,metadata.last_name].filter(Boolean).join(" ")||"").trim();
-      const emailName=(email.split("@")[0]||"FINOVA member").replace(/[._-]+/g," ").replace(/\b\w/g,char=>char.toUpperCase()).trim();
-      const displayName=fullName||emailName||"FINOVA member";
+      const emailName=(email.split("@")[0]||"Nexaflow member").replace(/[._-]+/g," ").replace(/\b\w/g,char=>char.toUpperCase()).trim();
+      const displayName=fullName||emailName||"Nexaflow member";
       const initials=(fullName||email.split("@")[0]||"F").split(/[\s._-]+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join("")||"F";
       const label=document.querySelector(".side-user strong");if(label)label.textContent=email||displayName;
       refreshProfileHeader(metadata,email);
     }catch(error){
       console.error("FINOVA could not open the account workspace:",error);
       showGate();
-      say("Your account is signed in, but FINOVA could not load its database records. "+(error.message||"Please check the database setup and try again."),true);
+      say("Your account is signed in, but Nexaflow could not load its database records. "+(error.message||"Please check the database setup and try again."),true);
     }
   };
   async function loadUserData(userId){
-    if(!window.FINOVA_APP)throw new Error("The FINOVA dashboard did not finish loading. Refresh the page.");
+    if(!window.FINOVA_APP)throw new Error("The Nexaflow dashboard did not finish loading. Refresh the page.");
     const [tx,budgets,goals,categories]=await Promise.all([
       client.from("transactions").select("*").eq("user_id",userId).order("occurred_at",{ascending:false}).limit(1000),
       client.from("budgets").select("*").eq("user_id",userId).order("category"),
@@ -464,13 +464,13 @@
     // Subscribe before reading the session so a fast PASSWORD_RECOVERY event is not missed.
     client.auth.onAuthStateChange((event,session)=>{
       if(registrationInProgress)return;
-      if(event==="PASSWORD_RECOVERY"){recoveryMode=true;setMode("reset");showGate();say("Choose a new password for your FINOVA account.");return;}
+      if(event==="PASSWORD_RECOVERY"){recoveryMode=true;setMode("reset");showGate();say("Choose a new password for your Nexaflow account.");return;}
       if(session?.user){if(event!=="SIGNED_OUT")showApp(session.user);}
       else showGate();
     });
     const {data:{session}}=await client.auth.getSession();
     const recoveryLink=new URLSearchParams(window.location.hash.replace(/^#/,"")).get("type")==="recovery";
-    if((recoveryMode||recoveryLink)&&session?.user){recoveryMode=true;setMode("reset");showGate();say("Choose a new password for your FINOVA account.");}
+    if((recoveryMode||recoveryLink)&&session?.user){recoveryMode=true;setMode("reset");showGate();say("Choose a new password for your Nexaflow account.");}
     else if(session?.user)await showApp(session.user);else showGate();
   })();
   setMode("signin");
