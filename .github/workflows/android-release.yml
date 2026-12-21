@@ -60,10 +60,17 @@ jobs:
           set -euo pipefail
           mkdir -p www
           cp index.html style.css config.js ./*.js www/
+          mkdir -p www/mobile-app
+          cp mobile-app/mobile.css mobile-app/mobile.js www/mobile-app/
+          # Inject the Android-only layer into the generated APK bundle only.
+          sed -i 's#</head>#<link rel="stylesheet" href="./mobile-app/mobile.css"></head>#' www/index.html
+          sed -i 's#</body>#<script src="./mobile-app/mobile.js"></script></body>#' www/index.html
           test -s www/index.html
           test -s www/style.css
           test -s www/config.js
-          echo "Bundled $(find www -maxdepth 1 -type f | wc -l) web assets."
+          test -s www/mobile-app/mobile.css
+          test -s www/mobile-app/mobile.js
+          echo "Bundled desktop application plus isolated Android-only presentation layer."
 
       - name: Add Android platform
         run: npx cap add android
