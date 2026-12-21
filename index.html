@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-  <link rel="stylesheet" href="style.css?v=college-event-demo-20261221">
+  <link rel="stylesheet" href="style.css?v=city-union-demo-20261221">
 </head>
 <body>
   <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">N</span> NEXAFLOW<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to NEXAFLOW? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
@@ -356,54 +356,41 @@
         <p class="nx-scan-safety">Always verify the payee name and amount in your UPI app before approving. NexaFlow never asks for your UPI PIN.</p>
       </dialog>
 
-  <dialog class="nx-bank-dialog" id="nxTopBankMobileDialog" aria-labelledby="nxTopBankMobileTitle">
+  <dialog class="nx-bank-dialog nx-bank-demo-dialog" id="nxTopBankMobileDialog" aria-labelledby="nxTopBankMobileTitle">
     <form id="nxTopBankMobileForm">
       <div class="nx-bank-dialog-head">
-        <div><span class="eyebrow">SECURE BANK CONNECTION</span><h2 id="nxTopBankMobileTitle">Add your bank account</h2><p>Start by entering the mobile number registered with your bank.</p></div>
+        <div><span class="eyebrow">NEXAFLOW BANK DEMO</span><h2 id="nxTopBankMobileTitle">Add your bank account</h2><p>Enter your bank-registered mobile number and choose your bank.</p></div>
         <button type="button" class="dialog-close" id="nxTopBankMobileClose" aria-label="Close">×</button>
       </div>
-      <label class="field-label" for="nxTopBankMobile">Bank-registered mobile number</label>
-      <input class="form-field" id="nxTopBankMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Enter your 10-digit mobile number" required>
-      <p class="nx-bank-dialog-warning">Use the number linked to your bank account. Never enter an OTP, UPI PIN or banking password here.</p>
-      <div class="nx-bank-dialog-actions">
-        <button type="button" class="subtle-button" id="nxTopBankMobileCancel">Cancel</button>
-        <button type="submit" class="primary-button" id="nxTopBankMobileContinue">Continue</button>
-      </div>
+      <section id="nxBankDemoSetup">
+        <label class="field-label" for="nxTopBankMobile">Mobile number</label>
+        <input class="form-field" id="nxTopBankMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Enter your 10-digit mobile number" required>
+        <label class="field-label" for="nxTopBankName">Select your bank</label>
+        <select class="form-field" id="nxTopBankName" required>
+          <option value="City Union Bank" selected>City Union Bank</option>
+          <option value="State Bank of India">State Bank of India</option><option value="HDFC Bank">HDFC Bank</option><option value="ICICI Bank">ICICI Bank</option><option value="Axis Bank">Axis Bank</option><option value="Canara Bank">Canara Bank</option><option value="Indian Bank">Indian Bank</option><option value="Bank of Baroda">Bank of Baroda</option><option value="Punjab National Bank">Punjab National Bank</option><option value="Union Bank of India">Union Bank of India</option><option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+        </select>
+        <p class="nx-bank-dialog-warning">Demo mode: no OTP is sent and no real bank verification takes place. Never enter an OTP, UPI PIN or banking password.</p>
+        <div class="nx-bank-dialog-actions">
+          <button type="button" class="subtle-button" id="nxTopBankMobileCancel">Cancel</button>
+          <button type="submit" class="primary-button" id="nxTopBankMobileContinue">Verify &amp; Continue</button>
+        </div>
+      </section>
+      <section id="nxBankDemoVerified" hidden>
+        <div class="nx-bank-demo-success"><span>✓</span><div><strong>Demo verification successful</strong><small>Mobile number accepted for the NexaFlow demonstration.</small></div></div>
+        <div class="nx-bank-demo-selected"><span>Selected bank</span><strong id="nxBankDemoSelectedName">City Union Bank</strong><small id="nxBankDemoMaskedMobile"></small></div>
+        <button type="button" class="primary-button nx-bank-demo-check" id="nxBankDemoCheckBalance">Check Balance</button>
+      </section>
+      <section id="nxBankDemoBalance" hidden>
+        <div class="nx-bank-demo-success"><span>✓</span><div><strong>Demo account ready</strong><small>Sample account details loaded successfully.</small></div></div>
+        <div class="nx-bank-demo-balance-card"><span>AVAILABLE DEMO BALANCE</span><strong id="nxBankDemoBalanceValue">₹25,000.00</strong><small id="nxBankDemoAccountName">City Union Bank · Demo account</small></div>
+        <p class="nx-bank-demo-disclaimer">SIMULATED DATA · This balance is a sample value stored in this browser. It is not fetched from City Union Bank and does not represent real funds.</p>
+        <div class="nx-bank-dialog-actions"><button type="button" class="subtle-button" id="nxBankDemoBack">Back</button><button type="button" class="primary-button" id="nxBankDemoDone">Done</button></div>
+      </section>
       <p class="nx-bank-status" id="nxTopBankMobileStatus" role="status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script>
-    (() => {
-      const button = document.getElementById("nxAddBankShortcut");
-      const dialog = document.getElementById("nxTopBankMobileDialog");
-      const form = document.getElementById("nxTopBankMobileForm");
-      const mobile = document.getElementById("nxTopBankMobile");
-      const status = document.getElementById("nxTopBankMobileStatus");
-      if (!button || !dialog || !form || !mobile) return;
-      const close = () => dialog.close();
-      button.addEventListener("click", event => {
-        event.preventDefault();
-        status.textContent = "";
-        mobile.value = "";
-        if (!dialog.open) dialog.showModal();
-        mobile.focus();
-      });
-      document.getElementById("nxTopBankMobileClose").addEventListener("click", close);
-      document.getElementById("nxTopBankMobileCancel").addEventListener("click", close);
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        const number = mobile.value.replace(/\\D/g, "");
-        if (!/^[0-9]{10}$/.test(number)) {
-          status.textContent = "Please enter a valid 10-digit mobile number.";
-          status.dataset.error = "true";
-          mobile.focus();
-          return;
-        }
-        status.textContent = "Mobile number accepted. The next step is secure bank verification; no bank connection has been started yet.";
-        status.dataset.error = "false";
-      });
-    })();
-  </script>
+  <script src="bank-demo.js?v=city-union-demo-20261221"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>\n  <script src="qr-scanner.js?v=20261221"></script>
   <script src="more-menu-fix.js?v=20261221a"></script>\n</body>
