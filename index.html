@@ -150,10 +150,10 @@
           <div class="card-heading"><div><div class="eyebrow">PAYMENTS EXPERIENCE</div><h2>NexaFlow UPI</h2></div><span class="upi-tag">PAYMENTS</span></div>
           <p class="muted-copy">A unified space to prepare UPI payments and receive money. Payment execution will be enabled after secure provider onboarding.</p>
           <div class="nx-upi-tabs" role="tablist" aria-label="UPI payment options">
-            <button type="button" class="nx-upi-tab active" id="nxSendTab" role="tab" aria-selected="true" aria-controls="nxSendPanel" data-upi-tab="send">↑ Send money</button>
-            <button type="button" class="nx-upi-tab" id="nxAddBankTab" role="tab" aria-selected="false" aria-controls="nxBankPanel" data-upi-tab="bank">＋ Add bank account</button>
+            <button type="button" class="nx-upi-tab" id="nxSendTab" role="tab" aria-selected="false" aria-controls="nxSendPanel" data-upi-tab="send">↑ Send money</button>
+            <button type="button" class="nx-upi-tab active" id="nxAddBankTab" role="tab" aria-selected="true" aria-controls="nxBankPanel" data-upi-tab="bank">＋ Add bank account</button>
           </div>
-          <div class="nx-upi-panel" id="nxSendPanel" role="tabpanel" aria-labelledby="nxSendTab">
+          <div class="nx-upi-panel" id="nxSendPanel" role="tabpanel" aria-labelledby="nxSendTab" hidden>
             <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↗</span><div><h3>Send money</h3><p>Send directly through the UPI app installed on your device.</p></div></div>
             <form id="nxSendForm">
               <label class="field-label" for="nxRecipientUpi">Recipient UPI ID</label>
@@ -167,7 +167,7 @@
             <div class="nx-upi-status" id="nxSendStatus" role="status" aria-live="polite">NexaFlow hands off to your UPI app. Confirm the recipient and amount there; NexaFlow cannot verify the payment status.</div>
             <div class="nx-upi-receive-preview" id="nxSendQrPreview" hidden><canvas id="nxSendQr" width="240" height="240" aria-label="UPI payment QR code"></canvas><p>Scan this QR using a UPI app to continue on another device.</p><a class="primary-button nx-upi-submit" id="nxOpenUPIApp" href="#" target="_self" rel="nofollow">Open UPI app →</a></div>
           </div>
-          <div class="nx-upi-panel" id="nxBankPanel" role="tabpanel" aria-labelledby="nxAddBankTab" hidden>
+          <div class="nx-upi-panel" id="nxBankPanel" role="tabpanel" aria-labelledby="nxAddBankTab">
             <div class="nx-upi-panel-heading"><span class="nx-upi-icon">▣</span><div><h3>Add a bank account</h3><p>Connect your bank securely to view consented balances and organise transactions in NexaFlow.</p></div></div>
             <section class="nx-payment-subpanel nx-add-bank-feature">
               <div class="nx-bank-feature-copy">
