@@ -623,6 +623,20 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
       window.alert(content);
     }
   }
+  function applyTheme(light,announce=false){
+    document.body.classList.toggle("light-theme",light);
+    try{localStorage.setItem("finova-theme",light?"light":"dark");}catch(error){}
+    const label=menu.querySelector('[data-more-action="theme"] span');
+    if(label)label.textContent=light?"Switch to dark mode":"Switch to light mode";
+    const themeToggle=document.getElementById("themeToggle");
+    if(themeToggle){
+      themeToggle.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
+      themeToggle.setAttribute("title",light?"Switch to dark mode":"Switch to light mode");
+      const icon=themeToggle.querySelector("span");
+      if(icon)icon.textContent=light?"☾":"☀";
+    }
+    if(announce)feedback(light?"Day mode enabled.":"Night mode enabled.");
+  }
   function feedback(message){
     const toast=document.getElementById("toast");
     if(!toast)return;
@@ -662,10 +676,7 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
           }
           openInfo("Account & profile",email+"\n\nYour account is managed securely through Supabase authentication.");
         }else if(action==="theme"){
-          const light=document.body.classList.toggle("light-theme");
-          button.querySelector("span").textContent=light?"Switch to dark mode":"Switch to light mode";
-          try{localStorage.setItem("finova-theme",light?"light":"dark");}catch(error){}
-          feedback(light?"Light appearance enabled.":"Dark appearance enabled.");
+          applyTheme(!document.body.classList.contains("light-theme"),true);
         }else if(action==="privacy"){
           openInfo("Privacy & security","FINOVA uses Supabase authentication for account access. Keep your password and verification codes private. Never enter your card PIN, CVV, OTP or banking password into the assistant. This prototype does not connect directly to bank accounts.");
         }else if(action==="help"){
@@ -706,11 +717,7 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
   document.getElementById("closeMoreInfo")?.addEventListener("click",closeInfo);
   document.getElementById("doneMoreInfo")?.addEventListener("click",closeInfo);
   info?.addEventListener("click",event=>{if(event.target===info)closeInfo();});
-  try{
-    if(localStorage.getItem("finova-theme")==="light"){
-      document.body.classList.add("light-theme");
-      const label=menu.querySelector('[data-more-action="theme"] span');
-      if(label)label.textContent="Switch to dark mode";
-    }
-  }catch(error){}
+  const themeToggle=document.getElementById("themeToggle");
+  themeToggle?.addEventListener("click",()=>applyTheme(!document.body.classList.contains("light-theme"),true));
+  try{applyTheme(localStorage.getItem("finova-theme")==="light");}catch(error){applyTheme(false);}
 })();
