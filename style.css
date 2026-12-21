@@ -2377,3 +2377,57 @@ body.dark-theme .nx-pay-shortcuts>.nx-add-bank-shortcut .nx-shortcut-icon{backgr
 .topbar .top-actions .notification-panel,.topbar .top-actions .more-menu{z-index:10002!important;pointer-events:auto!important}
 .topbar .top-actions .notification-panel[hidden],.topbar .top-actions .more-menu[hidden]{display:none!important}
 @media(max-width:650px){.topbar{z-index:10000!important}.topbar .top-actions{z-index:10001!important}}
+
+
+/* Dark-mode bank hub: use NexaFlow's charcoal palette, not brown panels. */
+body.dark-theme .nx-bank-secure{
+  border-color:#343126!important;background:#1d201b!important;color:#e5ca91!important
+}
+body.dark-theme .nx-bank-summary article{
+  border-color:#343126!important;background:#171916!important
+}
+body.dark-theme .nx-bank-summary article>span{color:#a5a294!important}
+body.dark-theme .nx-bank-summary article>strong{color:#f3f0e8!important}
+body.dark-theme .nx-bank-summary article>small{color:#a5a294!important}
+body.dark-theme .nx-bank-summary .nx-bank-total{
+  border-color:#4a4638!important;background:#1d201b!important
+}
+body.dark-theme .nx-bank-summary .nx-bank-total>strong{color:#e5ca91!important}
+body.dark-theme .nx-bank-status{border-color:#343126!important;background:#1d201b!important;color:#c5c1b5!important}
+body.dark-theme .nx-bank-empty{border-color:#343126!important;background:#171916!important}
+body.dark-theme .nx-bank-empty>span,
+body.dark-theme .nx-bank-account-icon{
+  background:#252820!important;color:#e5ca91!important
+}
+body.dark-theme .nx-bank-empty strong,
+body.dark-theme .nx-bank-account-info strong,
+body.dark-theme .nx-bank-connection strong{color:#f3f0e8!important}
+body.dark-theme .nx-bank-empty p,
+body.dark-theme .nx-bank-account-info span,
+body.dark-theme .nx-bank-connection span,
+body.dark-theme .nx-bank-account-info small,
+body.dark-theme .nx-bank-account-balance span{color:#a5a294!important}
+body.dark-theme .nx-bank-account,
+body.dark-theme .nx-bank-connection{
+  border-color:#343126!important;background:#171916!important
+}
+body.dark-theme .nx-bank-account-balance strong{color:#e5ca91!important}
+body.dark-theme .nx-bank-footnote{background:#1d201b!important;border:1px solid #343126!important}
+body.dark-theme .nx-bank-footnote p{color:#a5a294!important}
+body.dark-theme .nx-bank-dialog{
+  border-color:#343126!important;background:#171916!important;color:#f3f0e8!important
+}
+body.dark-theme .nx-bank-dialog-head{border-color:#343126!important}
+body.dark-theme .nx-bank-dialog-head h2{color:#f3f0e8!important}
+body.dark-theme .nx-bank-dialog-head p,
+body.dark-theme .nx-bank-dialog .field-label{color:#a5a294!important}
+body.dark-theme .nx-bank-dialog .form-field{
+  border-color:#343126!important;background:#10110f!important;color:#f3f0e8!important
+}
+body.dark-theme .nx-bank-consent-note{
+  border-color:#343126!important;background:#1d201b!important
+}
+body.dark-theme .nx-bank-consent-note strong{color:#e5ca91!important}
+body.dark-theme .nx-bank-consent-note p,
+body.dark-theme .nx-bank-check{color:#c5c1b5!important}
+body.dark-theme .nx-bank-dialog-warning{color:#d5a58a!important}
