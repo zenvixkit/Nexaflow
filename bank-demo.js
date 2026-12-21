@@ -52,9 +52,10 @@
     $("nxBankDemoMaskedMobile").textContent = "Mobile number ending ••" + number.slice(-4);
     $("nxBankDemoSetup").hidden = true;
     $("nxBankDemoVerified").hidden = false;
-    status.textContent = "Demo verification successful. Continue to view the sample balance.";
+    status.textContent = "Verification complete. Choose Check Balance or Exit to Main Menu.";
     status.dataset.error = "false";
   });
+  $("nxBankDemoExit").addEventListener("click", () => { close(); resetSteps(); });
   $("nxBankDemoCheckBalance").addEventListener("click", () => {
     if (!current) return;
     const db = readDb();
@@ -70,6 +71,6 @@
     $("nxBankDemoBalance").hidden = true;
     $("nxBankDemoVerified").hidden = false;
   });
-  $("nxBankDemoDone").addEventListener("click", close);
+  $("nxBankDemoDone").addEventListener("click", () => { close(); resetSteps(); });
   dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
 })();
