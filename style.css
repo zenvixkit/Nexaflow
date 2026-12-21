@@ -2298,3 +2298,15 @@ body.dark-theme .nx-bank-dialog-warning{color:#e5b58a}
 body.dark-theme .nx-bank-dialog::backdrop{background:rgba(4,8,15,.75)}
 @media(max-width:760px){.nx-bank-summary{grid-template-columns:1fr 1fr}.nx-bank-summary .nx-bank-total{grid-column:1/-1}}
 @media(max-width:560px){.nx-bank-hub{padding:16px}.nx-bank-summary{grid-template-columns:1fr 1fr}.nx-bank-summary article>strong{font-size:20px}.nx-bank-account{align-items:flex-start;flex-wrap:wrap}.nx-bank-account-balance{width:100%;padding-left:53px;text-align:left}.nx-bank-dialog{padding:18px}.nx-bank-dialog-actions{display:grid;grid-template-columns:1fr 1fr}.nx-bank-dialog-actions button{width:100%}}
+
+
+/* Home payment shortcut: Add bank account button matches the existing shortcut cards. */
+.nx-pay-shortcuts .nx-add-bank-shortcut{appearance:none;width:100%;min-height:110px;padding:12px;background:#fff;border:1px solid var(--nx-line);border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--nx-ink);box-shadow:0 5px 20px rgba(38,28,80,.035);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s}
+.nx-pay-shortcuts .nx-add-bank-shortcut:hover{transform:translateY(-2px);border-color:#c9bfff}
+.nx-pay-shortcuts .nx-add-bank-shortcut strong{font-size:12px}
+body.light-theme .nx-pay-shortcuts .nx-add-bank-shortcut{background:#fff!important;color:#24251f!important;border-color:#e8e2d5!important}
+body.light-theme .nx-pay-shortcuts .nx-add-bank-shortcut strong{color:#24251f!important}
+body.dark-theme .nx-pay-shortcuts .nx-add-bank-shortcut{background:#171916!important;color:#f3f0e8!important;border-color:#343126!important}
+body.dark-theme .nx-pay-shortcuts .nx-add-bank-shortcut strong{color:#f3f0e8!important}
+@media(max-width:850px){.nx-pay-shortcuts .nx-add-bank-shortcut{min-height:96px}}
+@media(max-width:520px){.nx-pay-shortcuts .nx-add-bank-shortcut{min-height:87px;border-radius:13px;gap:7px;padding:8px}.nx-pay-shortcuts .nx-add-bank-shortcut strong{font-size:10px}}
