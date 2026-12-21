@@ -77,6 +77,7 @@ Deno.serve(async (req) => {
         headers: {
           "Content-Type": "application/json",
           "x-client_id": setuId!,
+          "x-client_secret": setuSecret!,
           "x-client-secret": setuSecret!,
           "x-product-instance-id": productId!,
         },
