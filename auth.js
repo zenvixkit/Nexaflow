@@ -350,8 +350,8 @@
       if(userError)throw userError;
       if(!data.user)throw new Error("Please sign in first.");
       const description=String(t?.name??"").trim().slice(0,100),category=String(t?.category??"Other").trim().slice(0,40),amount=Number(t?.amount);
-      if(!description||/[\\u0000-\\u001f]/.test(description))throw new Error("Enter a valid transaction description.");
-      if(!category||/[\\u0000-\\u001f]/.test(category))throw new Error("Choose a valid category.");
+      if(!description||/[\u0000-\u001f]/.test(description))throw new Error("Enter a valid transaction description.");
+      if(!category||/[\u0000-\u001f]/.test(category))throw new Error("Choose a valid category.");
       if(!["income","expense"].includes(t?.type)||!Number.isFinite(amount)||amount<=0||amount>99999999999999)throw new Error("Enter a valid transaction type and positive amount.");
       const {data:row,error}=await client.from("transactions").insert({
         user_id:data.user.id,description,category,type:t.type,
@@ -365,7 +365,7 @@
       if(userError)throw userError;if(!user)throw new Error("Please sign in first.");
       if(!Array.isArray(rows)||!rows.length)throw new Error("There are no valid rows to import.");
       if(rows.length>500)throw new Error("Import is limited to 500 transactions at a time.");
-      for(const row of rows){const description=String(row?.name??"").trim(),category=String(row?.category??"Other").trim();if(!row||!description||description.length>100||/[\\u0000-\\u001f]/.test(description)||!category||category.length>40||/[\\u0000-\\u001f]/.test(category)||!["income","expense"].includes(row.type)||!Number.isFinite(Number(row.amount))||Number(row.amount)<=0||Number(row.amount)>99999999999999||!Number.isFinite(new Date(row.occurred_at).getTime()))throw new Error("The statement contains an invalid transaction row. Nothing was imported.");}
+      for(const row of rows){const description=String(row?.name??"").trim(),category=String(row?.category??"Other").trim();if(!row||!description||description.length>100||/[\u0000-\u001f]/.test(description)||!category||category.length>40||/[\u0000-\u001f]/.test(category)||!["income","expense"].includes(row.type)||!Number.isFinite(Number(row.amount))||Number(row.amount)<=0||Number(row.amount)>99999999999999||!Number.isFinite(new Date(row.occurred_at).getTime()))throw new Error("The statement contains an invalid transaction row. Nothing was imported.");}
       const {data:existing,error:readError}=await client.from("transactions").select("description,category,type,amount,occurred_at").eq("user_id",user.id).order("occurred_at",{ascending:false}).limit(5000);
       if(readError)throw readError;
       const key=row=>[String(row.description||"").trim().toLowerCase(),row.type,Number(row.amount).toFixed(2),new Date(row.occurred_at).toISOString().slice(0,10)].join("|");
