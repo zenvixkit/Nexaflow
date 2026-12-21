@@ -54,7 +54,7 @@
     const q=normalizeThanglish(question);
     if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q))return "greeting";
     if(/(help|what can you do|capabilit|how to use)/.test(q))return "help";
-    if(/(nexaflow|this app|the app|website|dashboard|feature|qr code|scan and pay|scan pay|upi|bank account|bank verification|add transaction|save transaction|edit transaction|delete transaction|analytics|category chart|weekly analysis|monthly analysis|dark mode|light mode|theme|sign in|sign up|password reset|login|log in|profile|export|import|not working|doesn't work|cannot|can't|error|failed|stuck|where can i|where do i|how do i|how to)/.test(q))return "app_help";
+    if(/(nexaflow|this app|the app|website|dashboard|feature|qr code|scan and pay|scan pay|upi|bank account|bank verification|add transaction|save transaction|edit transaction|delete transaction|analytics|category chart|weekly analysis|monthly analysis|dark mode|light mode|theme|sign in|sign up|password reset|login|log in|profile|export|import|not working|doesn't work|cannot|can't|error|failed|stuck)|where do i|how do i|how to)/.test(q))return "app_help";
     if(/(financial health|health score|money health)/.test(q))return "health";
     if(/(compare|comparison|versus|vs\.?|difference).*(month|spend|expense)|this month.*last month|last month.*this month/.test(q))return "month_compare";
     if(/(last month|previous month|prior month)/.test(q))return "previous_month";
@@ -284,5 +284,7 @@
     if(matchedCategory)lastCategory=matchedCategory.name;
     return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>Nexaflow AI · App and finance support</span>";
   }
-  window.Nexaflow_BRAIN={reply,getIntent,version:"9.0.0"};
+  window.Nexaflow_BRAIN={reply,getIntent,version:"10.0.0"};
+  // Keep the legacy name used by the chat controller so local answers work when cloud AI is unavailable.
+  window.FINOVA_BRAIN=window.Nexaflow_BRAIN;
 })();
