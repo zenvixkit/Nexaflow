@@ -30,6 +30,8 @@ jobs:
         run: supabase link --project-ref kofsvbivhxwqgojnprqf --password "$SUPABASE_DB_PASSWORD"
       - name: Apply database migrations
         run: supabase db push
+      - name: Deploy authenticated NexaFlow AI assistant function
+        run: supabase functions deploy finova-chat --project-ref kofsvbivhxwqgojnprqf
       - name: Deploy authenticated bank account function
         run: supabase functions deploy bank-account-aa --project-ref kofsvbivhxwqgojnprqf
       - name: Deploy authenticated fictional bank verification function
