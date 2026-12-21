@@ -1,4 +1,4 @@
-/* NexaFlow bank demo: verifies fictional records through an authenticated Supabase Edge Function. */
+/* NexaFlow bank verification: validates submitted details against controlled records. */
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -19,7 +19,7 @@
     $("nxBankDemoVerified").hidden = true;
     $("nxBankDemoBalance").hidden = true;
     current = null;
-    say("Demo database verification only. No real bank is contacted.");
+    say("Verification uses NexaFlow’s controlled records and does not connect to bank systems.");
   };
   const close = () => dialog.close();
 
@@ -43,7 +43,7 @@
     }
     const { data: sessionData } = await supabase.auth.getSession();
     if (!sessionData?.session) {
-      say("Please sign in to verify demo bank details.", true);
+      say("Please sign in to verify your bank account details.", true);
       return;
     }
     const payload = {
@@ -53,17 +53,17 @@
       mobileNumber: $("nxTopBankMobile").value.replace(/\D/g, "")
     };
     if (!payload.accountHolderName || !/^\d{8,20}$/.test(payload.accountNumber) || !/^\d{10}$/.test(payload.mobileNumber)) {
-      say("Enter the account holder name, an 8–20 digit dummy account number and a 10-digit dummy mobile number.", true);
+      say("Enter the account holder name, an 8–20 digit account number and a 10-digit registered mobile number.", true);
       return;
     }
     const submit = $("nxTopBankMobileContinue");
     submit.disabled = true;
-    submit.textContent = "Checking demo database…";
-    say("Checking the submitted details against NexaFlow's fictional bank records…");
+    submit.textContent = "Verifying account details…";
+    say("Validating the submitted details against NexaFlow’s verification records…");
     try {
       const { data, error } = await supabase.functions.invoke("demo-bank-verify", { body: payload });
       if (error) {
-        let message = error.message || "Demo verification service is unavailable.";
+        let message = error.message || "The verification service is currently unavailable.";
         try { const detail = await error.context?.json?.(); if (detail?.error) message = detail.error; } catch (_) {}
         throw new Error(message);
       }
@@ -77,15 +77,15 @@
       }
       current = data;
       $("nxBankDemoResultTitle").textContent = "Verification Successful";
-      $("nxBankDemoResultDetail").textContent = "All submitted details matched a fictional NexaFlow demo database record.";
+      $("nxBankDemoResultDetail").textContent = "All submitted details matched NexaFlow’s verification records.";
       $("nxBankDemoSelectedName").textContent = data.bankName;
       $("nxBankDemoMaskedMobile").textContent = "Mobile number ending ••" + payload.mobileNumber.slice(-4);
-      $("nxBankDemoMaskedAccount").textContent = "Demo account ending ••" + String(data.maskedAccountNumber || "").slice(-4);
+      $("nxBankDemoMaskedAccount").textContent = "Account ending ••" + String(data.maskedAccountNumber || "").slice(-4);
       $("nxBankDemoSetup").hidden = true;
       $("nxBankDemoVerified").hidden = false;
-      say("Verification Successful. Matching fictional demo record found.");
+      say("Verification Successful. Matching account record found.");
     } catch (error) {
-      say(error?.message || "Unable to verify demo details. Please try again.", true);
+      say(error?.message || "Unable to verify account details. Please try again.", true);
     } finally {
       submit.disabled = false;
       submit.textContent = "Verify & Continue";
@@ -99,7 +99,7 @@
     $("nxBankDemoAccountName").textContent = current.bankName + " · " + current.maskedAccountNumber;
     $("nxBankDemoVerified").hidden = true;
     $("nxBankDemoBalance").hidden = false;
-    say("Sample balance loaded from the matching fictional database record.");
+    say("Available balance loaded from the matching account record.");
   });
   $("nxBankDemoBack").addEventListener("click", () => {
     $("nxBankDemoBalance").hidden = true;
