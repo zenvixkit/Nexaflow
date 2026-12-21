@@ -20,6 +20,7 @@ drop policy if exists "Users can read their own payment orders" on public.paymen
 create policy "Users can read their own payment orders" on public.payment_orders for select to authenticated using (auth.uid()=user_id);
 revoke all on public.payment_orders from anon,authenticated;
 grant select on public.payment_orders to authenticated;
+grant all on public.payment_orders to service_role;
 create table if not exists public.payment_webhook_events (
  provider_event_id text primary key,
  event_type text not null,
@@ -27,6 +28,7 @@ create table if not exists public.payment_webhook_events (
 );
 alter table public.payment_webhook_events enable row level security;
 revoke all on public.payment_webhook_events from anon,authenticated;
+grant all on public.payment_webhook_events to service_role;
 create or replace function public.set_payment_order_updated_at() returns trigger language plpgsql as $$
 begin new.updated_at=now(); return new; end; $$;
 drop trigger if exists payment_orders_updated_at on public.payment_orders;
