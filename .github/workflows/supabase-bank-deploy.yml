@@ -32,6 +32,8 @@ jobs:
         run: supabase db push
       - name: Deploy authenticated bank account function
         run: supabase functions deploy bank-account-aa --project-ref kofsvbivhxwqgojnprqf
+      - name: Deploy authenticated fictional bank verification function
+        run: supabase functions deploy demo-bank-verify --project-ref kofsvbivhxwqgojnprqf
       - name: Configure Setu AA secrets when supplied
         run: |
           if [ -n "$SETU_AA_CLIENT_ID" ] && [ -n "$SETU_AA_CLIENT_SECRET" ] && [ -n "$SETU_AA_PRODUCT_INSTANCE_ID" ]; then
