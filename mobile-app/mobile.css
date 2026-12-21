@@ -58,3 +58,34 @@
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 }
+
+/* Android WebView vertical scrolling fix.
+   Keep the document as the scroll container; only prevent horizontal overflow. */
+@media (max-width: 900px) {
+  html.nx-android {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
+  }
+  html.nx-android body {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+  }
+  html.nx-android .app-shell,
+  html.nx-android .main-area,
+  html.nx-android .page-content {
+    height: auto !important;
+    min-height: 0;
+    overflow-y: visible !important;
+  }
+  html.nx-android .app-shell {
+    min-height: 100dvh;
+  }
+}
