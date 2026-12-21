@@ -674,14 +674,6 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
      const result=await client.auth.signOut();
      if(result.error)throw result.error;
      window.location.reload();
-    }else if(action==="exit"){
-     const exitButton=document.getElementById("appExitButton");
-     if(exitButton){exitButton.click();return;}
-     const exitDialog=document.getElementById("exitDialog");
-     if(exitDialog){
-      const note=document.getElementById("exitNote");if(note)note.textContent="";
-      if(typeof exitDialog.showModal==="function")exitDialog.showModal();else exitDialog.setAttribute("open","");
-     }else openInfo("Exit NEXAFLOW","You can close this browser tab using its close button.");
     }
    }catch(error){
     console.error("NEXAFLOW menu action failed:",error);
