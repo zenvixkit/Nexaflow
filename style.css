@@ -2536,3 +2536,5 @@ body.dark-theme .nx-bank-demo-success small{color:#b6d8c0}
 .nx-demo-field select:focus,.nx-demo-field input:focus{outline:2px solid var(--gold,#c9a45e);outline-offset:1px}
 .nx-demo-actions button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:650px){.nx-demo-note-field{grid-column:auto}.nx-demo-wallet{grid-template-columns:1fr 1fr}.nx-demo-account-note{font-size:8px}}
+
+.transaction-save-status{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}.transaction-save-status.is-error{border-color:#a84b4b;background:rgba(168,75,75,.12);color:#ffb4b4}.transaction-save-status.is-success{border-color:#398b62;color:#8fe0b0}.dialog-actions button:disabled{opacity:.65;cursor:wait}
