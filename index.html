@@ -129,8 +129,8 @@
           <div class="card-heading"><div><div class="eyebrow">PERSONALISE YOUR TRACKING</div><h2>Category management</h2></div></div>
           <p class="muted-copy">Create custom income and expense categories. Default categories are protected. Categories linked to financial records cannot be deleted.</p>
           <form id="categoryForm" class="category-create-form">
-            <label class="field-label" for="newCategoryName">Category name</label><input class="form-field" id="newCategoryName" name="name" maxlength="40" placeholder="e.g. Education" required>
-            <label class="field-label" for="newCategoryType">Category type</label><select class="form-field" id="newCategoryType" name="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+            <div class="category-form-field"><label class="field-label" for="newCategoryName">Category name</label><input class="form-field" id="newCategoryName" name="name" maxlength="40" placeholder="e.g. Education" required></div>
+            <div class="category-form-field"><label class="field-label" for="newCategoryType">Category type</label><select class="form-field" id="newCategoryType" name="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
             <button class="primary-button" type="submit">＋ Add category</button>
           </form>
           <div class="category-columns"><div><h3>Expense categories</h3><div id="expenseCategoryList" class="category-list"></div></div><div><h3>Income categories</h3><div id="incomeCategoryList" class="category-list"></div></div></div>
