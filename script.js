@@ -610,7 +610,11 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
   const income=Number(incomeField.value),fixed=Number(fixedField.value),save=Number(saveField.value);
   if([income,fixed,save].some(v=>!Number.isFinite(v)||v<0)||income<=0){
    result.innerHTML='<p class="ai-warning">Enter a monthly income greater than ₹0 and valid non-negative amounts for fixed costs and savings.</p>';
-   (income<=0?incomeField:([fixed,save].find((v,i)=>!Number.isFinite(v)||v<0)===undefined?incomeField:fixedField)).focus();
+   const invalidField=[fixedField,saveField].find(field=>{
+    const raw=field.value.trim(),value=raw===""?0:Number(raw);
+    return !Number.isFinite(value)||value<0;
+   });
+   (income<=0?incomeField:(invalidField||incomeField)).focus();
    return;
   }
   if(fixed+save>income){
