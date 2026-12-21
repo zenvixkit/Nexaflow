@@ -221,7 +221,14 @@
       <p class="transaction-save-status" id="transactionSaveStatus" role="status" aria-live="polite" hidden></p>
       <label class="field-label" for="transactionCategory">Category</label><select class="form-field" id="transactionCategory" name="category"><option>Food & dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Salary</option><option>Other</option></select>
       <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save transaction</button></div>
-ype="button" class="dialog-close all-transactions-close" id="allTransactionsClose" aria-label="Close all transactions">×</button>
+    </form>
+  </dialog>
+
+  <dialog class="all-transactions-dialog" id="allTransactionsDialog" aria-labelledby="allTransactionsTitle">
+    <div class="all-transactions-panel">
+      <header class="all-transactions-header">
+        <div><div class="eyebrow">YOUR MONEY ACTIVITY</div><h2 id="allTransactionsTitle">All transactions</h2></div>
+        <button type="button" class="dialog-close all-transactions-close" id="allTransactionsClose" aria-label="Close all transactions">×</button>
       </header>
       <div class="all-transactions-summary"><span>Transaction history</span><strong id="allTransactionCount">0 transactions</strong></div>
       <div class="transaction-toolbar all-transactions-toolbar">
