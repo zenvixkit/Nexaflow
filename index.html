@@ -140,7 +140,7 @@
             <button type="button" class="nx-upi-tab" id="nxReceiveTab" role="tab" aria-selected="false" aria-controls="nxReceivePanel" data-upi-tab="receive">↓ Receive money</button>
           </div>
           <div class="nx-upi-panel" id="nxSendPanel" role="tabpanel" aria-labelledby="nxSendTab">
-            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↗</span><div><h3>Send money</h3><p>Enter the recipient's UPI details.</p></div></div>
+            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↗</span><div><h3>Send money</h3><p>Send directly through the UPI app installed on your device.</p></div></div>
             <form id="nxSendForm">
               <label class="field-label" for="nxRecipientUpi">Recipient UPI ID</label>
               <input class="form-field" id="nxRecipientUpi" name="recipientUpi" type="text" maxlength="100" placeholder="example@upi" autocomplete="off" required>
@@ -148,21 +148,43 @@
               <input class="form-field" id="nxSendAmount" name="amount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" placeholder="Enter amount" required>
               <label class="field-label" for="nxSendNote">Payment description</label>
               <input class="form-field" id="nxSendNote" name="note" type="text" maxlength="50" placeholder="e.g. Lunch payment">
-              <button class="primary-button nx-upi-submit" type="submit">Continue <span>→</span></button>
+              <button class="primary-button nx-upi-submit" type="submit">Open UPI app <span>→</span></button>
             </form>
             <div class="nx-upi-status" id="nxSendStatus" role="status" aria-live="polite">Provider onboarding is pending. No money will be transferred yet.</div>
           </div>
           <div class="nx-upi-panel" id="nxReceivePanel" role="tabpanel" aria-labelledby="nxReceiveTab" hidden>
-            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↓</span><div><h3>Receive money</h3><p>Prepare your receiving details.</p></div></div>
-            <label class="field-label" for="nxOwnUpi">Your UPI ID</label>
-            <input class="form-field" id="nxOwnUpi" type="text" maxlength="100" placeholder="yourname@upi" autocomplete="off">
-            <button class="primary-button nx-upi-submit" id="nxReceivePreview" type="button">Preview receiving details →</button>
-            <div class="nx-upi-receive-preview" id="nxReceivePreviewArea" hidden>
-              <div class="nx-upi-qr-placeholder"><span>▦</span><small>Verified QR generation will be connected in the next step.</small></div>
-              <strong id="nxReceiveUpiLabel"></strong>
-              <p>Never share your UPI PIN or OTP.</p>
-            </div>
-            <div class="nx-upi-status" id="nxReceiveStatus" role="status" aria-live="polite">Receiving setup is not connected to a provider yet.</div>
+            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↓</span><div><h3>Receive money</h3><p>Share your UPI QR or create a merchant payment link.</p></div></div>
+            <section class="nx-payment-subpanel">
+              <h4>Personal UPI QR</h4>
+              <label class="field-label" for="nxOwnUpi">Your UPI ID</label>
+              <input class="form-field" id="nxOwnUpi" type="text" maxlength="100" placeholder="yourname@upi" autocomplete="off">
+              <button class="primary-button nx-upi-submit" id="nxReceivePreview" type="button">Generate my UPI QR →</button>
+              <div class="nx-upi-receive-preview" id="nxReceivePreviewArea" hidden>
+                <canvas id="nxPersonalQr" width="240" height="240" aria-label="Personal UPI payment QR code"></canvas>
+                <strong id="nxReceiveUpiLabel"></strong>
+                <p>Scan using a UPI app. Confirm the recipient name in your UPI app before paying.</p>
+              </div>
+              <div class="nx-upi-status" id="nxReceiveStatus" role="status" aria-live="polite">A personal UPI QR is a direct UPI handoff; NexaFlow cannot verify its payment status.</div>
+            </section>
+            <section class="nx-payment-subpanel">
+              <h4>Merchant payment request</h4>
+              <p class="muted-copy">Create a secure Razorpay payment link and share it with a customer. Payments settle to the Razorpay merchant account connected to NexaFlow.</p>
+              <label class="field-label" for="nxMerchantAmount">Amount (INR)</label>
+              <input class="form-field" id="nxMerchantAmount" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" placeholder="Enter amount">
+              <label class="field-label" for="nxMerchantDescription">Payment description</label>
+              <input class="form-field" id="nxMerchantDescription" type="text" maxlength="255" placeholder="e.g. Order #1001">
+              <button class="primary-button nx-upi-submit" id="nxCreatePaymentLink" type="button">Create secure payment link →</button>
+              <div class="nx-upi-status" id="nxPaymentLinkStatus" role="status" aria-live="polite">Razorpay merchant activation and server secrets are required before live links can be created.</div>
+              <div class="nx-upi-link-result" id="nxPaymentLinkResult" hidden>
+                <strong>Payment link created</strong>
+                <a id="nxPaymentLinkUrl" href="#" target="_blank" rel="noopener noreferrer">Open payment link</a>
+                <button class="secondary-button" id="nxCopyPaymentLink" type="button">Copy link</button>
+              </div>
+            </section>
+            <section class="nx-payment-subpanel">
+              <h4>Recent merchant payment requests</h4>
+              <div id="nxPaymentHistory" class="nx-payment-history"><p class="muted-copy">Sign in to view payment requests.</p></div>
+            </section>
           </div>
           <div class="nx-upi-security"><span aria-hidden="true">🔒</span><p>Never enter your UPI PIN, OTP, card PIN or banking password into NexaFlow. Payment authorization must happen through an authorized UPI app or payment provider.</p></div>
         </section>
@@ -318,7 +340,8 @@
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <script src="auth.js?v=upi-analytics-payee-extract-20261217"></script>
   <script src="upi-tracker.js?v=upi-importer-audit-20261219"></script>
-  <script src="upi-payments.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="upi-payments.js?v=2"></script>
   <script src="exit.js?v=nexaflow-password-mask-20261217"></script>
 </body>
 </html>
