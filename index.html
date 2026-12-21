@@ -151,7 +151,7 @@
           <p class="muted-copy">A unified space to prepare UPI payments and receive money. Payment execution will be enabled after secure provider onboarding.</p>
           <div class="nx-upi-tabs" role="tablist" aria-label="UPI payment options">
             <button type="button" class="nx-upi-tab active" id="nxSendTab" role="tab" aria-selected="true" aria-controls="nxSendPanel" data-upi-tab="send">↑ Send money</button>
-            <button type="button" class="nx-upi-tab" id="nxReceiveTab" role="tab" aria-selected="false" aria-controls="nxReceivePanel" data-upi-tab="receive">↓ Receive money</button>
+            <button type="button" class="nx-upi-tab" id="nxAddBankTab" role="tab" aria-selected="false" aria-controls="nxBankPanel" data-upi-tab="bank">＋ Add bank account</button>
           </div>
           <div class="nx-upi-panel" id="nxSendPanel" role="tabpanel" aria-labelledby="nxSendTab">
             <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↗</span><div><h3>Send money</h3><p>Send directly through the UPI app installed on your device.</p></div></div>
@@ -167,99 +167,23 @@
             <div class="nx-upi-status" id="nxSendStatus" role="status" aria-live="polite">NexaFlow hands off to your UPI app. Confirm the recipient and amount there; NexaFlow cannot verify the payment status.</div>
             <div class="nx-upi-receive-preview" id="nxSendQrPreview" hidden><canvas id="nxSendQr" width="240" height="240" aria-label="UPI payment QR code"></canvas><p>Scan this QR using a UPI app to continue on another device.</p><a class="primary-button nx-upi-submit" id="nxOpenUPIApp" href="#" target="_self" rel="nofollow">Open UPI app →</a></div>
           </div>
-          <div class="nx-upi-panel" id="nxReceivePanel" role="tabpanel" aria-labelledby="nxReceiveTab" hidden>
-            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">↓</span><div><h3>Receive money</h3><p>Share your UPI QR or create a merchant payment link.</p></div></div>
-            <section class="nx-payment-subpanel">
-              <h4>Personal UPI QR</h4>
-              <label class="field-label" for="nxOwnUpi">Your UPI ID</label>
-              <input class="form-field" id="nxOwnUpi" type="text" maxlength="100" placeholder="yourname@upi" autocomplete="off">
-              <button class="primary-button nx-upi-submit" id="nxReceivePreview" type="button">Generate my UPI QR →</button>
-              <div class="nx-upi-receive-preview" id="nxReceivePreviewArea" hidden>
-                <canvas id="nxPersonalQr" width="240" height="240" aria-label="Personal UPI payment QR code"></canvas>
-                <strong id="nxReceiveUpiLabel"></strong>
-                <p>Scan using a UPI app. Confirm the recipient name in your UPI app before paying.</p>
-              </div>
-              <div class="nx-upi-status" id="nxReceiveStatus" role="status" aria-live="polite">A personal UPI QR is a direct UPI handoff; NexaFlow cannot verify its payment status.</div>
-            </section>
-            <section class="nx-payment-subpanel">
-              <h4>Merchant payment request</h4>
-              <p class="muted-copy">Create a secure Razorpay payment link and share it with a customer. Payments settle to the Razorpay merchant account connected to NexaFlow.</p>
-              <label class="field-label" for="nxMerchantAmount">Amount (INR)</label>
-              <input class="form-field" id="nxMerchantAmount" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" placeholder="Enter amount">
-              <label class="field-label" for="nxMerchantDescription">Payment description</label>
-              <input class="form-field" id="nxMerchantDescription" type="text" maxlength="255" placeholder="e.g. Order #1001">
-              <button class="primary-button nx-upi-submit" id="nxCreatePaymentLink" type="button">Create secure payment link →</button>
-              <div class="nx-upi-status" id="nxPaymentLinkStatus" role="status" aria-live="polite">Razorpay merchant activation and server secrets are required before live links can be created.</div>
-              <div class="nx-upi-link-result" id="nxPaymentLinkResult" hidden>
-                <strong>Payment link created</strong>
-                <a id="nxPaymentLinkUrl" href="#" target="_blank" rel="noopener noreferrer">Open payment link</a>
-                <button class="secondary-button" id="nxCopyPaymentLink" type="button">Copy link</button>
+          <div class="nx-upi-panel" id="nxBankPanel" role="tabpanel" aria-labelledby="nxAddBankTab" hidden>
+            <div class="nx-upi-panel-heading"><span class="nx-upi-icon">▣</span><div><h3>Add a bank account</h3><p>Connect your bank securely to view consented balances and organise transactions in NexaFlow.</p></div></div>
+            <section class="nx-payment-subpanel nx-add-bank-feature">
+              <div class="nx-bank-feature-copy">
+                <span class="nx-secure-pill">SECURE ACCOUNT AGGREGATOR</span>
+                <h4>All your bank accounts, in one place.</h4>
+                <p class="muted-copy">Choose Add bank account to start the secure Setu consent process. You will review and approve the data request on the Account Aggregator's page. NexaFlow never asks for your bank password, UPI PIN or OTP.</p>
+                <ul class="nx-bank-feature-list">
+                  <li>View bank-reported balances after consent and successful sync</li>
+                  <li>Import and categorise transaction history</li>
+                  <li>Revoke data access whenever you choose</li>
+                </ul>
+                <button class="primary-button nx-upi-submit" id="nxPaymentsAddBank" type="button">＋ Add bank account</button>
+                <p class="nx-upi-status" id="nxPaymentsBankStatus" role="status" aria-live="polite">Bank linking requires the NexaFlow Supabase bank service and Setu FIU onboarding to be active.</p>
               </div>
             </section>
-            <section class="nx-payment-subpanel">
-              <h4>Recent merchant payment requests</h4>
-              <div id="nxPaymentHistory" class="nx-payment-history"><p class="muted-copy">Sign in to view payment requests.</p></div>
-            </section>
-          </div>
-          <div class="nx-upi-security"><span aria-hidden="true">🔒</span><p>Never enter your UPI PIN, OTP, card PIN or banking password into NexaFlow. Payment authorization must happen through an authorized UPI app or payment provider.</p></div>
-        </section>
-
-        <section class="surface-card nx-bank-hub" id="bank-accounts" aria-labelledby="nxBankTitle">
-          <div class="card-heading nx-bank-heading">
-            <div><div class="eyebrow">CONNECTED FINANCES</div><h2 id="nxBankTitle">Bank accounts</h2><p class="muted-copy">Connect accounts securely or import a statement to organise your money in one place.</p></div>
-            <span class="nx-bank-secure"><span aria-hidden="true">●</span> Consent-led access</span>
-          </div>
-          <div class="nx-bank-summary">
-            <article class="nx-bank-total"><span>Total available balance</span><strong id="nxBankTotal">₹—</strong><small id="nxBankTotalMeta">Live balances appear after an approved bank-data connection.</small></article>
-            <article><span>Linked accounts</span><strong id="nxBankCount">0</strong><small>Accounts connected to this profile</small></article>
-            <article><span>Last updated</span><strong id="nxBankUpdated">—</strong><small>Bank-reported balance timestamp</small></article>
-          </div>
-          <div class="nx-bank-actions">
-            <button class="primary-button" id="nxBankLink" type="button">＋ Link bank account</button>
-            <button class="subtle-button" id="nxBankImport" type="button">Import bank statement</button>
-            <button class="subtle-button" id="nxBankRefresh" type="button">↻ Refresh accounts</button>
-          </div>
-          <div id="nxBankStatus" class="nx-bank-status" role="status" aria-live="polite">Choose a secure bank connection or import a statement. No bank balance is estimated or fabricated.</div>
-          <div id="nxBankList" class="nx-bank-list"><div class="nx-bank-empty"><span>▣</span><strong>No bank accounts linked yet</strong><p>Link a bank using Account Aggregator consent, or import a statement below.</p></div></div>
-          <div class="nx-bank-footnote"><span aria-hidden="true">🔒</span><p>NexaFlow never asks for your net-banking password, UPI PIN, card PIN or OTP. Bank data is retrieved only after your explicit Account Aggregator consent. Statement files are parsed locally in your browser.</p></div>
-        </section>
-
-        <section class="surface-card upi-tracker" id="upi-tracker">
-          <div class="card-heading"><div><div class="eyebrow">SMART PAYMENT IMPORT</div><h2>UPI transaction tracker</h2></div><span class="upi-tag">MULTI-FORMAT IMPORT</span></div>
-          <p class="muted-copy">Import a statement from your bank or payment app. Supports CSV, PDF, Excel, OFX, QIF and TXT; files are read locally and previewed before saving.</p>
-          <div class="upi-import-grid">
-            <label class="upi-file-label" for="upiCsvFile"><strong>Choose transaction statement</strong><span id="upiFileName">No file selected · CSV, TSV, PDF, Excel, OFX, QFX, QIF, JSON, XML or images</span><input id="upiCsvFile" type="file" accept=".csv,.txt,.tsv,.pdf,.xlsx,.xls,.ofx,.qfx,.qif,.json,.xml,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,text/csv,text/tab-separated-values,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/json"></label>
-            <div class="upi-options"><label>Default category<select id="upiCategory" class="form-field"><option value="UPI transfers">UPI transfers</option><option value="Food & dining">Food &amp; dining</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Travel">Travel</option><option value="Education">Education</option><option value="Other">Other</option></select></label><label>Rows to import<select id="upiType" class="form-field"><option value="auto">Detect debit / credit</option><option value="expense">Treat all as expenses</option><option value="income">Treat all as income</option></select></label></div>
-          </div>
-          <div class="upi-actions"><button class="primary-button" id="upiPreviewBtn" type="button" disabled>Preview statement</button><span id="upiStatus" role="status" aria-live="polite">Your statement stays in this browser until you confirm an import.</span></div>
-          <div id="upiPreviewWrap" class="upi-preview-wrap" hidden><div class="upi-preview-head"><strong id="upiPreviewCount">Preview</strong><div class="upi-preview-actions"><button class="subtle-button" id="upiRepairBtn" type="button" disabled>Repair saved descriptions</button><button class="subtle-button" id="upiImportBtn" type="button" disabled>Import valid rows →</button></div></div><div class="upi-table-scroll"><table class="upi-table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="upiPreviewRows"></tbody></table></div></div>
-          <div class="upi-analytics" id="upiAnalytics">
-            <div class="upi-analytics-heading"><div><div class="eyebrow">PAYMENT BEHAVIOUR</div><h3>Your UPI spending analytics</h3><p>See how often you send money, who receives it and which people you pay repeatedly.</p></div><label class="upi-period-label">Period<select id="upiAnalyticsPeriod" class="form-field"><option value="all">All recorded time</option><option value="month">This month</option><option value="30">Last 30 days</option></select></label></div>
-            <div class="upi-analytics-metrics">
-              <article><span>Total money sent</span><strong id="upiSentTotal">₹0</strong><small id="upiSentCount">0 outgoing payments</small></article>
-              <article><span>People paid</span><strong id="upiPeopleCount">0</strong><small>Unique recipients identified</small></article>
-              <article><span>Most paid person</span><strong id="upiTopPerson">—</strong><small id="upiTopPersonMeta">No recipient data yet</small></article>
-              <article><span>Money received</span><strong id="upiReceivedTotal">₹0</strong><small id="upiReceivedCount">0 incoming payments</small></article>
-              <article><span>Top sender</span><strong id="upiTopSender">—</strong><small id="upiTopSenderMeta">No sender data yet</small></article><article><span>People who sent you money</span><strong id="upiSenderPeopleCount">0</strong><small id="upiSenderPeopleMeta">0 unique senders identified</small></article>
-            </div>
-            <div class="upi-analytics-columns">
-              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Who you pay</h4><p>Ranked by number of payments</p></div><span id="upiRecipientCount">0 recipients</span></div><div class="upi-recipient-table-wrap"><table class="upi-recipient-table"><thead><tr><th>Person / payee</th><th>Times paid</th><th>Total sent</th><th>Average</th></tr></thead><tbody id="upiRecipientRows"><tr><td colspan="4">Import a statement to see recipient insights.</td></tr></tbody></table></div></section>
-              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Who sent you money</h4><p>Incoming payments grouped by sender</p></div><span id="upiSenderCount">0 senders</span></div><div class="upi-recipient-table-wrap"><table class="upi-recipient-table"><thead><tr><th>Person / sender</th><th>Times received</th><th>Total received</th><th>Average</th></tr></thead><tbody id="upiSenderRows"><tr><td colspan="4">Import a statement with incoming payments to see senders.</td></tr></tbody></table></div></section>
-              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Repeated payments</h4><p>People you paid more than once</p></div></div><div id="upiRepeatPeople" class="upi-repeat-list"><p>Repeated recipients will appear here.</p></div></section>
-              <section class="upi-analytics-panel"><div class="upi-analytics-panel-head"><div><h4>Repeated incoming payments</h4><p>People who sent you money more than once</p></div></div><div id="upiRepeatSenders" class="upi-repeat-list"><p>Repeated senders will appear here.</p></div></section>
-            </div>
-            <p class="upi-analytics-note" id="upiAnalyticsNote">Analytics are calculated from transactions saved in your signed-in NEXAFLOW account. Recipient names are inferred from statement descriptions, so check ambiguous labels.</p>
-          </div>
-          <p class="upi-privacy">Security: never upload a statement containing full account numbers, card numbers, PINs, CVVs or passwords. NEXAFLOW only needs date, description, debit/credit and amount.</p>
-        </section>
-
-        <section class="section-block ai-money-lab" id="ai-money-lab">
-          <div class="section-title-row"><div><div class="eyebrow">YOUR PERSONAL MONEY CO-PILOT</div><h2>AI money lab</h2><p class="muted-copy">Smart expense tracking, budget planning, forecasts and savings suggestions.</p></div><span class="ai-lab-badge">✦ SMART TOOLS</span></div>
-          <div class="ai-tools-grid">
-            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">⌁</div><div class="eyebrow">01 · SMART EXPENSE TRACKER</div><h3>Where is your money going?</h3><p>Groups your recorded expenses by category and highlights the largest spend area.</p><div id="aiExpenseBreakdown" class="ai-tool-result"></div><button class="ai-tool-button" id="refreshExpenseInsights">Analyse my expenses ↗</button></article>
-            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">▤</div><div class="eyebrow">02 · AI BUDGET PLANNER</div><h3>Build a balanced monthly plan.</h3><div class="ai-plan-fields"><label>Monthly take-home income (₹)<input id="planIncome" type="number" min="0" value="50000"></label><label>Fixed monthly costs (₹)<input id="planFixed" type="number" min="0" value="18000"></label><label>Savings target (₹)<input id="planSavings" type="number" min="0" value="10000"></label></div><button class="ai-tool-button" id="createBudgetPlan">Create my budget plan ↗</button><div id="aiBudgetResult" class="ai-tool-result" aria-live="polite">Enter your figures and generate a suggested plan.</div></article>
-            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">⌁</div><div class="eyebrow">03 · EXPENSE PREDICTION</div><h3>See where this month may end.</h3><p>Projects a simple month-end estimate from your recorded expense run-rate.</p><div id="aiForecastResult" class="ai-tool-result"></div><button class="ai-tool-button" id="runExpenseForecast">Predict month-end spend ↗</button></article>
-            <article class="surface-card ai-tool-card"><div class="ai-tool-icon">✧</div><div class="eyebrow">04 · SMART SAVINGS ASSISTANT</div><h3>Make room for your next goal.</h3><p>Finds a practical savings opportunity using your recorded expenses and savings goal.</p><div id="aiSavingsResult" class="ai-tool-result"></div><button class="ai-tool-button" id="getSavingsTips">Find savings opportunities ↗</button></article>
+            <p class="muted-copy">Already connected? Open <a href="#bank-accounts">Bank accounts</a> to refresh balances, sync transactions or manage consent.</p>
           </div>
         </section>
 
@@ -391,7 +315,7 @@
   <script src="upi-tracker.js?v=upi-importer-audit-20261219"></script>
   <script src="bank-accounts.js?v=aa-bank-hub-20261221c"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
-  <script src="upi-payments.js?v=2"></script>
+  <script src="upi-payments.js?v=bank-primary-tab-20261221"></script>
   <script src="payment-home.js?v=scan-category-20261221"></script>
   <script src="exit.js?v=nexaflow-password-mask-20261217"></script>\n  <script src="theme-controller.js?v=finova-gold-v3"></script>
 
