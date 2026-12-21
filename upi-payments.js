@@ -4,8 +4,8 @@
   "use strict";
   const $=id=>document.getElementById(id);
   const tabs=Array.from(document.querySelectorAll("[data-upi-tab]"));
-  const sendPanel=$("nxSendPanel"), receivePanel=$("nxReceivePanel");
-  if(!tabs.length||!sendPanel||!receivePanel)return;
+  const sendPanel=$("nxSendPanel"), bankPanel=$("nxBankPanel");
+  if(!tabs.length||!sendPanel||!bankPanel)return;
 
   tabs.forEach(tab=>tab.addEventListener("click",()=>{
     const selected=tab.dataset.upiTab;
@@ -16,9 +16,15 @@
       item.tabIndex=active?0:-1;
     });
     sendPanel.hidden=selected!=="send";
-    receivePanel.hidden=selected!=="receive";
-    if(selected==="receive")loadPaymentHistory();
+    bankPanel.hidden=selected!=="bank";
   }));
+
+  $("nxPaymentsAddBank")?.addEventListener("click",()=>{
+    const bankButton=$("nxBankLink");
+    if(bankButton){bankButton.click();return;}
+    const status=$("nxPaymentsBankStatus");
+    if(status)status.textContent="Open the Bank accounts section to start linking. The bank-linking service must be deployed and configured before live consent can begin.";
+  });
 
   const validUPI=value=>/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/.test(value);
   const money=paise=>"₹"+(Number(paise||0)/100).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
