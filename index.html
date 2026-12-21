@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-  <link rel="stylesheet" href="style.css?v=neutral-charcoal-bank-dark-20261221">
+  <link rel="stylesheet" href="style.css?v=college-event-demo-20261221">
 </head>
 <body>
   <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">N</span> NEXAFLOW<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to NEXAFLOW? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
@@ -74,6 +74,33 @@
           </section>
           <section class="nx-pay-card nx-pay-category-card"><span class="nx-pay-kicker">SMART SPENDING</span><h2>Your money, organised.</h2><p>Choose a category while sending. NexaFlow uses it to organise your expense history and category insights.</p><div class="nx-category-preview"><span>🍽️</span><div><strong>Food &amp; dining</strong><small>Meals, cafes and restaurants</small></div><span>›</span></div><div class="nx-category-preview"><span>🚕</span><div><strong>Transport</strong><small>Travel, fuel and rides</small></div><span>›</span></div><div class="nx-category-preview"><span>💡</span><div><strong>Bills &amp; utilities</strong><small>Electricity, mobile and internet</small></div><span>›</span></div><a class="nx-category-link" href="#categories">Manage all categories →</a></section>
         </div>
+        <section class="nx-demo-panel" id="nxDemoPayments" aria-labelledby="nxDemoTitle">
+          <div class="nx-demo-heading">
+            <div><span class="nx-pay-kicker">COLLEGE EVENT · SANDBOX</span><h2 id="nxDemoTitle">Try a demo transaction</h2><p>Practice a payment flow with a test wallet, sample results and printable receipts.</p></div>
+            <span class="nx-demo-ribbon">SIMULATION ONLY</span>
+          </div>
+          <div class="nx-demo-warning"><strong>Demo environment</strong><span>No bank account or UPI network is connected. This does not transfer real money.</span></div>
+          <div class="nx-demo-wallet">
+            <div><span>Available test balance</span><strong id="nxDemoBalance">₹10,000.00</strong></div>
+            <div><span>Demo transactions</span><strong id="nxDemoCount">0</strong></div>
+          </div>
+          <form class="nx-demo-form" id="nxDemoPayForm">
+            <div class="nx-demo-field"><label for="nxDemoPayee">Recipient name</label><input id="nxDemoPayee" maxlength="60" placeholder="e.g. Arjun Kumar" required></div>
+            <div class="nx-demo-field"><label for="nxDemoAmount">Amount (₹)</label><input id="nxDemoAmount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" placeholder="500" required></div>
+            <div class="nx-demo-field"><label for="nxDemoCategory">Category</label><select id="nxDemoCategory"><option>Personal transfer</option><option>Food & dining</option><option>Shopping</option><option>Education</option><option>Transport</option><option>Other</option></select></div>
+            <div class="nx-demo-field"><label for="nxDemoNote">Payment note</label><input id="nxDemoNote" maxlength="70" placeholder="College event demo"></div>
+            <div class="nx-demo-actions"><button class="nx-demo-success" id="nxDemoSuccess" type="button">✓ Simulate success</button><button class="nx-demo-failure" id="nxDemoFailure" type="button">× Simulate failure</button></div>
+          </form>
+          <p class="nx-demo-status" id="nxDemoStatus" role="status" aria-live="polite">Choose a recipient and amount, then select a simulated outcome.</p>
+          <div class="nx-demo-history-head"><div><span class="nx-pay-kicker">LOCAL TEST LEDGER</span><h3>Demo transaction history</h3></div><button type="button" id="nxDemoReset" class="nx-demo-reset">Reset demo</button></div>
+          <div class="nx-demo-history" id="nxDemoHistory" aria-live="polite"></div>
+          <p class="nx-demo-footnote">Demo data is stored only in this browser on this device. It is separate from your real NexaFlow account and transactions.</p>
+        </section>
+        <dialog class="nx-demo-receipt-dialog" id="nxDemoReceiptDialog" aria-labelledby="nxDemoReceiptTitle">
+          <div class="nx-demo-receipt-head"><div><span class="nx-pay-kicker">NEXAFLOW · TEST RECEIPT</span><h2 id="nxDemoReceiptTitle">Payment receipt</h2></div><button type="button" id="nxDemoReceiptClose" aria-label="Close receipt">×</button></div>
+          <div id="nxDemoReceiptBody"></div>
+          <div class="nx-demo-receipt-actions"><button type="button" id="nxDemoPrint">Print receipt</button><button type="button" id="nxDemoReceiptClose2" onclick="document.getElementById('nxDemoReceiptDialog').close()">Done</button></div>
+        </dialog>
         <div class="nx-pay-security"><span>🔒</span><div><strong>Your payments stay protected</strong><p>NexaFlow never asks for your UPI PIN, OTP or banking password. Payments are authorized only in your UPI app.</p></div></div>
       </section>
 
@@ -317,6 +344,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <script src="upi-payments.js?v=bank-primary-tab-20261221"></script>
   <script src="payment-home.js?v=scan-category-20261221"></script>
+  <script src="demo-payments.js?v=college-event-demo-20261221"></script>
   <script src="exit.js?v=nexaflow-password-mask-20261217"></script>\n  <script src="theme-controller.js?v=finova-gold-v3"></script>
 
       <dialog class="nx-scan-dialog" id="nxScanDialog" aria-labelledby="nxScanTitle">
