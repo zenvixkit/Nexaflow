@@ -2367,3 +2367,13 @@ body.light-theme .nx-pay-shortcuts>.nx-add-bank-shortcut .nx-shortcut-icon{backg
 body.dark-theme .nx-pay-shortcuts>.nx-add-bank-shortcut .nx-shortcut-icon{background:#3b321e!important;color:#e5ca91!important}
 @media(max-width:850px){.nx-pay-shortcuts>.nx-add-bank-shortcut{min-height:96px!important}}
 @media(max-width:520px){.nx-pay-shortcuts>.nx-add-bank-shortcut{min-height:87px!important;border-radius:13px!important;gap:7px!important;padding:8px!important}.nx-pay-shortcuts>.nx-add-bank-shortcut strong{font-size:10px!important}.nx-pay-shortcuts>.nx-add-bank-shortcut .nx-shortcut-icon{flex-basis:37px;width:37px;height:37px}}
+
+
+/* FIX: keep the three top-right controls above dashboard layers and clickable */
+.topbar{position:sticky!important;top:0;z-index:10000!important;isolation:isolate;pointer-events:auto!important}
+.topbar .top-actions{position:relative;z-index:10001!important;display:flex;align-items:center;pointer-events:auto!important}
+.topbar .top-actions button,.topbar .top-actions .notification-wrap,.topbar .top-actions .more-menu-wrap{position:relative;pointer-events:auto!important}
+.topbar .top-actions button{cursor:pointer!important;touch-action:manipulation}
+.topbar .top-actions .notification-panel,.topbar .top-actions .more-menu{z-index:10002!important;pointer-events:auto!important}
+.topbar .top-actions .notification-panel[hidden],.topbar .top-actions .more-menu[hidden]{display:none!important}
+@media(max-width:650px){.topbar{z-index:10000!important}.topbar .top-actions{z-index:10001!important}}
