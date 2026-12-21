@@ -1,6 +1,6 @@
-# FINOVA — Supabase-connected finance app
+# NEXAFLOW — Supabase-connected finance app
 
-FINOVA is a premium charcoal-and-gold personal finance web app. This repository now includes:
+NEXAFLOW is a premium charcoal-and-gold personal finance web app. This repository now includes:
 - Email/password sign-up, sign-in and sign-out using Supabase Auth.
 - Per-user PostgreSQL tables for transactions, budgets and savings goals.
 - Row Level Security (RLS) policies restricting each user's records to their own account.
@@ -10,7 +10,7 @@ FINOVA is a premium charcoal-and-gold personal finance web app. This repository 
 - Optional secure AI assistant Edge Function (requires a server-side OpenAI key).
 
 ## Important limitations
-FINOVA does not connect to bank accounts, fetch live credit-card offers, or import transactions automatically. Users enter transactions themselves. Expense prediction and budget planning are transparent calculations, not a trained machine-learning model. The optional AI assistant is separate and requires its Edge Function deployment. This is a hackathon MVP, not a regulated banking product.
+NEXAFLOW does not connect to bank accounts, fetch live credit-card offers, or import transactions automatically. Users enter transactions themselves. Expense prediction and budget planning are transparent calculations, not a trained machine-learning model. The optional AI assistant is separate and requires its Edge Function deployment. This is a hackathon MVP, not a regulated banking product.
 
 ## 1. Configure the Supabase project
 1. Create/open your project at https://supabase.com/dashboard.
@@ -39,8 +39,8 @@ Use only the publishable/anon key in this browser file. Never put a service-role
 
 The SQL enables RLS and scopes access by `auth.uid() = user_id). It also creates starter budgets and a starter goal when a new account is created. Run it once per Supabase project.
 
-## 4. Run FINOVA locally
-1. Open the repository root in VS Code — not the old `FINOVA_V3_Prototype` subfolder.
+## 4. Run NEXAFLOW locally
+1. Open the repository root in VS Code — not the old `NEXAFLOW_V3_Prototype` subfolder.
 2. Start Live Server from the root `index.html`.
 3. Open the local site, create an account, and sign in.
 4. Add a transaction. It should appear in the dashboard and be stored in Supabase.
