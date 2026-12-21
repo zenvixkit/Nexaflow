@@ -2211,3 +2211,90 @@ body.dark-theme #profileDialog::backdrop{background:rgba(4,8,15,.72)}
 @media(max-width:360px){
  #profileDialog .dialog-actions{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* NexaFlow bank accounts hub — FINOVA gold/ivory and slate/gold themes */
+.nx-bank-hub{margin:18px 0;padding:24px}
+.nx-bank-heading{align-items:flex-start}
+.nx-bank-heading h2{margin:5px 0 7px}
+.nx-bank-heading .muted-copy{margin:0;max-width:650px}
+.nx-bank-secure{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #cfc19e;border-radius:30px;background:#f8f4e9;color:#765b2e;font-size:9px;white-space:nowrap}
+.nx-bank-secure span{font-size:8px;color:#739b78}
+.nx-bank-summary{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin:21px 0 16px}
+.nx-bank-summary article{display:grid;gap:7px;align-content:start;padding:16px;border:1px solid #e8e2d7;border-radius:12px;background:#fff}
+.nx-bank-summary article>span{color:#77766e;font-size:10px}
+.nx-bank-summary article>strong{color:#282820;font:750 23px/1.2 var(--display);letter-spacing:-.035em}
+.nx-bank-summary article>small{color:#929087;font-size:9px;line-height:1.5}
+.nx-bank-summary .nx-bank-total{border-color:#d9c79f;background:linear-gradient(135deg,#fffdf8,#f8f2e5)}
+.nx-bank-summary .nx-bank-total>strong{color:#86652e;font-size:28px}
+.nx-bank-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.nx-bank-actions button{min-height:39px}
+.nx-bank-status{margin:14px 0;padding:10px 12px;border:1px solid #e8e2d7;border-radius:9px;background:#f8f7f3;color:#6f6d64;font-size:10px;line-height:1.55}
+.nx-bank-status[data-error="true"]{border-color:#e7c5bf;background:#fff6f4;color:#9d4e43}
+.nx-bank-list{display:grid;gap:9px;margin-top:13px}
+.nx-bank-empty{display:grid;justify-items:center;gap:7px;padding:28px 16px;border:1px dashed #d8d2c6;border-radius:12px;background:#fbfaf7;text-align:center}
+.nx-bank-empty>span{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#f1e8d5;color:#886a36;font-size:21px}
+.nx-bank-empty strong{color:#34332d;font:700 13px var(--display)}
+.nx-bank-empty p{margin:0;color:#8b8980;font-size:10px;line-height:1.5}
+.nx-bank-account,.nx-bank-connection{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #e8e2d7;border-radius:11px;background:#fff}
+.nx-bank-account-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#f4eddd;color:#86652e;font-size:19px}
+.nx-bank-account-info{display:grid;gap:4px;min-width:0;flex:1}
+.nx-bank-account-info strong,.nx-bank-connection strong{color:#34332d;font-size:12px;font-weight:750}
+.nx-bank-account-info span,.nx-bank-connection span{color:#77766e;font-size:10px}
+.nx-bank-account-info small{color:#99968c;font-size:9px}
+.nx-bank-account-balance{display:grid;gap:4px;text-align:right}
+.nx-bank-account-balance strong{color:#80602c;font:750 16px var(--display)}
+.nx-bank-account-balance span{color:#8b8980;font-size:9px}
+.nx-bank-connection{justify-content:space-between;flex-wrap:wrap;background:#fbfaf7}
+.nx-bank-connection>div:first-child{display:grid;gap:4px}
+.nx-bank-row-actions{display:flex;gap:7px;flex-wrap:wrap}
+.nx-bank-row-actions button{min-height:32px;padding:0 11px;font-size:9px}
+.nx-bank-footnote{display:flex;align-items:flex-start;gap:9px;margin-top:16px;padding:12px;border-radius:9px;background:#f8f5ed}
+.nx-bank-footnote>span{font-size:13px}
+.nx-bank-footnote p{margin:0;color:#817d70;font-size:9px;line-height:1.6}
+.nx-bank-dialog{width:min(510px,calc(100vw - 28px));max-width:510px;padding:25px;border:1px solid #e5dfd2;border-radius:16px;background:#fbfaf7;color:#24251f;box-shadow:0 24px 80px rgba(31,28,20,.2)}
+.nx-bank-dialog::backdrop{background:rgba(24,25,27,.52);backdrop-filter:blur(4px)}
+.nx-bank-dialog form{display:grid;gap:13px}
+.nx-bank-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:5px;padding-bottom:15px;border-bottom:1px solid #e9e4da}
+.nx-bank-dialog-head h2{margin:5px 0;color:#24251f;font:750 22px var(--display)}
+.nx-bank-dialog-head p{margin:0;color:#817f76;font-size:11px;line-height:1.5}
+.nx-bank-dialog .field-label{color:#55544d;font-size:11px;font-weight:650}
+.nx-bank-dialog .form-field{min-height:45px;padding:0 12px;border:1px solid #dedbd2;border-radius:9px;background:#fff;color:#292922}
+.nx-bank-dialog .form-field:focus{outline:none;border-color:#bd9b5a;box-shadow:0 0 0 3px rgba(189,155,90,.14)}
+.nx-bank-consent-note{padding:13px;border:1px solid #e5dcc8;border-radius:10px;background:#f8f4e9}
+.nx-bank-consent-note strong{color:#594725;font-size:11px}
+.nx-bank-consent-note p{margin:6px 0 0;color:#797365;font-size:10px;line-height:1.6}
+.nx-bank-check{display:flex;align-items:flex-start;gap:9px;color:#59574f;font-size:10px;line-height:1.5}
+.nx-bank-check input{margin:2px 0 0;accent-color:#b48c4c}
+.nx-bank-dialog-warning{margin:0;color:#9b6a47;font-size:9px;line-height:1.5}
+.nx-bank-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:4px}
+.nx-bank-dialog-actions button{min-height:39px}
+body.dark-theme .nx-bank-secure{border-color:#75613d;background:#302b22;color:#f0d38d}
+body.dark-theme .nx-bank-summary article{border-color:#394457;background:#202a3a}
+body.dark-theme .nx-bank-summary article>span{color:#aab4c5}
+body.dark-theme .nx-bank-summary article>strong{color:#f1f3f7}
+body.dark-theme .nx-bank-summary article>small{color:#9da8ba}
+body.dark-theme .nx-bank-summary .nx-bank-total{border-color:#77623d;background:linear-gradient(135deg,#302d27,#272a32)}
+body.dark-theme .nx-bank-summary .nx-bank-total>strong{color:#f2d58d}
+body.dark-theme .nx-bank-status{border-color:#3d495d;background:#202a3a;color:#b7c1d0}
+body.dark-theme .nx-bank-status[data-error="true"]{border-color:#774b4b;background:#35272b;color:#ffc2b8}
+body.dark-theme .nx-bank-empty{border-color:#465168;background:#202a3a}
+body.dark-theme .nx-bank-empty>span,.dark-theme .nx-bank-account-icon{background:#3a3326;color:#f0d38d}
+body.dark-theme .nx-bank-empty strong,.dark-theme .nx-bank-account-info strong,.dark-theme .nx-bank-connection strong{color:#f0f2f6}
+body.dark-theme .nx-bank-empty p,.dark-theme .nx-bank-account-info span,.dark-theme .nx-bank-connection span,.dark-theme .nx-bank-account-info small,.dark-theme .nx-bank-account-balance span{color:#a7b1c2}
+body.dark-theme .nx-bank-account,.dark-theme .nx-bank-connection{border-color:#3d495d;background:#202a3a}
+body.dark-theme .nx-bank-account-balance strong{color:#f0d38d}
+body.dark-theme .nx-bank-footnote{background:#292e37}
+body.dark-theme .nx-bank-footnote p{color:#aeb7c6}
+body.dark-theme .nx-bank-dialog{border-color:#3d495d;background:#171e2b;color:#f2f3f6}
+body.dark-theme .nx-bank-dialog-head{border-color:#374255}
+body.dark-theme .nx-bank-dialog-head h2{color:#f2f3f6}
+body.dark-theme .nx-bank-dialog-head p,.dark-theme .nx-bank-dialog .field-label{color:#b6c0d0}
+body.dark-theme .nx-bank-dialog .form-field{border-color:#455168;background:#151d2b;color:#f2f3f6;color-scheme:dark}
+body.dark-theme .nx-bank-consent-note{border-color:#6d5b3b;background:#2b2c31}
+body.dark-theme .nx-bank-consent-note strong{color:#f0d38d}
+body.dark-theme .nx-bank-consent-note p,.dark-theme .nx-bank-check{color:#b8c1cf}
+body.dark-theme .nx-bank-dialog-warning{color:#e5b58a}
+body.dark-theme .nx-bank-dialog::backdrop{background:rgba(4,8,15,.75)}
+@media(max-width:760px){.nx-bank-summary{grid-template-columns:1fr 1fr}.nx-bank-summary .nx-bank-total{grid-column:1/-1}}
+@media(max-width:560px){.nx-bank-hub{padding:16px}.nx-bank-summary{grid-template-columns:1fr 1fr}.nx-bank-summary article>strong{font-size:20px}.nx-bank-account{align-items:flex-start;flex-wrap:wrap}.nx-bank-account-balance{width:100%;padding-left:53px;text-align:left}.nx-bank-dialog{padding:18px}.nx-bank-dialog-actions{display:grid;grid-template-columns:1fr 1fr}.nx-bank-dialog-actions button{width:100%}}
