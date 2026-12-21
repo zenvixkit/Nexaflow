@@ -676,7 +676,7 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
           }
           openInfo("Account & profile",email+"\n\nYour account is managed securely through Supabase authentication.");
         }else if(action==="theme"){
-          applyTheme(!document.body.classList.contains("light-theme"),true);
+          window.dispatchEvent(new CustomEvent("nexaflow:cycle-theme"));
         }else if(action==="privacy"){
           openInfo("Privacy & security","FINOVA uses Supabase authentication for account access. Keep your password and verification codes private. Never enter your card PIN, CVV, OTP or banking password into the assistant. This prototype does not connect directly to bank accounts.");
         }else if(action==="help"){
@@ -717,7 +717,4 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
   document.getElementById("closeMoreInfo")?.addEventListener("click",closeInfo);
   document.getElementById("doneMoreInfo")?.addEventListener("click",closeInfo);
   info?.addEventListener("click",event=>{if(event.target===info)closeInfo();});
-  const themeToggle=document.getElementById("themeToggle");
-  themeToggle?.addEventListener("click",()=>applyTheme(!document.body.classList.contains("light-theme"),true));
-  try{applyTheme(localStorage.getItem("finova-theme")==="light");}catch(error){applyTheme(false);}
 })();
