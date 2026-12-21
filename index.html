@@ -84,14 +84,14 @@
             <div><span>Available demo balance</span><strong id="nxDemoBalance">₹10,000.00</strong></div>
             <div><span>Your demo transactions</span><strong id="nxDemoCount">0</strong></div>
           </div>
-          <div class="nx-demo-form" id="nxDemoPayForm">
+          <form class="nx-demo-form" id="nxDemoPayForm">
             <div class="nx-demo-field"><label for="nxDemoAccount">Acting demo account</label><select id="nxDemoAccount"><option value="meera">Meera Sharma · meera@nx-demo</option><option value="arjun">Arjun Kumar · arjun@nx-demo</option><option value="priya">Priya Nair · priya@nx-demo</option></select></div>
             <div class="nx-demo-field"><label for="nxDemoPayee">Send to demo user</label><select id="nxDemoPayee"><option value="arjun">Arjun Kumar · arjun@nx-demo</option><option value="priya">Priya Nair · priya@nx-demo</option></select></div>
             <div class="nx-demo-field"><label for="nxDemoAmount">Amount (₹)</label><input id="nxDemoAmount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" placeholder="500" required></div>
             <div class="nx-demo-field"><label for="nxDemoCategory">Category</label><select id="nxDemoCategory"><option>Personal transfer</option><option>Food &amp; dining</option><option>Shopping</option><option>Education</option><option>Transport</option><option>Other</option></select></div>
             <div class="nx-demo-field nx-demo-note-field"><label for="nxDemoNote">Payment note</label><input id="nxDemoNote" maxlength="70" placeholder="What's this transfer for?"></div>
             <div class="nx-demo-actions"><button class="nx-demo-success" id="nxDemoSuccess" type="button">✓ Simulate successful transfer</button><button class="nx-demo-failure" id="nxDemoFailure" type="button">× Simulate failed transfer</button></div>
-          </div>
+          </form>
           <p class="nx-demo-status" id="nxDemoStatus" role="status" aria-live="polite">Choose a demo account, recipient and amount. Successful simulations debit the sender and credit the recipient.</p>
           <p class="nx-demo-account-note">Three sample profiles share this browser's demo ledger. Switch the acting account to view the recipient's credited balance and transaction history.</p>
           <div class="nx-demo-history-head"><div><span class="nx-pay-kicker">LOCAL TEST LEDGER</span><h3>Demo transaction history</h3></div><button type="button" id="nxDemoReset" class="nx-demo-reset">Reset demo</button></div>
@@ -102,19 +102,6 @@
           <div class="nx-demo-receipt-head"><div><span class="nx-pay-kicker">NEXAFLOW · TEST RECEIPT</span><h2 id="nxDemoReceiptTitle">P2P demo receipt</h2></div><button type="button" id="nxDemoReceiptClose" aria-label="Close receipt">×</button></div>
           <div id="nxDemoReceiptBody"></div>
           <div class="nx-demo-receipt-actions"><button type="button" id="nxDemoPrint">Print receipt</button><button type="button" id="nxDemoReceiptClose2">Done</button></div>
-        </dialog>
-        <div class="nx-pay-security"><span>🔒</span><div><strong>Your payments stay protected</strong><p>NexaFlow never asks for your UPI PIN, OTP or banking password. Payments are authorized only in your UPI app.</p></div></div>
-      </section>
-
- id="nxDemoStatus" role="status" aria-live="polite">Choose a recipient and amount, then select a simulated outcome.</p>
-          <div class="nx-demo-history-head"><div><span class="nx-pay-kicker">LOCAL TEST LEDGER</span><h3>Demo transaction history</h3></div><button type="button" id="nxDemoReset" class="nx-demo-reset">Reset demo</button></div>
-          <div class="nx-demo-history" id="nxDemoHistory" aria-live="polite"></div>
-          <p class="nx-demo-footnote">Demo data is stored only in this browser on this device. It is separate from your real NexaFlow account and transactions.</p>
-        </section>
-        <dialog class="nx-demo-receipt-dialog" id="nxDemoReceiptDialog" aria-labelledby="nxDemoReceiptTitle">
-          <div class="nx-demo-receipt-head"><div><span class="nx-pay-kicker">NEXAFLOW · TEST RECEIPT</span><h2 id="nxDemoReceiptTitle">Payment receipt</h2></div><button type="button" id="nxDemoReceiptClose" aria-label="Close receipt">×</button></div>
-          <div id="nxDemoReceiptBody"></div>
-          <div class="nx-demo-receipt-actions"><button type="button" id="nxDemoPrint">Print receipt</button><button type="button" id="nxDemoReceiptClose2" onclick="document.getElementById('nxDemoReceiptDialog').close()">Done</button></div>
         </dialog>
         <div class="nx-pay-security"><span>🔒</span><div><strong>Your payments stay protected</strong><p>NexaFlow never asks for your UPI PIN, OTP or banking password. Payments are authorized only in your UPI app.</p></div></div>
       </section>
