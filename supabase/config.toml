@@ -1,0 +1,7 @@
+project_id = "finova"
+
+[functions.finova-ai]
+verify_jwt = true
+
+[functions.finova-chat]
+verify_jwt = true
