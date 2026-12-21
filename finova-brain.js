@@ -1,4 +1,4 @@
-/* FINOVA BRAIN v8 — free, local, explainable finance assistant.
+/* Nexaflow BRAIN v8 — free, local, explainable finance assistant.
    No paid API, no external AI service, and no fabricated live bank data. */
 (() => {
   "use strict";
@@ -125,11 +125,11 @@
     let title="",body="";
     switch(intent){
       case "greeting":
-        title="👋 Hi, welcome to FINOVA!";
+        title="👋 Hi, welcome to Nexaflow!";
         body="I can help you understand your recorded income, spending, budgets and savings goals, or explain everyday money topics like loans and interest. What would you like to figure out today? 😊";
         break;
       case "summary":
-        title="💼 Your FINOVA money snapshot";body="All recorded income: <b>"+money(totalIncome)+"</b><br>All recorded expenses: <b>"+money(totalExpense)+"</b><br>Recorded cash-flow difference: <b>"+money(balance)+"</b><br>This month's income: <b>"+money(monthIncome)+"</b><br>This month's expenses: <b>"+money(monthExpense)+"</b>. These totals include only transactions currently loaded in FINOVA.";break;
+        title="💼 Your Nexaflow money snapshot";body="All recorded income: <b>"+money(totalIncome)+"</b><br>All recorded expenses: <b>"+money(totalExpense)+"</b><br>Recorded cash-flow difference: <b>"+money(balance)+"</b><br>This month's income: <b>"+money(monthIncome)+"</b><br>This month's expenses: <b>"+money(monthExpense)+"</b>. These totals include only transactions currently loaded in Nexaflow.";break;
       case "latest_expense":{
         const latest=expenses.slice().sort((a,b)=>(dateOf(b)?.getTime()||0)-(dateOf(a)?.getTime()||0))[0];
         title="🧾 Your latest recorded expense";
@@ -137,7 +137,7 @@
           const latestDate=dateOf(latest);
           const dateLabel=latestDate?latestDate.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):(latest.date||"Date unavailable");
           body="<b>"+escapeHtml(latest.name||"Expense")+"</b> · "+money(latest.amount)+"<br>Category: <b>"+escapeHtml(latest.category||"Other")+"</b><br>Date: "+escapeHtml(dateLabel)+".";
-        }else body="No expense transactions are currently loaded in FINOVA.";
+        }else body="No expense transactions are currently loaded in Nexaflow.";
         break;
       }
       case "banking_guide":{
@@ -169,7 +169,7 @@
         if(lastCategory){
           const categoryPrevious=previous.filter(t=>(t.category||"Other").toLowerCase()===lastCategory.toLowerCase());
           title=escapeHtml(lastCategory)+" expenses last month ("+monthLabel(-1)+")";
-          body="You recorded <b>"+money(sum(categoryPrevious))+"</b> in "+escapeHtml(lastCategory)+" expenses across "+categoryPrevious.length+" transaction(s). "+(categoryPrevious.length?"This is based only on transactions recorded in FINOVA.":"No "+escapeHtml(lastCategory)+" expense transactions were recorded in that month.");
+          body="You recorded <b>"+money(sum(categoryPrevious))+"</b> in "+escapeHtml(lastCategory)+" expenses across "+categoryPrevious.length+" transaction(s). "+(categoryPrevious.length?"This is based only on transactions recorded in Nexaflow.":"No "+escapeHtml(lastCategory)+" expense transactions were recorded in that month.");
         }else{
           const previousTotal=sum(previous);
           title="Your expenses last month ("+monthLabel(-1)+")";
@@ -180,7 +180,7 @@
       case "month_compare":{
         const prev=monthSum(expenses,-1),diff=monthExpense-prev,percent=prev?Math.abs(diff)/prev*100:null;
         title="This month vs last month";
-        body="<b>"+monthLabel(0)+":</b> "+money(monthExpense)+" ("+thisExpenses.length+" transactions)<br><b>"+monthLabel(-1)+":</b> "+money(prev)+" ("+monthItems(expenses,-1).length+" transactions)<br>"+(diff>0?"Spending is up by ":diff<0?"Spending is down by ":"Spending is unchanged at ")+(diff===0?money(monthExpense):money(Math.abs(diff)))+(percent===null?"":" ("+percent.toFixed(1)+"%)")+". "+(prev===0?"There is no previous-month expense baseline for a percentage comparison.":"This is based only on transactions recorded in FINOVA.");
+        body="<b>"+monthLabel(0)+":</b> "+money(monthExpense)+" ("+thisExpenses.length+" transactions)<br><b>"+monthLabel(-1)+":</b> "+money(prev)+" ("+monthItems(expenses,-1).length+" transactions)<br>"+(diff>0?"Spending is up by ":diff<0?"Spending is down by ":"Spending is unchanged at ")+(diff===0?money(monthExpense):money(Math.abs(diff)))+(percent===null?"":" ("+percent.toFixed(1)+"%)")+". "+(prev===0?"There is no previous-month expense baseline for a percentage comparison.":"This is based only on transactions recorded in Nexaflow.");
         break;
       }
       case "category_analysis":{
@@ -197,13 +197,13 @@
       }
       case "cashflow":
         title="Your income and spending this month";
-        body="This month you recorded <b>"+money(monthIncome)+"</b> in income across "+thisIncomes.length+" transaction(s), and <b>"+money(monthExpense)+"</b> in expenses across "+thisExpenses.length+" transaction(s). Your recorded net cash flow is <b>"+money(monthIncome-monthExpense)+"</b>. These totals include only transactions recorded in FINOVA.";
+        body="This month you recorded <b>"+money(monthIncome)+"</b> in income across "+thisIncomes.length+" transaction(s), and <b>"+money(monthExpense)+"</b> in expenses across "+thisExpenses.length+" transaction(s). Your recorded net cash flow is <b>"+money(monthIncome-monthExpense)+"</b>. These totals include only transactions recorded in Nexaflow.";
         break;
       case "latest_income":{
         const latest=incomes.slice().sort((a,b)=>(dateOf(b)?.getTime()||0)-(dateOf(a)?.getTime()||0))[0];
         title="Your latest recorded income";
         if(latest){const d=dateOf(latest);const dateLabel=d?d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):(latest.date||"Date unavailable");body="<b>"+escapeHtml(latest.name||"Income")+"</b> · "+money(latest.amount)+"<br>Category: <b>"+escapeHtml(latest.category||"Other")+"</b><br>Date received: "+escapeHtml(dateLabel)+".";}
-        else body="No income transactions are currently loaded in FINOVA.";
+        else body="No income transactions are currently loaded in Nexaflow.";
         break;
       }
       case "income":
@@ -232,7 +232,7 @@
       }
       case "savings":{
         const goal=d.goal||{},gap=Math.max(0,(Number(goal.target)||0)-(Number(goal.saved)||0));
-        title="A practical way to save";body=requested>0?"To set aside <b>"+money(requested)+"</b>, one example is "+money(requested/10)+" each month for 10 months. Check that essentials and bills are covered first.":"Start with a small automatic transfer after income arrives, review recurring costs and set a weekly limit for flexible spending. "+(gap>0?"Your current savings goal has "+money(gap)+" remaining.":"You can add a savings goal in FINOVA to track a target.");break;
+        title="A practical way to save";body=requested>0?"To set aside <b>"+money(requested)+"</b>, one example is "+money(requested/10)+" each month for 10 months. Check that essentials and bills are covered first.":"Start with a small automatic transfer after income arrives, review recurring costs and set a weekly limit for flexible spending. "+(gap>0?"Your current savings goal has "+money(gap)+" remaining.":"You can add a savings goal in Nexaflow to track a target.");break;
       }
       case "budget":{
         title="A simple budget starting point";body="Based on all loaded transactions, income is <b>"+money(totalIncome)+"</b> and expenses are <b>"+money(totalExpense)+"</b>. A useful starting order is essentials, a realistic savings amount, then flexible spending. Open AI Money Lab for a calculator using your own monthly figures.";break;
@@ -244,7 +244,7 @@
         title="Your prototype financial health indicator";body="Indicator: <b>"+score+"/100</b>. It combines recorded cash-flow savings rate and whether listed budgets are exceeded. "+(totalIncome>0?"Recorded savings rate: "+(rate*100).toFixed(1)+"%. ":"Add income records to calculate a savings rate. ")+"This is an educational app metric, not a credit score or professional financial assessment.";break;
       }
       case "credit_score":
-        title="Understanding your credit score";body="In India, a CIBIL score generally ranges from 300 to 900. Paying bills on time, keeping credit utilisation sensible and checking your credit report for errors can support a healthy credit history. FINOVA does not access your credit report.";break;
+        title="Understanding your credit score";body="In India, a CIBIL score generally ranges from 300 to 900. Paying bills on time, keeping credit utilisation sensible and checking your credit report for errors can support a healthy credit history. Nexaflow does not access your credit report.";break;
       case "card_difference":
         title="Debit card vs credit card";body="<b>Debit card:</b> purchases usually draw from your available bank balance. <b>Credit card:</b> the issuer provides a credit limit that you repay later; interest and fees may apply if you don't pay as required.";break;
       case "learn":{
@@ -258,15 +258,15 @@
       }
       case "help":
         title="✨ What can I help you with?";
-        body="Try asking:<br>📊 <b>How much did I spend this month?</b><br>🧾 <b>What was my latest expense?</b><br>🎯 <b>How is my savings goal progressing?</b><br>🏦 <b>What should I compare before taking a loan?</b><br>💡 <b>What is the difference between fixed and floating interest?</b><br>💰 <b>How can I organise my debt?</b><br><br>I'll use your FINOVA records for account questions and explain general money topics in plain language. I don't have live bank rates, offers or access to your bank account. Which topic should we start with? 😊";
+        body="Try asking:<br>📊 <b>How much did I spend this month?</b><br>🧾 <b>What was my latest expense?</b><br>🎯 <b>How is my savings goal progressing?</b><br>🏦 <b>What should I compare before taking a loan?</b><br>💡 <b>What is the difference between fixed and floating interest?</b><br>💰 <b>How can I organise my debt?</b><br><br>I'll use your Nexaflow records for account questions and explain general money topics in plain language. I don't have live bank rates, offers or access to your bank account. Which topic should we start with? 😊";
         break;
       default:
         title="I'm sorry, I can't find that information";
-        body="I'd be happy to help, but I can't see information about that in the FINOVA features or account data currently available to me. I don't want to guess or give you an inaccurate answer.<br><br>I'm best at helping with your recorded income, expenses, spending categories, budgets and savings goals, as well as basic money concepts. Could you please rephrase your question or ask me about one of those topics?";
+        body="I'd be happy to help, but I can't see information about that in the Nexaflow features or account data currently available to me. I don't want to guess or give you an inaccurate answer.<br><br>I'm best at helping with your recorded income, expenses, spending categories, budgets and savings goals, as well as basic money concepts. Could you please rephrase your question or ask me about one of those topics?";
     }
     if(intent!=="help")lastIntent=intent;
     if(matchedCategory)lastCategory=matchedCategory.name;
-    return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>FINOVA BRAIN V9 · ENGLISH-ONLY FINANCIAL ASSISTANT</span>";
+    return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>Nexaflow BRAIN V9 · ENGLISH-ONLY FINANCIAL ASSISTANT</span>";
   }
-  window.FINOVA_BRAIN={reply,getIntent,version:"9.0.0"};
+  window.Nexaflow_BRAIN={reply,getIntent,version:"9.0.0"};
 })();
