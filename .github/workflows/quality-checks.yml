@@ -1,0 +1,72 @@
+name: NEXAFLOW quality checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    name: JavaScript syntax and repository integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify required application files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in index.html style.css script.js auth.js config.example.js; do
+            test -s "$file" || { echo "::error::Missing or empty required file: $file"; exit 1; }
+          done
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find . -maxdepth 1 -type f -name '*.js' -print0)
+
+      - name: Verify local asset references
+        shell: bash
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          class Assets(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("src", "href"):
+                      value = attrs.get(key, "")
+                      if value and not value.startswith(("#", "data:", "mailto:", "tel:")):
+                          parsed = urlparse(value)
+                          if not parsed.scheme and not parsed.netloc:
+                              self.refs.append(value.split("?", 1)[0].split("#", 1)[0])
+
+          parser = Assets()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          missing = [ref for ref in parser.refs if ref and not Path(ref).exists()]
+          if missing:
+              for ref in missing:
+                  print(f"Missing local asset: {ref}")
+              raise SystemExit(1)
+          print(f"Checked {len(parser.refs)} local asset references.")
+          PY
