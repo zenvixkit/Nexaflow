@@ -327,6 +327,56 @@
         <details class="nx-scan-manual"><summary>Enter UPI QR text manually</summary><label for="nxScanManualInput">UPI payment link or QR text</label><input id="nxScanManualInput" type="text" autocomplete="off" placeholder="upi://pay?pa=merchant@bank&amp;..."><button type="button" id="nxScanManualSubmit" class="nx-scan-secondary">Use this UPI QR</button></details>
         <p class="nx-scan-safety">Always verify the payee name and amount in your UPI app before approving. NexaFlow never asks for your UPI PIN.</p>
       </dialog>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>\n  <script src="qr-scanner.js?v=20261221"></script>
+
+  <dialog class="nx-bank-dialog" id="nxTopBankMobileDialog" aria-labelledby="nxTopBankMobileTitle">
+    <form id="nxTopBankMobileForm">
+      <div class="nx-bank-dialog-head">
+        <div><span class="eyebrow">SECURE BANK CONNECTION</span><h2 id="nxTopBankMobileTitle">Add your bank account</h2><p>Start by entering the mobile number registered with your bank.</p></div>
+        <button type="button" class="dialog-close" id="nxTopBankMobileClose" aria-label="Close">×</button>
+      </div>
+      <label class="field-label" for="nxTopBankMobile">Bank-registered mobile number</label>
+      <input class="form-field" id="nxTopBankMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Enter your 10-digit mobile number" required>
+      <p class="nx-bank-dialog-warning">Use the number linked to your bank account. Never enter an OTP, UPI PIN or banking password here.</p>
+      <div class="nx-bank-dialog-actions">
+        <button type="button" class="subtle-button" id="nxTopBankMobileCancel">Cancel</button>
+        <button type="submit" class="primary-button" id="nxTopBankMobileContinue">Continue</button>
+      </div>
+      <p class="nx-bank-status" id="nxTopBankMobileStatus" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const button = document.getElementById("nxAddBankShortcut");
+      const dialog = document.getElementById("nxTopBankMobileDialog");
+      const form = document.getElementById("nxTopBankMobileForm");
+      const mobile = document.getElementById("nxTopBankMobile");
+      const status = document.getElementById("nxTopBankMobileStatus");
+      if (!button || !dialog || !form || !mobile) return;
+      const close = () => dialog.close();
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        status.textContent = "";
+        mobile.value = "";
+        if (!dialog.open) dialog.showModal();
+        mobile.focus();
+      });
+      document.getElementById("nxTopBankMobileClose").addEventListener("click", close);
+      document.getElementById("nxTopBankMobileCancel").addEventListener("click", close);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const number = mobile.value.replace(/\\D/g, "");
+        if (!/^[0-9]{10}$/.test(number)) {
+          status.textContent = "Please enter a valid 10-digit mobile number.";
+          status.dataset.error = "true";
+          mobile.focus();
+          return;
+        }
+        status.textContent = "Mobile number accepted. The next step is secure bank verification; no bank connection has been started yet.";
+        status.dataset.error = "false";
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>\n  <script src="qr-scanner.js?v=20261221"></script>
   <script src="more-menu-fix.js?v=20261221a"></script>\n</body>
 </html>
