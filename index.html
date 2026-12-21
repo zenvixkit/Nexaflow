@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-  <link rel="stylesheet" href="style.css?v=home-add-bank-20261221">
+  <link rel="stylesheet" href="style.css?v=payments-shortcut-consistent-logout-20261221">
 </head>
 <body>
   <section class="auth-gate" id="authGate" hidden><div class="auth-card"><div class="auth-brand"><span class="auth-brand-mark">N</span> NEXAFLOW<span style="color:#c9a45e">.</span></div><div class="eyebrow">YOUR WEALTH. YOUR WAY.</div><h1 id="authModeLabel">Welcome back</h1><p>Sign in to securely access your personal finance workspace.</p><form id="authForm"><label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="auth-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><label class="auth-field" id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password"></label><button class="auth-submit" id="authSubmit" type="submit">Sign in</button></form><button class="auth-toggle" id="forgotPassword" type="button">Forgot password?</button><button class="auth-toggle" id="authToggle" type="button">New to NEXAFLOW? Create an account</button><div class="auth-status" id="authStatus" role="status" aria-live="polite"></div><div class="auth-security">Protected by Supabase authentication. Your finance records are private to your account. Never share OTPs, passwords, card numbers or CVV.</div></div></section>
@@ -48,7 +48,7 @@
           <strong>Money, made clearer.</strong>
           <p>Build better habits, one decision at a time.</p>
         </div>
-        <div class="side-user"><div class="avatar small-avatar">N</div><div><strong>NEXAFLOW member</strong><span>Personal workspace</span></div><button class="signout-button" id="signOutButton" type="button">Sign out</button></div>
+        <div class="side-user"><div class="avatar small-avatar">N</div><div><strong>NEXAFLOW member</strong><span>Personal workspace</span></div><button class="signout-button" id="signOutButton" type="button">Log out</button></div>
       </div>
     </aside>
     <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
@@ -60,7 +60,7 @@
         <div class="top-actions">
           <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span aria-hidden="true">☀</span></button>
           <div class="notification-wrap"><button class="icon-button notification" id="notificationToggle" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" title="Notifications">🔔<b id="notificationBadge" hidden></b></button><section class="notification-panel" id="notificationPanel" aria-label="Notifications" hidden><div class="notification-panel-head"><div><strong>Notifications</strong><span id="notificationSummary">You're all caught up.</span></div><button type="button" id="markNotificationsRead">Mark all read</button></div><div class="notification-list" id="notificationList"><div class="notification-empty">No notifications yet. NEXAFLOW will let you know when something changes.</div></div><div class="notification-panel-foot">Updates from your NEXAFLOW account</div></section></div>
-          <div class="more-menu-wrap"><button class="icon-button more-menu-toggle" id="moreMenuToggle" type="button" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋮</button><div class="more-menu" id="moreMenu" role="menu" aria-label="More options" hidden><button type="button" role="menuitem" data-more-action="account">👤 <span>Account &amp; profile</span></button><button type="button" role="menuitem" data-more-action="theme">◐ <span>Switch to light mode</span></button><button type="button" role="menuitem" data-more-action="privacy">🔐 <span>Privacy &amp; security</span></button><button type="button" role="menuitem" data-more-action="help">❔ <span>Help &amp; support</span></button><div class="more-menu-divider"></div><button type="button" role="menuitem" data-more-action="signout">↪ <span>Sign out</span></button><button type="button" role="menuitem" data-more-action="exit">× <span>Exit NEXAFLOW</span></button></div></div>
+          <div class="more-menu-wrap"><button class="icon-button more-menu-toggle" id="moreMenuToggle" type="button" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋮</button><div class="more-menu" id="moreMenu" role="menu" aria-label="More options" hidden><button type="button" role="menuitem" data-more-action="account">👤 <span>Account &amp; profile</span></button><button type="button" role="menuitem" data-more-action="theme">◐ <span>Switch to light mode</span></button><button type="button" role="menuitem" data-more-action="privacy">🔐 <span>Privacy &amp; security</span></button><button type="button" role="menuitem" data-more-action="help">❔ <span>Help &amp; support</span></button><div class="more-menu-divider"></div><button type="button" role="menuitem" data-more-action="signout">↪ <span>Log out</span></button></div></div>
           <button class="top-profile profile-open" id="profileOpen" type="button" aria-label="Open your profile"><span class="avatar">S</span><span class="profile-label"><strong>Welcome back</strong><span>Your personal finance</span></span></button>
         </div>
       </header>
@@ -290,7 +290,7 @@
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="finova-brain.js?v=nexaflow-v11-20261221"></script>
-  <script src="script.js?v=more-menu-accessible-v3"></script>
+  <script src="script.js?v=remove-exit-logout-20261221"></script>
   <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
