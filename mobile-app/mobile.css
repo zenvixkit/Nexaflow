@@ -89,3 +89,36 @@
     min-height: 100dvh;
   }
 }
+
+
+/* Android WebView: make the body the single, explicit vertical scroll container.
+   This is scoped to the APK because mobile.css is injected only by the Android workflow. */
+@media (max-width: 900px) {
+  html.nx-android {
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+  }
+  html.nx-android body {
+    display: block !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y pinch-zoom !important;
+  }
+  html.nx-android body > .app-shell {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+  }
+  html.nx-android body > .auth-gate {
+    min-height: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
