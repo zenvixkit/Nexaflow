@@ -395,13 +395,6 @@ document.getElementById("transactionFilter").addEventListener("change",renderTra
 
 
 
-document.getElementById("askAI").addEventListener("click",()=>{
-  const totalBudget=data.budgets.reduce((sum,item)=>sum+item.limit,0);
-  const totalSpent=data.budgets.reduce((sum,item)=>sum+item.spent,0);
-  const remaining=totalBudget-totalSpent;
-  const message=remaining>=0?("Across your listed category budgets, "+money(remaining)+" remains from "+money(totalBudget)+" in limits. Review each category before making new spending decisions."):("Your listed category budgets are over their combined limits by "+money(Math.abs(remaining))+". Consider reviewing the categories that are above plan.");
-  document.getElementById("insightResult").textContent=message;showToast("Sample insight refreshed.");
-});
 const menuToggle=document.getElementById("menuToggle");
 const sidebar=document.getElementById("sidebar");
 const sidebarBackdrop=document.getElementById("sidebarBackdrop");
