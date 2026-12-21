@@ -1,0 +1,60 @@
+/* NexaFlow Android-only presentation layer.
+   This file is injected by the Android build workflow and is never loaded by the desktop website. */
+:root {
+  --nx-mobile-safe-top: env(safe-area-inset-top, 0px);
+  --nx-mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (max-width: 900px) {
+  html.nx-android, html.nx-android body {
+    min-height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+  html.nx-android body {
+    padding-top: var(--nx-mobile-safe-top);
+    padding-bottom: var(--nx-mobile-safe-bottom);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html.nx-android *, html.nx-android *::before, html.nx-android *::after {
+    box-sizing: border-box;
+  }
+  html.nx-android img, html.nx-android canvas, html.nx-android video, html.nx-android svg {
+    max-width: 100%;
+  }
+  html.nx-android input, html.nx-android select, html.nx-android textarea, html.nx-android button {
+    font: inherit;
+    max-width: 100%;
+    touch-action: manipulation;
+  }
+  html.nx-android input, html.nx-android select, html.nx-android textarea {
+    scroll-margin-block: 6rem;
+  }
+  html.nx-android .auth-gate, html.nx-android #authGate {
+    min-height: calc(100dvh - var(--nx-mobile-safe-top) - var(--nx-mobile-safe-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: max(16px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+  html.nx-android .app-shell {
+    min-height: calc(100dvh - var(--nx-mobile-safe-top) - var(--nx-mobile-safe-bottom));
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  html.nx-android :focus-visible {
+    outline-offset: 3px;
+  }
+  html.nx-android .nx-android-keyboard-open .auth-gate,
+  html.nx-android.nx-android-keyboard-open .auth-gate,
+  html.nx-android.nx-android-keyboard-open #authGate {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 420px) {
+  html.nx-android .auth-gate, html.nx-android #authGate {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+}
