@@ -230,6 +230,7 @@
       <input class="form-field" id="transactionName" name="name" placeholder="Or type your own description (e.g. Weekly groceries)" maxlength="50" required autocomplete="off" aria-describedby="transactionNameHint">
       <small class="description-hint" id="transactionNameHint">Select a suggestion above or enter any description you like.</small>
       <div class="form-row"><div><label class="field-label" for="transactionAmount">Amount (₹)</label><input class="form-field" id="transactionAmount" name="amount" type="number" min="1" step="0.01" placeholder="0.00" required></div><div><label class="field-label" for="transactionType">Type</label><select class="form-field" id="transactionType" name="type"><option value="expense">Expense</option><option value="income">Income</option></select></div></div>
+      <p class="transaction-save-status" id="transactionSaveStatus" role="status" aria-live="polite" hidden></p>
       <label class="field-label" for="transactionCategory">Category</label><select class="form-field" id="transactionCategory" name="category"><option>Food & dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Salary</option><option>Other</option></select>
       <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save transaction</button></div>
     </form>
@@ -319,7 +320,7 @@
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="finova-brain.js?v=nexaflow-v11-20261221"></script>
-  <script src="script.js?v=transaction-submit-fix-20261221"></script>
+  <script src="script.js?v=transaction-save-feedback-20261221"></script>
   <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
