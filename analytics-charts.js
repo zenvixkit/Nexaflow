@@ -75,7 +75,7 @@
     root.replaceChildren();
     root.append(createTrendSvg(days.map(day=>day.date.toLocaleDateString("en-IN",{weekday:"short"})),days.map(day=>day.income),days.map(day=>day.expense),"Daily income and expenses"));
   }
-  function let previewEnabled=false;
+  let previewEnabled=false;
   function makePreviewTransactions(){
     const now=new Date(),items=[],random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
     for(let offset=5;offset>=0;offset--){
