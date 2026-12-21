@@ -1442,3 +1442,94 @@ body.theme-blue .page-content,body.theme-blue .main-area{background:#f0f6fd!impo
 body.theme-blue .topbar,body.theme-blue .sidebar,body.theme-blue .surface-card,body.theme-blue .metric-card{background:#fff!important}
 @media(max-width:760px){.page-content{padding:22px 16px}.topbar{padding:0 16px}.upi-analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.upi-analytics-columns{grid-template-columns:1fr}}
 @media(max-width:480px){.upi-analytics-metrics{grid-template-columns:1fr 1fr}.category-create-form{grid-template-columns:1fr}.page-heading{align-items:flex-start;gap:12px;flex-direction:column}}
+
+/* Scan & Pay camera dialog */
+.nx-scan-shortcut{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;border:1px solid #e1e9f3;border-radius:14px;background:#fff;color:#1b304c;text-align:left;cursor:pointer;font:inherit;box-shadow:0 4px 16px rgba(25,48,78,.045)}
+.nx-scan-shortcut strong{color:#1d3553;font-size:13px}.nx-scan-shortcut:hover{border-color:#9db9da;background:#f7faff}
+.nx-scan-dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:24px;border:1px solid #dce6f1;border-radius:20px;background:#fff;color:#1b304c;box-shadow:0 28px 90px rgba(16,38,68,.25)}
+.nx-scan-dialog::backdrop{background:rgba(12,25,43,.62);backdrop-filter:blur(3px)}
+.nx-scan-dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.nx-scan-dialog-head h2{margin:5px 0;color:#1d3553;font-size:22px}.nx-scan-dialog-head p{margin:0;color:#71849b;font-size:13px}
+.nx-scan-close{width:36px;height:36px;border:1px solid #dce6f1;border-radius:50%;background:#f5f8fc;color:#36516f;font-size:24px;cursor:pointer}
+.nx-scan-camera-wrap{position:relative;overflow:hidden;min-height:250px;aspect-ratio:4/3;border-radius:14px;background:#101b2b}
+.nx-scan-camera-wrap video{display:block;width:100%;height:100%;min-height:250px;object-fit:cover}
+.nx-scan-frame{position:absolute;inset:50% auto auto 50%;width:min(62%,230px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #78b7ff;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.18);pointer-events:none}
+.nx-scan-camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:30px;color:#eaf3ff;text-align:center;font-size:13px;background:linear-gradient(135deg,#13253b,#0a1422)}
+.nx-scan-camera-placeholder[hidden]{display:none}
+.nx-scan-status{margin:14px 0;color:#516b89;font-size:13px;line-height:1.55}.nx-scan-status[data-error="true"]{color:#b54747}
+.nx-scan-actions{display:flex;gap:10px}.nx-scan-actions button{min-height:44px;flex:1}
+.nx-scan-actions button:disabled{opacity:.45;cursor:not-allowed}
+.nx-scan-secondary{min-height:42px;padding:10px 16px;border:1px solid #d5e1ef;border-radius:9px;background:#f5f8fc;color:#36516f;font-weight:650;cursor:pointer}
+.nx-scan-manual{margin-top:16px;padding:12px 14px;border:1px solid #e1e9f3;border-radius:12px}
+.nx-scan-manual summary{color:#315f9f;font-size:13px;font-weight:700;cursor:pointer}
+.nx-scan-manual label{display:block;margin:12px 0 6px;color:#425b78;font-size:12px}
+.nx-scan-manual input{width:100%;min-height:42px;padding:10px;border:1px solid #d7e2ef;border-radius:8px;background:#fff;color:#1c304a}
+.nx-scan-manual button{margin-top:9px;width:100%}
+.nx-scan-safety{margin:14px 0 0;padding:11px 13px;border-radius:10px;background:#eff8f3;color:#527763;font-size:11px;line-height:1.5}
+
+/* COMPLETE DARK THEME — activated only when body.dark-theme is present */
+html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:#0b1220!important;color:#e6edf7!important}
+body.dark-theme{--bg:#0b1220;--panel:#111c2d;--panel-2:#17263b;--line:#263a55;--text:#e6edf7;--muted:#9aacc2;background:#0b1220!important;color:#e6edf7!important;color-scheme:dark!important}
+body.dark-theme .app-shell,body.dark-theme .main-area,body.dark-theme .page-content,body.dark-theme .workspace,body.dark-theme .content-area{background:#0b1220!important;color:#e6edf7!important}
+body.dark-theme .sidebar,body.dark-theme .topbar{background:#101b2b!important;color:#e6edf7!important;border-color:#263950!important;box-shadow:0 4px 20px rgba(0,0,0,.18)!important}
+body.dark-theme .brand,body.dark-theme .brand-name,body.dark-theme .footer-brand,body.dark-theme .breadcrumb,body.dark-theme .breadcrumb strong,body.dark-theme .top-profile strong{color:#e6edf7!important}
+body.dark-theme .side-caption,body.dark-theme .eyebrow,body.dark-theme .muted-copy,body.dark-theme .subheading,body.dark-theme .hero-copy p,body.dark-theme .card-heading p,body.dark-theme .top-profile span,body.dark-theme .side-user span{color:#9aacc2!important}
+body.dark-theme .nav-link{color:#b6c5d8!important}
+body.dark-theme .nav-link:hover,body.dark-theme .nav-link.active{background:#1a3150!important;color:#8fc1ff!important;box-shadow:inset 3px 0 #4b91df!important}
+body.dark-theme .upgrade-card{background:#17263b!important;border-color:#2a4565!important;color:#e6edf7!important}
+body.dark-theme .side-user,body.dark-theme .footer{border-color:#263950!important}
+body.dark-theme .avatar,body.dark-theme .metric-icon,body.dark-theme .transaction-symbol,body.dark-theme .goal-symbol,body.dark-theme .ai-tool-icon,body.dark-theme .gold-icon,body.dark-theme .green-icon,body.dark-theme .rose-icon,body.dark-theme .violet-icon{background:#1b3453!important;color:#91c2ff!important;border-color:#2a4a70!important}
+body.dark-theme .page-heading h1,body.dark-theme .page-heading h1 em,body.dark-theme .section-title-row h2,body.dark-theme .card-heading h2,body.dark-theme .hero-copy h2,body.dark-theme .hero-copy h2 em,body.dark-theme .metric-value,body.dark-theme .metric-top,body.dark-theme .metric-foot,body.dark-theme .transaction-details strong,body.dark-theme .goal-title-row strong,body.dark-theme .ai-tool-card h3{color:#e6edf7!important}
+body.dark-theme .metric-card,body.dark-theme .surface-card,body.dark-theme .card,body.dark-theme .transactions-card,body.dark-theme .budget-card,body.dark-theme .savings-card,body.dark-theme .ai-tool-card,body.dark-theme .category-manager,body.dark-theme .upi-tracker,body.dark-theme .nx-upi-payments,body.dark-theme .nx-pay-card,body.dark-theme .nx-pay-category-card,body.dark-theme .insight-card,body.dark-theme .goal-card,body.dark-theme .analytics-card,body.dark-theme .chart-card,body.dark-theme .transaction-card{background:#111c2d!important;color:#e6edf7!important;border-color:#263a55!important;box-shadow:0 8px 26px rgba(0,0,0,.16)!important}
+body.dark-theme .hero-card{background:linear-gradient(120deg,#14243a,#172e4a)!important;border-color:#294665!important}
+body.dark-theme .insight-card{background:linear-gradient(135deg,#173a62,#205b91)!important;border-color:#2c659d!important}
+body.dark-theme .insight-card h2,body.dark-theme .insight-card h2 em,body.dark-theme .insight-card .eyebrow,body.dark-theme .insight-card>p{color:#f3f7fc!important}
+body.dark-theme .insight-result{background:#1b2d43!important;color:#dce8f6!important}
+body.dark-theme input,body.dark-theme select,body.dark-theme textarea,body.dark-theme .form-field,body.dark-theme .search-box,body.dark-theme .nx-home-form input,body.dark-theme .nx-home-form select,body.dark-theme .nx-home-amount,body.dark-theme .transaction-toolbar select,body.dark-theme .all-transactions-toolbar select,body.dark-theme .ai-plan-fields input{color-scheme:dark!important;background:#0d1726!important;color:#e6edf7!important;border:1px solid #304760!important;box-shadow:none!important}
+body.dark-theme input::placeholder,body.dark-theme textarea::placeholder,body.dark-theme .form-field::placeholder{color:#8296af!important}
+body.dark-theme select option,body.dark-theme select optgroup{background:#101b2b!important;color:#e6edf7!important}
+body.dark-theme label,body.dark-theme .field-label{color:#b7c7da!important}
+body.dark-theme input:focus,body.dark-theme select:focus,body.dark-theme textarea:focus,body.dark-theme .form-field:focus{border-color:#5d9de2!important;box-shadow:0 0 0 3px rgba(78,145,215,.2)!important}
+body.dark-theme .transaction-row,body.dark-theme .notification-item,body.dark-theme .transaction-row:hover{border-color:#263a55!important;background:transparent!important}
+body.dark-theme .transaction-row:hover,body.dark-theme .category-row:hover{background:#182940!important}
+body.dark-theme .subtle-button,body.dark-theme .cancel-button,body.dark-theme .transaction-action,body.dark-theme .category-row-actions button{background:#182a40!important;color:#b8d7fb!important;border-color:#304963!important}
+body.dark-theme .transaction-action.delete,body.dark-theme .category-row-actions .category-delete{background:#321f2a!important;color:#ffb5b5!important;border-color:#69404b!important}
+body.dark-theme .category-create-form,body.dark-theme .category-columns>div,body.dark-theme .category-row{background:#142238!important;border-color:#2a405b!important;color:#e0eaf6!important}
+body.dark-theme .category-columns h3,body.dark-theme .category-row{color:#e0eaf6!important}
+body.dark-theme .budget-track,body.dark-theme .goal-track{background:#293b51!important}
+body.dark-theme .upi-analytics{border-color:#293d56!important}
+body.dark-theme .upi-analytics-metrics article,body.dark-theme .upi-analytics-panel,body.dark-theme .upi-repeat-list,body.dark-theme .upi-preview-wrap,body.dark-theme .upi-preview-head,body.dark-theme .upi-payment-subpanel,body.dark-theme .nx-upi-panel,body.dark-theme .nx-upi-receive-preview{background:#142238!important;color:#e2ebf7!important;border-color:#2a405b!important}
+body.dark-theme .upi-analytics-metrics article span,body.dark-theme .upi-analytics-metrics article small,body.dark-theme .upi-analytics-panel p,body.dark-theme .upi-analytics-panel-head>span{color:#9aacc2!important}
+body.dark-theme .upi-analytics-metrics article strong,body.dark-theme .upi-analytics-panel h4{color:#e6edf7!important}
+body.dark-theme .upi-recipient-table,body.dark-theme .upi-table{color:#dce7f4!important}
+body.dark-theme .upi-recipient-table th,body.dark-theme .upi-table th{background:#1c3048!important;color:#b6c8dc!important;border-color:#30465f!important}
+body.dark-theme .upi-recipient-table td,body.dark-theme .upi-table td{border-color:#2a4059!important;color:#dce7f4!important}
+body.dark-theme .upi-recipient-table tbody tr:hover,body.dark-theme .upi-table tbody tr:hover{background:#1b2d43!important}
+body.dark-theme .nx-upi-tab{color:#a9bbd1!important}
+body.dark-theme .nx-upi-tab.active,body.dark-theme .nx-upi-icon,body.dark-theme .nx-upi-status,body.dark-theme .nx-home-status,body.dark-theme .goal-tag,body.dark-theme .period-label,body.dark-theme .nx-secure-pill{background:#1b3453!important;color:#a8cefa!important;border-color:#2b4d73!important}
+body.dark-theme .nx-upi-security,body.dark-theme .nx-pay-security{background:#152e2b!important;border-color:#28534a!important}
+body.dark-theme .nx-upi-security p,body.dark-theme .nx-pay-security p{color:#a9d7c8!important}
+body.dark-theme .upi-file-label{background:#142238!important;border-color:#3a5879!important;color:#e1eaf6!important}
+body.dark-theme .upi-file-label strong,body.dark-theme .nx-home-confirm p{color:#e1eaf6!important}
+body.dark-theme .nx-home-confirm,body.dark-theme .ai-tool-result{background:#142238!important;color:#c9d8e9!important;border-color:#2a405b!important}
+body.dark-theme .more-menu,body.dark-theme .notification-panel,body.dark-theme .profile-dialog,body.dark-theme .transaction-dialog,body.dark-theme .all-transactions-dialog,body.dark-theme .more-info-dialog,body.dark-theme .exit-dialog,body.dark-theme .chat-panel,body.dark-theme .chat-window{background:#111c2d!important;color:#e6edf7!important;border-color:#2b4059!important;box-shadow:0 20px 60px rgba(0,0,0,.4)!important}
+body.dark-theme .more-menu button,body.dark-theme .notification-item-body p,body.dark-theme .dialog-heading h2,body.dark-theme .profile-dialog h2{color:#e6edf7!important}
+body.dark-theme .more-menu button:hover,body.dark-theme .chat-message .message-bubble,body.dark-theme .chat-messages,body.dark-theme .chat-input-wrap{background:#192b41!important;color:#e6edf7!important}
+body.dark-theme .toast{background:#142238!important;color:#a8cefa!important;border-color:#2b4d73!important}
+body.dark-theme .auth-gate{background:#0b1220!important;color:#e6edf7!important}
+body.dark-theme .auth-card{background:#111c2d!important;color:#e6edf7!important;border-color:#2b4059!important}
+body.dark-theme .auth-card p,body.dark-theme .auth-security{color:#9aacc2!important}
+body.dark-theme .auth-brand{color:#e6edf7!important}
+body.dark-theme .nx-home-qr{background:#142238!important;border-color:#2b4059!important}
+body.dark-theme .nx-home-qr p,body.dark-theme .nx-home-confirm small{color:#a9bbd1!important}
+body.dark-theme .nx-pay-shortcuts a,body.dark-theme .nx-scan-shortcut{background:#111c2d!important;color:#e6edf7!important;border-color:#2b4059!important}
+body.dark-theme .nx-pay-shortcuts a strong,body.dark-theme .nx-scan-shortcut strong{color:#e6edf7!important}
+body.dark-theme .nx-scan-dialog{background:#111c2d!important;color:#e6edf7!important;border-color:#304760!important}
+body.dark-theme .nx-scan-dialog p,body.dark-theme .nx-scan-dialog label{color:#a9bbd1!important}
+body.dark-theme .nx-scan-camera-wrap{background:#07101d!important}
+body.dark-theme .nx-scan-manual{border-color:#304760!important}
+body.dark-theme .nx-scan-manual input{background:#0d1726!important;color:#e6edf7!important}
+body.dark-theme .nx-scan-safety{background:#152e2b!important;color:#a9d7c8!important}
+body.dark-theme .nx-scan-close,body.dark-theme .nx-scan-secondary{background:#1b2d43!important;color:#dce8f6!important;border-color:#304760!important}
+body.dark-theme .theme-toggle{color:#f4d58a!important}
+body.dark-theme .nx-scan-status[data-error="true"]{color:#ffb5b5!important}
