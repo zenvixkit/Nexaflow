@@ -1,6 +1,6 @@
 # NEXAFLOW AI setup
 
-NEXAFLOW chat now calls an authenticated Supabase Edge Function and Google's Gemini API. The Gemini key is never placed in browser JavaScript or committed to this repository.
+NEXAFLOW chat now calls an authenticated Supabase Edge Function and Google's Gemini API first, with an optional on-device compatibility fallback. The Gemini key is never placed in browser JavaScript or committed to this repository.
 
 ## 1. Create a Gemini API key
 
@@ -8,7 +8,7 @@ NEXAFLOW chat now calls an authenticated Supabase Edge Function and Google's Gem
 2. Create an API key for a project with Gemini API access.
 3. Keep the key private. Do not paste it into GitHub, chat messages, or frontend files.
 
-The Edge Function defaults to `gemini-3.5-flash-lite`. Free model availability and request quotas are controlled by Google and can change. You can optionally set a `GEMINI_MODEL` secret to another model available to your API project.
+The Edge Function defaults to `gemini-2.5-flash`. Model availability and request quotas are controlled by Google and can change. You can optionally set a `GEMINI_MODEL` secret to another model available to your API project.
 
 ## 2. Add the key to Supabase
 
@@ -40,9 +40,9 @@ The function requires a valid signed-in Supabase user JWT. It uses that user's o
 
 ## Privacy notes
 
-- With personalisation off, the Edge Function does not query or send your account's financial records to Gemini.
+- With personalisation off, the Edge Function does not query or send your account's financial records to Gemini. Your chat message and recent conversation turns are still sent to Gemini when the secure cloud assistant is used.
 - When enabled, a limited summary (monthly totals, category totals, budget limits and usage, savings-goal progress, and up to eight recent transaction descriptions) is sent with your prompt to Google Gemini.
 - The opt-in notice explains that Google's free-tier terms may allow submitted content to be used to improve Google products. Review Google's current terms before enabling it for sensitive financial information.
-- Requests use `store: false`, which disables stored interaction history but does not override Google's free-tier data-use terms.
+- Requests use `store: false`, which disables stored interaction history but does not override Google's free-tier data-use terms. If the cloud function is unavailable, the browser attempts an on-device model and then the built-in finance compatibility assistant.
 - Your NEXAFLOW chat transcript remains in this browser's local storage and is not synced between devices.
 - Never share passwords, OTPs, card PINs, CVVs or full card details with an AI assistant.
