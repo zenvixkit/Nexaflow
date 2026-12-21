@@ -583,6 +583,9 @@ function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,cha
 /* AI money lab: explainable calculations over your account transactions, not a trained AI model. */
 (function initFinovaMoneyLab(){
  const $=id=>document.getElementById(id), fmt=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+ const requiredIds=["aiExpenseBreakdown","planIncome","planFixed","planSavings","aiBudgetResult","aiForecastResult","aiSavingsResult","refreshExpenseInsights","createBudgetPlan","runExpenseForecast","getSavingsTips"];
+ const missingIds=requiredIds.filter(id=>!$(id));
+ if(missingIds.length){console.warn("NEXAFLOW AI Money Lab is unavailable; missing interface elements:",missingIds.join(", "));return;}
  const expenses=()=>data.transactions.filter(t=>t.type==="expense");
  const byCategory=()=>expenses().reduce((acc,t)=>{const key=t.category||"Other";acc[key]=(acc[key]||0)+Number(t.amount||0);return acc;},{});
  function track(){
