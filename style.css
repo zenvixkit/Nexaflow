@@ -960,3 +960,28 @@ body.light-theme .chat-ai-consent strong{color:#71572a}
     }
   }
 }
+
+
+/* NexaFlow UPI Payments - responsive interface */
+.nx-upi-payments{margin-top:24px;padding:24px}
+.nx-upi-tabs{display:flex;gap:10px;margin:22px 0;padding:5px;border:1px solid var(--line);border-radius:13px;background:rgba(0,0,0,.16)}
+.nx-upi-tab{flex:1;min-height:43px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.nx-upi-tab.active{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#171710}
+.nx-upi-tab:focus-visible,.nx-upi-submit:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.nx-upi-panel{padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.nx-upi-panel[hidden],.nx-upi-receive-preview[hidden]{display:none}
+.nx-upi-panel-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.nx-upi-panel-heading h3{margin:0 0 5px}
+.nx-upi-panel-heading p,.nx-upi-receive-preview p{margin:0;color:var(--muted);font-size:13px}
+.nx-upi-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:13px;background:rgba(201,164,94,.13);color:var(--gold-light);font-size:24px}
+.nx-upi-panel .field-label{display:block;margin:15px 0 8px}
+.nx-upi-panel .form-field{box-sizing:border-box;width:100%;min-height:46px}
+.nx-upi-submit{width:100%;justify-content:center;margin-top:20px}
+.nx-upi-status{margin-top:15px;padding:12px;border-radius:10px;background:rgba(201,164,94,.08);color:var(--gold-light);font-size:13px;line-height:1.6}
+.nx-upi-receive-preview{margin-top:20px;padding:18px;text-align:center;border:1px solid var(--line);border-radius:14px}
+.nx-upi-qr-placeholder{display:grid;place-items:center;gap:8px;width:180px;min-height:150px;margin:0 auto 15px;border:1px dashed var(--line);border-radius:12px}
+.nx-upi-qr-placeholder span{font-size:52px}
+.nx-upi-qr-placeholder small{max-width:145px;color:var(--muted)}
+.nx-upi-security{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding:13px;border-radius:12px;background:rgba(255,255,255,.025)}
+.nx-upi-security p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:650px){.nx-upi-payments{padding:15px}.nx-upi-panel{padding:14px}.nx-upi-tab{font-size:13px}}
