@@ -585,39 +585,60 @@ render();
   document.addEventListener("finova:data-loaded",()=>{if(panel.classList.contains("open"))messages.scrollTop=messages.scrollHeight;});
 })();
 function escapeFinovaHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-/* AI money lab: explainable calculations over your account transactions, not a trained AI model. */
+/* NexaFlow Money Lab: resilient budget planner and account insights. */
 (function initFinovaMoneyLab(){
- const $=id=>document.getElementById(id), fmt=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
- const requiredIds=["aiExpenseBreakdown","planIncome","planFixed","planSavings","aiBudgetResult","aiForecastResult","aiSavingsResult","refreshExpenseInsights","createBudgetPlan","runExpenseForecast","getSavingsTips"];
- const missingIds=requiredIds.filter(id=>!$(id));
- if(missingIds.length){console.warn("NEXAFLOW AI Money Lab is unavailable; missing interface elements:",missingIds.join(", "));return;}
- const expenses=()=>data.transactions.filter(t=>t.type==="expense");
- const byCategory=()=>expenses().reduce((acc,t)=>{const key=t.category||"Other";acc[key]=(acc[key]||0)+Number(t.amount||0);return acc;},{});
+ "use strict";
+ const $=id=>document.getElementById(id);
+ const fmt=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+ const moneyLabIds=["aiExpenseBreakdown","planIncome","planFixed","planSavings","aiBudgetResult","aiForecastResult","aiSavingsResult","refreshExpenseInsights","createBudgetPlan","runExpenseForecast","getSavingsTips"];
+ const missing=moneyLabIds.filter(id=>!$(id));
+ if(missing.length){console.error("NexaFlow Money Lab missing elements:",missing);return;}
+
+ const getAccountData=()=>{
+  try{return typeof data!=="undefined"&&data?data:{transactions:[],expense:0,goal:null};}
+  catch(_){return {transactions:[],expense:0,goal:null};}
+ };
+ const expenses=()=>Array.isArray(getAccountData().transactions)?getAccountData().transactions.filter(t=>t&&t.type==="expense"):[];
+ const byCategory=()=>expenses().reduce((acc,t)=>{const key=t.category||"Other";acc[key]=(acc[key]||0)+(Number(t.amount)||0);return acc;},{});
+
  function track(){
   const groups=byCategory(),entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]),total=entries.reduce((s,x)=>s+x[1],0),top=entries[0];
   $("aiExpenseBreakdown").innerHTML=entries.length?'<div class="ai-result-row"><span>Total recorded expenses</span><strong>'+fmt(total)+'</strong></div>'+entries.slice(0,4).map(([k,v])=>'<div class="ai-result-row"><span>'+escapeFinovaHTML(k)+'</span><strong>'+fmt(v)+' · '+(total?Math.round(v/total*100):0)+'%</strong></div>').join("")+(top?'<p class="ai-positive">Largest category: '+escapeFinovaHTML(top[0])+'. Review this category first for possible savings.</p>':""):'No expense transactions recorded yet. Add a transaction to begin tracking.';
  }
  function plan(){
-  const income=Math.max(0,Number($("planIncome").value)||0),fixed=Math.max(0,Number($("planFixed").value)||0),save=Math.max(0,Number($("planSavings").value)||0),left=income-fixed-save;
-  if(fixed+save>income){$("aiBudgetResult").innerHTML='<span class="ai-warning">Your fixed costs and savings target exceed your income by '+fmt(-left)+'. Reduce the target or review fixed costs.</span>';return;}
-  const flexible=left,needs=Math.round(flexible*.5),wants=Math.round(flexible*.3),buffer=flexible-needs-wants;
-  $("aiBudgetResult").innerHTML='<div class="ai-result-row"><span>Income</span><strong>'+fmt(income)+'</strong></div><div class="ai-result-row"><span>Fixed costs</span><strong>'+fmt(fixed)+'</strong></div><div class="ai-result-row"><span>Savings target</span><strong>'+fmt(save)+'</strong></div><div class="ai-result-row"><span>Flexible essentials · 50%</span><strong>'+fmt(needs)+'</strong></div><div class="ai-result-row"><span>Wants · 30%</span><strong>'+fmt(wants)+'</strong></div><div class="ai-result-row"><span>Buffer · 20%</span><strong>'+fmt(buffer)+'</strong></div><p class="ai-positive">Suggested plan balances to '+fmt(income)+'. Adjust the split to fit your real commitments.</p>';
+  const incomeField=$("planIncome"),fixedField=$("planFixed"),saveField=$("planSavings"),result=$("aiBudgetResult");
+  const income=Number(incomeField.value),fixed=Number(fixedField.value),save=Number(saveField.value);
+  if([income,fixed,save].some(v=>!Number.isFinite(v)||v<0)||income<=0){
+   result.innerHTML='<p class="ai-warning">Enter a monthly income greater than ₹0 and valid non-negative amounts for fixed costs and savings.</p>';
+   (income<=0?incomeField:([fixed,save].find((v,i)=>!Number.isFinite(v)||v<0)===undefined?incomeField:fixedField)).focus();
+   return;
+  }
+  if(fixed+save>income){
+   result.innerHTML='<p class="ai-warning">Your fixed costs and savings target exceed your income by '+fmt(fixed+save-income)+'. Reduce the target or review fixed costs.</p>';
+   return;
+  }
+  const flexible=income-fixed-save,needs=Math.round(flexible*.5),wants=Math.round(flexible*.3),buffer=flexible-needs-wants;
+  result.innerHTML='<h4>Your monthly budget plan</h4><div class="ai-result-row"><span>Monthly income</span><strong>'+fmt(income)+'</strong></div><div class="ai-result-row"><span>Fixed costs</span><strong>'+fmt(fixed)+'</strong></div><div class="ai-result-row"><span>Savings target</span><strong>'+fmt(save)+'</strong></div><div class="ai-result-row"><span>Flexible essentials · 50%</span><strong>'+fmt(needs)+'</strong></div><div class="ai-result-row"><span>Wants · 30%</span><strong>'+fmt(wants)+'</strong></div><div class="ai-result-row"><span>Buffer · 20%</span><strong>'+fmt(buffer)+'</strong></div><p class="ai-positive">Plan total: '+fmt(income)+'. This is a suggested split; adjust it to match your actual commitments.</p>';
  }
  function forecast(){
-  const now=new Date(),day=now.getDate(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),spent=Number(data.expense)||expenses().reduce((s,t)=>s+Number(t.amount||0),0),estimate=day?spent/day*days:spent;
-  $("aiForecastResult").innerHTML='<div class="ai-result-row"><span>Expenses this month so far</span><strong>'+fmt(spent)+'</strong></div><div class="ai-result-row"><span>Elapsed calendar days</span><strong>'+day+' / '+days+'</strong></div><div class="ai-result-row"><span>Simple month-end estimate</span><strong>'+fmt(estimate)+'</strong></div><p>This is a straight-line run-rate estimate, not a machine-learning forecast. Irregular bills and future events can change the result.</p>';
+  const now=new Date(),day=now.getDate(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),account=getAccountData(),spent=Number(account.expense)||expenses().reduce((s,t)=>s+(Number(t.amount)||0),0),estimate=day?spent/day*days:spent;
+  $("aiForecastResult").innerHTML='<div class="ai-result-row"><span>Expenses this month so far</span><strong>'+fmt(spent)+'</strong></div><div class="ai-result-row"><span>Elapsed calendar days</span><strong>'+day+' / '+days+'</strong></div><div class="ai-result-row"><span>Simple month-end estimate</span><strong>'+fmt(estimate)+'</strong></div><p>This is a straight-line estimate, not a machine-learning forecast.</p>';
  }
  function saveTips(){
-  const groups=byCategory(),entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]),top=entries[0],goal=data.goal||{name:"your savings goal",saved:0,target:0},gap=Math.max(0,Number(goal.target)-Number(goal.saved));
-  const tip=top?"Review "+escapeFinovaHTML(top[0])+" spending ("+fmt(top[1])+" recorded in your account). Try setting a weekly cap 10% lower next month.":"Start by recording a few expenses so FINOVA can identify a category to optimise.";
-  $("aiSavingsResult").innerHTML='<strong>'+tip+'</strong><div class="ai-result-row"><span>Current goal</span><b>'+escapeFinovaHTML(goal.name)+'</b></div><div class="ai-result-row"><span>Remaining to goal</span><strong>'+fmt(gap)+'</strong></div><p>Automate a realistic transfer after income arrives, keep an emergency buffer, and avoid cutting essential spending to meet a target.</p>';
+  const groups=byCategory(),entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]),top=entries[0],goal=getAccountData().goal||{name:"your savings goal",saved:0,target:0},gap=Math.max(0,Number(goal.target)-Number(goal.saved));
+  const tip=top?"Review "+escapeFinovaHTML(top[0])+" spending ("+fmt(top[1])+" recorded). Try setting a realistic weekly cap.":"Start recording expenses so NexaFlow can identify a category to optimise.";
+  $("aiSavingsResult").innerHTML='<strong>'+tip+'</strong><div class="ai-result-row"><span>Current goal</span><b>'+escapeFinovaHTML(goal.name)+'</b></div><div class="ai-result-row"><span>Remaining to goal</span><strong>'+fmt(gap)+'</strong></div><p>Keep an emergency buffer and avoid cutting essential spending to meet a target.</p>';
  }
- $("refreshExpenseInsights").addEventListener("click",track);$("createBudgetPlan").addEventListener("click",plan);$("runExpenseForecast").addEventListener("click",forecast);$("getSavingsTips").addEventListener("click",saveTips);
+
+ $("createBudgetPlan").addEventListener("click",event=>{event.preventDefault();plan();});
+ $("refreshExpenseInsights").addEventListener("click",track);
+ $("runExpenseForecast").addEventListener("click",forecast);
+ $("getSavingsTips").addEventListener("click",saveTips);
  document.addEventListener("finova:data-loaded",()=>{track();forecast();saveTips();});
  document.addEventListener("finova:data-changed",()=>{track();forecast();saveTips();});
- track();forecast();saveTips();
+ // The planner works independently of account-data loading.
+ try{track();forecast();saveTips();}catch(error){console.warn("NexaFlow account insights will refresh when data loads:",error);}
 })();
-
 /* FINOVA top-right options menu — accessible, fully wired actions */
 (function initMoreOptions(){
  "use strict";
