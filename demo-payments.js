@@ -186,7 +186,8 @@
     setStatus(outcome === "success"
       ? "Demo transfer complete: " + money(amountPaise) + " was deducted from " + USERS[activeUser].name + " and credited to " + USERS[recipientId].name + ". No real money moved."
       : "Demo transfer marked as failed. Neither demo balance changed. No real money moved.");
-    $("nxDemoPayForm").reset();
+    $("nxDemoAmount").value = "";
+    $("nxDemoNote").value = "";
     showReceipt(tx);
   }
 
@@ -202,9 +203,14 @@
     if (!window.confirm("Reset all three NexaFlow demo wallets to their starting balances and clear demo transfer history? Real accounts are not affected.")) return;
     const previous = ledger;
     ledger = {version:2,balances:defaultBalances(),transactions:[]};
-    if (!persist()) ledger = previous;
+    if (!persist()) {
+      ledger = previous;
+      render();
+      setStatus("The demo wallets could not be reset because browser storage is unavailable.",true);
+      return;
+    }
     render();
-    setStatus(ledger.transactions.length ? "The demo wallet could not be reset because browser storage is unavailable." : "All three demo wallets were reset. Demo transfer history cleared.");
+    setStatus("All three demo wallets were reset. Demo transfer history cleared.");
   });
   $("nxDemoReceiptClose").addEventListener("click",() => $("nxDemoReceiptDialog").close());
   $("nxDemoReceiptClose2").addEventListener("click",() => $("nxDemoReceiptDialog").close());
