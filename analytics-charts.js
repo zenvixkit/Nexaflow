@@ -227,7 +227,7 @@
   async function exportCsv(){
     const tx=getData().transactions||[],rows=[["Date","Description","Category","Type","Amount"]];
     tx.forEach(t=>rows.push([t.occurredAt||t.date||"",t.name||t.description||"",t.category||"",t.type||"",Number(t.amount)||0]));
-    const csv="\\uFEFF"+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const csv="\uFEFF"+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const file=new File([csv],"nexaflow-financial-transactions.csv",{type:"text/csv;charset=utf-8"});
     // Android WebView may not implement anchor downloads. Prefer the native share sheet.
     if(navigator.canShare?.({files:[file]})&&navigator.share){
