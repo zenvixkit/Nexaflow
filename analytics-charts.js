@@ -68,6 +68,32 @@
     });
     return svg;
   }
+  const latestCharts={};
+  function openFullChart(key){
+    const chart=latestCharts[key],dialog=document.getElementById("analyticsChartDialog"),detail=document.getElementById("analyticsChartDetail");
+    if(!chart||!dialog||!detail)return;
+    detail.replaceChildren();
+    const source=document.getElementById(key==="monthly"?"monthlyCategoryChart":"weeklyAnalysisChart")?.querySelector("svg");
+    if(source){
+      const expanded=source.cloneNode(true);
+      expanded.setAttribute("role","img");
+      expanded.style.width="100%";expanded.style.height="auto";expanded.style.maxHeight="none";
+      detail.append(expanded);
+    }
+    const table=document.createElement("table");table.className="analytics-detail-table";
+    const head=document.createElement("thead"),headRow=document.createElement("tr");
+    ["Period","Income","Expenses","Net"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headRow.append(th);});
+    head.append(headRow);table.append(head);
+    const body=document.createElement("tbody");
+    chart.labels.forEach((label,index)=>{
+      const row=document.createElement("tr");
+      [label,money(chart.income[index]),money(chart.expenses[index]),money(chart.income[index]-chart.expenses[index])].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.append(cell);});
+      body.append(row);
+    });
+    table.append(body);detail.append(table);
+    document.getElementById("analyticsChartDialogTitle").textContent=chart.title;
+    if(dialog.showModal)dialog.showModal();else dialog.setAttribute("open","");
+  }
   function renderMonthlyChart(transactions){
     const root=document.getElementById("monthlyCategoryChart");if(!root)return;
     const now=new Date();
@@ -81,7 +107,7 @@
       else if(item.type==="expense"||item.type==="debit")m.expense+=amount;
     });
     root.replaceChildren();
-    root.append(createMonthlyBarSvg(months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),months.map(m=>m.income),months.map(m=>m.expense)));
+    const labels=months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),income=months.map(m=>m.income),expenses=months.map(m=>m.expense);\n    latestCharts.monthly={title:"Six-month income vs expenses",labels,income,expenses};\n    root.append(createMonthlyBarSvg(labels,income,expenses));
     const totals=document.createElement("div");totals.className="monthly-totals";
     [["Income",months.reduce((s,m)=>s+m.income,0),"income"],["Expenses",months.reduce((s,m)=>s+m.expense,0),"expense"]].forEach(([label,value,type])=>{
       const item=document.createElement("div");item.className="monthly-total "+type;
@@ -102,7 +128,7 @@
       else if(item.type==="expense"||item.type==="debit")day.expense+=Number(item.amount||0);
     });
     root.replaceChildren();
-    root.append(createTrendSvg(days.map(day=>day.date.toLocaleDateString("en-IN",{weekday:"short"})),days.map(day=>day.income),days.map(day=>day.expense),"Daily income and expenses"));
+    const labels=days.map(day=>day.date.toLocaleDateString("en-IN",{weekday:"short"})),income=days.map(day=>day.income),expenses=days.map(day=>day.expense);\n    latestCharts.weekly={title:"Daily income and expenses · last seven days",labels,income,expenses};\n    root.append(createTrendSvg(labels,income,expenses,"Daily income and expenses"));
   }
   let previewEnabled=false;
   function makePreviewTransactions(){
@@ -135,6 +161,13 @@
     if(button)button.textContent=previewEnabled?"Show live account data":"Preview test activity";
     if(note)note.hidden=!previewEnabled;
   }
+  [["monthlyCategoryChart","monthly"],["weeklyAnalysisChart","weekly"]].forEach(([id,key])=>{
+    const root=document.getElementById(id);if(!root)return;
+    root.addEventListener("click",()=>openFullChart(key));
+    root.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openFullChart(key);}});
+  });
+  document.getElementById("closeAnalyticsChart")?.addEventListener("click",()=>document.getElementById("analyticsChartDialog")?.close());
+  document.getElementById("analyticsChartDialog")?.addEventListener("click",event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
   document.getElementById("analyticsPreviewToggle")?.addEventListener("click",()=>{previewEnabled=!previewEnabled;render();});
   document.addEventListener("finova:data-loaded",render);
   ["finova:transaction-added","finova:transaction-updated","finova:transaction-deleted"].forEach(name=>document.addEventListener(name,render));
