@@ -402,7 +402,48 @@
       <p class="nx-bank-status" id="nxTopBankMobileStatus" role="status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script src="bank-demo.js?v=bank-verification-service-status-20261221"></script>
+  
+  <!-- NEXAFLOW AI assistant -->
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open NEXAFLOW AI assistant" aria-controls="chatPanel" aria-expanded="false">
+    <span class="chat-launcher-spark" aria-hidden="true">✦</span>
+    <span>Ask NEXAFLOW AI</span>
+    <span class="chat-launcher-dot" aria-hidden="true"></span>
+  </button>
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-label="NEXAFLOW AI assistant" aria-hidden="true">
+    <header class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">N<span>✦</span></div>
+      <div class="chat-heading">
+        <strong>NEXAFLOW AI</strong>
+        <span><i aria-hidden="true"></i> Personal finance &amp; app support</span>
+      </div>
+      <button class="chat-clear" id="chatClear" type="button" aria-label="Clear chat history" title="Clear chat history">⌫</button>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close assistant">×</button>
+    </header>
+    <div class="chat-trust-note" role="status" aria-live="polite">NEXAFLOW AI · Personal finance and app guidance · Personal data off</div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation">
+      <div class="chat-message bot-message">
+        <div class="message-avatar" aria-hidden="true">N</div>
+        <div class="message-bubble"><p>Hi! I'm your NEXAFLOW assistant. Ask me about transactions, budgets, analytics, UPI and QR scanning, or everyday money questions. How can I help?</p></div>
+      </div>
+    </div>
+    <div class="chat-quick-prompts" id="chatQuickPrompts" aria-label="Suggested questions">
+      <button type="button" data-prompt="How do I add and save a transaction?">Add a transaction</button>
+      <button type="button" data-prompt="How does the UPI QR scanner work?">UPI QR scanner</button>
+      <button type="button" data-prompt="How can I understand my monthly analytics?">Monthly analytics</button>
+      <button type="button" data-prompt="How do I create and monitor a budget?">Manage budgets</button>
+    </div>
+    <label class="chat-ai-consent" for="chatFinanceConsent">
+      <input id="chatFinanceConsent" type="checkbox">
+      <span><strong>Personalise with my NEXAFLOW data</strong><span>Optional. When enabled, a limited summary of your transactions, budgets and savings goal is sent to Google Gemini to answer your question. Leave off for general help.</span></span>
+    </label>
+    <form class="chat-composer" id="chatForm">
+      <input id="chatInput" type="text" maxlength="1200" autocomplete="off" placeholder="Ask about NexaFlow or your finances…" aria-label="Your message" required>
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+    <div class="chat-footnote">AI can make mistakes. Never share passwords, OTPs, UPI PINs, CVVs or full card details.</div>
+  </section>
+
+<script src="bank-demo.js?v=bank-verification-service-status-20261221"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="qr-scanner.js?v=20261221c"></script>
@@ -459,6 +500,7 @@
  </form>
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="finova-brain.js?v=20261222-ai-assistant"></script>
   <script src="script.js?v=nexaflow-ai-app-guide-20261221"></script>
   
   <script src="config.js?v=supabase-init-fix-20261221"></script>
