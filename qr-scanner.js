@@ -28,21 +28,67 @@
   if(!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/.test(upi))throw new Error("The QR code does not contain a valid UPI ID.");
   const amount=params.get("am")||"",note=(params.get("tn")||params.get("tr")||"").slice(0,50);
   if(amount&&(!/^\d+(\.\d{1,2})?$/.test(amount)||Number(amount)<=0||Number(amount)>100000))throw new Error("The QR code contains an invalid amount.");
-  return {upi,amount,note,payee:(params.get("pn")||upi).slice(0,100)};
+  return {
+   upi,amount,note,
+   payee:(params.get("pn")||upi).slice(0,100),
+   merchantCode:(params.get("mc")||params.get("mcc")||"").trim(),
+   transactionRef:(params.get("tr")||"").slice(0,80)
+  };
+ }
+ function expenseCategories(){
+  const source=$("transactionCategory");
+  const values=source?Array.from(source.options).map(option=>option.value||option.textContent.trim()).filter(Boolean):[];
+  if(values.length)return [...new Set(values)];
+  const home=$("nxHomeCategory");
+  return home?Array.from(home.options).map(option=>option.value).filter(Boolean):[];
+ }
+ function syncHomeCategories(){
+  const home=$("nxHomeCategory");if(!home)return;
+  const categories=expenseCategories();if(!categories.length)return;
+  const selected=home.value;
+  home.replaceChildren(...categories.map(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;return option;}));
+  home.value=categories.includes(selected)?selected:(categories.find(name=>/^other$/i.test(name))||categories[0]);
+ }
+ const merchantCategoryRules=[
+  {aliases:["food & dining","food","dining","restaurant"],pattern:/restaurant|cafe|coffee|food|lunch|dinner|breakfast|swiggy|zomato|pizza|hotel|bakery|tea shop|juice/i,mcc:["5812","5814"]},
+  {aliases:["groceries","grocery"],pattern:/grocery|groceries|supermarket|vegetable|milk|provision|bigbasket|zepto|blinkit|departmental store/i,mcc:["5411","5422","5441","5451","5499"]},
+  {aliases:["transport","travel"],pattern:/uber|ola|rapido|fuel|petrol|diesel|metro|bus|train|taxi|parking|travel|auto fare/i,mcc:["4111","4121","4131","4789"]},
+  {aliases:["fuel","petrol"],pattern:/petrol|fuel|diesel|filling station/i,mcc:["5541","5542"]},
+  {aliases:["shopping"],pattern:/amazon|flipkart|shopping|clothes|fashion|store|mall|purchase|retail/i,mcc:[" clothing "]},
+  {aliases:["bills & utilities","bills","utilities"],pattern:/electricity|eb|water bill|recharge|mobile bill|internet|broadband|gas bill|utility/i,mcc:["4900"]},
+  {aliases:["education"],pattern:/college|school|tuition|course|books|exam|education|fees|stationery/i,mcc:["8211","8220","8241","8244","8299"]},
+  {aliases:["health","medical"],pattern:/hospital|doctor|pharmacy|medical|medicine|clinic|health|chemist/i,mcc:["5912","8011","8062","8071"]},
+  {aliases:["entertainment"],pattern:/movie|cinema|netflix|spotify|game|entertainment|theatre/i,mcc:["7832","7922","7994","7996"]},
+  {aliases:["rent"],pattern:/rent|landlord|house rent|property/i,mcc:["6513"]}
+ ];
+ function categoryForMerchant(payment){
+  const categories=expenseCategories();if(!categories.length)return "Other";
+  const text=[payment.payee,payment.upi,payment.note,payment.merchantCode].join(" ").toLowerCase();
+  const findCategory=aliases=>categories.find(name=>aliases.some(alias=>name.toLowerCase().includes(alias)||alias.includes(name.toLowerCase())));
+  const rule=merchantCategoryRules.find(item=>item.mcc.includes(payment.merchantCode)||item.pattern.test(text));
+  if(rule){const match=findCategory(rule.aliases);if(match)return match;}
+  const custom=categories.find(name=>{
+   const words=name.toLowerCase().split(/[^a-z0-9]+/).filter(word=>word.length>2);
+   return words.length&&words.some(word=>text.includes(word));
+  });
+  return custom||categories.find(name=>/^other$/i.test(name))||categories[0];
  }
  function useScannedCode(raw){
   let payment;try{payment=parseUpi(raw);}catch(error){setStatus(error.message,true);return false;}
   const recipient=$("nxHomeRecipient"),amount=$("nxHomeAmount"),note=$("nxHomeNote"),category=$("nxHomeCategory");
   if(!recipient||!amount){setStatus("The payment form is unavailable. Refresh NexaFlow and try again.",true);return false;}
+  syncHomeCategories();
   recipient.value=payment.upi;recipient.dispatchEvent(new Event("input",{bubbles:true}));
   if(payment.amount)amount.value=payment.amount;
-  if(note&&payment.note){note.value=payment.note;note.dispatchEvent(new Event("input",{bubbles:true}));}
-  if(category&&!category.value)category.value="Other";
+  const merchantName=payment.payee!==payment.upi?payment.payee:"";
+  const paymentDescription=[merchantName,payment.note].filter(Boolean).join(" · ").slice(0,50);
+  if(note&&paymentDescription){note.value=paymentDescription;note.dispatchEvent(new Event("input",{bubbles:true}));}
+  if(category)category.value=categoryForMerchant(payment);
   stopCamera();if(dialog.open)dialog.close();
   $("nxHomeSendForm")?.scrollIntoView({behavior:"smooth",block:"center"});
   const payee=payment.payee!==payment.upi?" ("+payment.payee+")":"";
   const homeStatus=$("nxHomePayStatus");
-  if(homeStatus){homeStatus.textContent="UPI QR scanned for "+payment.upi+payee+". "+(payment.amount?"QR amount: ₹"+Number(payment.amount).toLocaleString("en-IN")+". ":"")+"Review the recipient and amount, then choose Continue to UPI app. No payment has been made.";homeStatus.dataset.error="false";}
+  if(homeStatus){homeStatus.textContent="UPI QR scanned for "+payment.upi+payee+". "+(payment.amount?"QR amount: ₹"+Number(payment.amount).toLocaleString("en-IN")+". ":"")+"Review the merchant, amount and category, then choose Pay Now. No payment has been made.";homeStatus.dataset.error="false";}
   return true;
  }
  async function refreshCameraList(preferredId=""){
@@ -138,7 +184,15 @@
    if(raw)useScannedCode(raw);else setStatus("No readable QR code was found in that image. Try a clearer, uncropped image.",true);
   }catch(error){setStatus("Could not read that image. Try a PNG or JPG file.",true);}
  }
+ syncHomeCategories();
+ const categorySource=$("transactionCategory");
+ if(categorySource&&"MutationObserver" in window){
+  const categoryObserver=new MutationObserver(syncHomeCategories);
+  categoryObserver.observe(categorySource,{childList:true,subtree:true});
+ }
+ ["finova:data-changed","finova:category-added","finova:category-updated","finova:category-deleted"].forEach(eventName=>document.addEventListener(eventName,()=>setTimeout(syncHomeCategories,0)));
  openButton.addEventListener("click",()=>{
+  syncHomeCategories();
   if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
   setStatus("Choose a camera and press Start camera. Allow camera access when your browser asks.");
   refreshCameraList();
