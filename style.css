@@ -3030,3 +3030,39 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .monthly-total span{font-size:11px;letter-spacing:.02em}
 .monthly-total strong{font:700 17px var(--display);margin-top:2px}
 @media(max-width:520px){.analytics-monthly-svg{margin-top:8px}.monthly-totals{gap:8px}.monthly-total{padding:11px 10px}.monthly-total strong{font-size:14px}}
+
+
+/* NexaFlow professional payment workspace refresh */
+.nx-receive-section,.nx-bank-overview{margin:24px 34px 0;padding:26px;border:1px solid var(--line,#e8e1d4);border-radius:20px;background:var(--surface,#fff);box-shadow:0 12px 34px rgba(32,27,17,.045)}
+.nx-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}
+.nx-section-heading h2{margin:6px 0;font:800 24px/1.2 Manrope,sans-serif;color:var(--text,#25251f)}
+.nx-section-heading p{margin:0;color:var(--muted,#77776f);font-size:13px;line-height:1.6}
+.nx-receive-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#f5ecd9;color:#96743a;font-size:23px}
+.nx-receive-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:24px;align-items:center}
+.nx-receive-form{display:grid;gap:10px;max-width:520px}
+.nx-receive-form label{font-size:12px;font-weight:700;color:var(--text,#25251f)}
+.nx-receive-form input{width:100%;min-height:46px;padding:0 13px;border:1px solid var(--line,#e8e1d4);border-radius:11px;background:var(--input-bg,#fff);color:var(--text,#25251f);font:inherit}
+.nx-personal-qr-area{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border:1px solid var(--line,#e8e1d4);border-radius:16px;background:var(--surface-soft,#faf8f3);text-align:center}
+.nx-personal-qr-area canvas{max-width:100%;height:auto!important;background:#fff;border-radius:8px}
+.nx-personal-qr-area strong{font-size:13px;overflow-wrap:anywhere}
+.nx-qr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.nx-receive-disclaimer{margin:16px 0 0;color:var(--muted,#77776f);font-size:11px;line-height:1.6}
+.nx-bank-overview-card{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line,#e8e1d4);border-radius:15px;background:var(--surface-soft,#faf8f3)}
+.nx-bank-overview-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:13px;background:#f5ecd9;color:#96743a;font-size:22px}
+.nx-bank-overview-copy{flex:1;min-width:0}
+.nx-bank-overview-copy strong{display:block;color:var(--text,#25251f);font-size:14px}
+.nx-bank-overview-copy p{margin:5px 0 0;color:var(--muted,#77776f);font-size:12px;line-height:1.6}
+.nx-mobile-nav{display:none}
+@media(max-width:650px){
+ .nx-receive-section,.nx-bank-overview{margin:16px 14px 0;padding:18px;border-radius:16px}
+ .nx-receive-grid{grid-template-columns:1fr}
+ .nx-bank-overview-card{align-items:flex-start;flex-wrap:wrap}
+ .nx-bank-overview-copy{flex:1 1 calc(100% - 64px)}
+ .nx-bank-overview-card .primary-button{width:100%}
+ .nx-mobile-nav{position:fixed;z-index:65;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border:1px solid rgba(177,151,99,.28);border-radius:17px;background:rgba(24,25,21,.96);box-shadow:0 10px 34px rgba(0,0,0,.2);backdrop-filter:blur(18px)}
+ .nx-mobile-nav a,.nx-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:42px;background:transparent;border:0;color:#d4d0c4;text-decoration:none;font:600 10px "DM Sans",sans-serif}
+ .nx-mobile-nav a span,.nx-mobile-nav button span{font-size:19px;line-height:1}
+ .nx-mobile-nav a.active,.nx-mobile-nav a:focus-visible,.nx-mobile-nav button:focus-visible{color:#e5c27f}
+ .main-area{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){.nx-mobile-nav{backdrop-filter:none}}
