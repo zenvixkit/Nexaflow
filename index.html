@@ -93,7 +93,7 @@
         </section>
 
         <section class="section-block">
-          <div class="section-title-row"><div><div class="eyebrow">AT A GLANCE</div><h2>Financial overview</h2></div><span class="period-label">This month <span>⌄</span></span></div>
+          <div class="section-title-row"><div><div class="eyebrow">AT A GLANCE</div><h2>Financial overview</h2></div><span class="period-label" id="financialOverviewPeriod">This month</span></div>
           <div class="metrics-grid">
             <article class="metric-card balance-card"><div class="metric-top"><span>Net recorded cash flow</span><span class="metric-icon gold-icon">₹</span></div><div class="metric-value" id="balance">₹0</div><div class="metric-foot"><span class="status-dot"></span> All recorded income minus expenses</div><div class="metric-decoration"></div></article>
             <article class="metric-card"><div class="metric-top"><span>Income</span><span class="metric-icon green-icon">↙</span></div><div class="metric-value" id="income">₹0</div><div class="metric-foot"><span class="trend-up">↗</span> Money received this month</div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
@@ -115,6 +115,20 @@
             </article>
           </div>
           <p class="analytics-preview-note" id="analyticsPreviewNote" hidden>Preview activity is mixed with your account data. Turn preview off to see only saved records.</p>
+        </section>
+
+        <section class="financial-insights-section" id="financial-insights" aria-labelledby="financialInsightsTitle">
+          <div class="financial-insights-heading"><div><div class="eyebrow">YOUR MONTHLY PICTURE</div><h2 id="financialInsightsTitle">Spending breakdown</h2><p class="muted-copy">A clear view of your recorded activity this month, based only on saved account transactions.</p></div><span class="analytics-live-label">ACCOUNT DATA</span></div>
+          <div class="financial-insight-grid">
+            <article class="financial-insight-card"><span class="financial-insight-label">Top spending category</span><strong id="overviewTopCategory">—</strong><small id="overviewTopCategoryAmount">No expense records this month</small></article>
+            <article class="financial-insight-card"><span class="financial-insight-label">Average daily spending</span><strong id="overviewDailyAverage">₹0</strong><small>Month-to-date average</small></article>
+            <article class="financial-insight-card"><span class="financial-insight-label">Transactions this month</span><strong id="overviewTransactionCount">0</strong><small id="overviewTransactionMix">No activity recorded yet</small></article>
+          </div>
+          <article class="financial-category-card">
+            <div class="card-heading"><div><div class="eyebrow">EXPENSE ALLOCATION</div><h3>Where it goes</h3></div><span class="financial-category-total" id="overviewCategoryTotal">₹0 spent</span></div>
+            <div class="financial-category-list" id="overviewCategoryList" aria-live="polite"></div>
+            <p class="financial-category-empty" id="overviewCategoryEmpty" hidden>No expense categories to show yet. Add an expense transaction to see your breakdown.</p>
+          </article>
         </section>
 
         <div class="dashboard-grid">
@@ -517,7 +531,7 @@
   <script src="finova-brain.js?v=20261222-ai-assistant"></script>
   <script src="script.js?v=smart-spending-delegated-clicks-20261222"></script>
   
-  <script src="analytics-charts.js?v=full-graphs-20261222"></script>\n  <script src="config.js?v=supabase-init-fix-20261221"></script>
+  <script src="analytics-charts.js?v=financial-overview-breakdown-20261222"></script>\n  <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Keep the names aligned with config.js and auth.js.
