@@ -224,21 +224,32 @@
     });}
     if(empty)empty.hidden=recurring.length>0;
   }
-  function exportCsv(){
+  async function exportCsv(){
     const tx=getData().transactions||[],rows=[["Date","Description","Category","Type","Amount"]];
     tx.forEach(t=>rows.push([t.occurredAt||t.date||"",t.name||t.description||"",t.category||"",t.type||"",Number(t.amount)||0]));
-    const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n");
-    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),link=document.createElement("a");
-    link.href=url;link.download="nexaflow-financial-transactions.csv";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+    const csv="\\uFEFF"+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const file=new File([csv],"nexaflow-financial-transactions.csv",{type:"text/csv;charset=utf-8"});
+    // Android WebView may not implement anchor downloads. Prefer the native share sheet.
+    if(navigator.canShare?.({files:[file]})&&navigator.share){
+      try{await navigator.share({title:"NexaFlow transactions",files:[file]});return;}
+      catch(error){if(error?.name==="AbortError")return;console.warn("Native CSV sharing unavailable; trying browser download.",error);}
+    }
+    const url=URL.createObjectURL(file),link=document.createElement("a");
+    link.href=url;link.download=file.name;link.rel="noopener";document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
   function printReport(){
     const data=getData(),tx=Array.isArray(data.transactions)?data.transactions:[];
     const now=new Date(),month=tx.filter(t=>{const d=localDate(t.occurredAt||t.date);return d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();});
     const sum=(type)=>month.filter(t=>t.type===type||t.type===(type==="income"?"credit":"debit")).reduce((n,t)=>n+(Number(t.amount)||0),0);
-    const win=window.open("","_blank");if(!win){window.print();return;}
     const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    win.document.write("<!doctype html><html><head><title>NexaFlow financial report</title><style>body{font:15px Arial,sans-serif;color:#202938;padding:32px;max-width:850px;margin:auto}h1{color:#b18a45}table{width:100%;border-collapse:collapse;margin-top:24px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.muted{color:#667085}</style></head><body><h1>NexaFlow · Financial report</h1><p class='muted'>Generated "+safe(now.toLocaleString("en-IN"))+" · Based on saved transaction records</p><h2>"+safe(now.toLocaleDateString("en-IN",{month:"long",year:"numeric"}))+"</h2><p>Income: <b>"+money(sum("income"))+"</b> &nbsp; Expenses: <b>"+money(sum("expense"))+"</b> &nbsp; Net: <b>"+money(sum("income")-sum("expense"))+"</b></p><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody>"+month.map(t=>"<tr><td>"+safe(t.occurredAt||t.date||"")+"</td><td>"+safe(t.name||t.description||"")+"</td><td>"+safe(t.category||"")+"</td><td>"+safe(t.type||"")+"</td><td>"+money(t.amount)+"</td></tr>").join("")+"</tbody></table><p class='muted'>This report contains recorded activity only. It is not a bank statement.</p><script>window.onload=()=>window.print()<\/script></body></html>");
-    win.document.close();
+    const report=document.createElement("section");report.id="nexaflow-print-report";report.innerHTML="<h1>NexaFlow · Financial report</h1><p>Generated "+safe(now.toLocaleString("en-IN"))+" · Based on saved transaction records</p><h2>"+safe(now.toLocaleDateString("en-IN",{month:"long",year:"numeric"}))+"</h2><p>Income: <b>"+money(sum("income"))+"</b> &nbsp; Expenses: <b>"+money(sum("expense"))+"</b> &nbsp; Net: <b>"+money(sum("income")-sum("expense"))+"</b></p><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody>"+month.map(t=>"<tr><td>"+safe(t.occurredAt||t.date||"")+"</td><td>"+safe(t.name||t.description||"")+"</td><td>"+safe(t.category||"")+"</td><td>"+safe(t.type||"")+"</td><td>"+money(t.amount)+"</td></tr>").join("")+"</tbody></table><p>This report contains recorded activity only. It is not a bank statement.</p>";
+    const style=document.createElement("style");style.id="nexaflow-print-style";style.textContent="@media print{body>*:not(#nexaflow-print-report){display:none!important}#nexaflow-print-report{display:block!important;font:14px Arial,sans-serif;color:#202938;padding:20px}#nexaflow-print-report h1{color:#9a773c}#nexaflow-print-report table{width:100%;border-collapse:collapse;margin-top:20px}#nexaflow-print-report td,#nexaflow-print-report th{padding:8px;border-bottom:1px solid #ddd;text-align:left}}@media screen{#nexaflow-print-report{display:none}}";
+    document.head.append(style);document.body.append(report);
+    const cleanup=()=>{report.remove();style.remove();window.removeEventListener("afterprint",cleanup);};
+    window.addEventListener("afterprint",cleanup,{once:true});
+    window.print();
+    setTimeout(cleanup,120000);
   }
   let previewEnabled=false;
   function makePreviewTransactions(){
