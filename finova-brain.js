@@ -282,7 +282,7 @@
     }
     if(intent!=="help")lastIntent=intent;
     if(matchedCategory)lastCategory=matchedCategory.name;
-    return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>Nexaflow AI · App and finance support</span>";
+    return "<strong>"+title+"</strong><p>"+body+"</p><span class='sample-tag'>Nexa AI · App and finance support</span>";
   }
   window.Nexaflow_BRAIN={reply,getIntent,version:"10.0.0"};
   // Keep the legacy name used by the chat controller so local answers work when cloud AI is unavailable.
