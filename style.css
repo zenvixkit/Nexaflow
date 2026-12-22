@@ -3297,3 +3297,56 @@ button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:trans
   button,a{touch-action:manipulation}
   .transaction-dialog,.analytics-detail-dialog{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
 }
+
+
+/* Native-app polish: touch targets, safe areas, dialogs and mobile navigation. */
+:root{color-scheme:dark}
+html{overscroll-behavior:none}
+body{overscroll-behavior-y:contain}
+button,a,[role="button"],select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+@media(max-width:760px){
+  .app-shell:not([hidden]){min-height:100svh;min-height:100dvh}
+  .main-area{min-height:100svh;min-height:100dvh}
+  .topbar{height:calc(60px + env(safe-area-inset-top));min-height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);backdrop-filter:blur(18px)}
+  .menu-toggle,.icon-button,.top-profile{min-width:42px;min-height:42px}
+  .menu-toggle{display:grid;place-items:center;flex:0 0 42px}
+  .top-actions{gap:7px}
+  .page-content{padding-top:20px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .page-heading{margin-bottom:20px}
+  .page-heading .primary-button{width:100%;min-height:46px;justify-content:center}
+  .primary-button,.cancel-button,.delete-confirm-button,.subtle-button{min-height:44px}
+  .metric-card,.surface-card,.analytics-card,.financial-insight-card,.financial-category-card{border-radius:14px}
+  .transaction-row{min-height:60px;gap:11px;padding:12px 2px}
+  .transaction-symbol{width:38px;height:38px;flex:0 0 38px}
+  .transaction-details strong{font-size:12px}
+  .transaction-details span{font-size:10px}
+  .transaction-amount{font-size:12px}
+  .transaction-toolbar select,.form-field{min-height:44px;font-size:16px}
+  .transaction-dialog,.analytics-detail-dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:calc(100dvh - env(safe-area-inset-top));}
+  .transaction-dialog::backdrop,.analytics-detail-dialog::backdrop{background:rgba(4,5,4,.62)}
+  .analytics-detail-panel{max-height:calc(100dvh - 30px);padding:16px 13px calc(16px + env(safe-area-inset-bottom))}
+  .dialog-heading h2{font-size:19px}
+  .dialog-actions{position:sticky;bottom:0;padding-top:10px;background:linear-gradient(transparent,var(--panel) 20%);padding-bottom:env(safe-area-inset-bottom)}
+  .chat-launcher{min-height:48px;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+  .chat-panel{bottom:calc(72px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 100px - env(safe-area-inset-top))!important}
+  .nx-pay-shortcuts{gap:9px}
+  .nx-pay-shortcuts>a,.nx-pay-shortcuts>button{min-height:88px}
+  .nx-pay-primary,.nx-pay-confirm{min-height:48px}
+  .sidebar{padding-top:calc(68px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .sidebar.open{overscroll-behavior:contain}
+}
+@media(max-width:390px){
+  .topbar{padding-left:10px;padding-right:10px}
+  .breadcrumb{font-size:10px;margin-left:8px}
+  .top-actions{gap:3px}
+  .page-content{padding-left:12px;padding-right:12px}
+  .metrics-grid{gap:8px}
+  .metric-card{padding:11px;min-height:112px}
+  .metric-top{font-size:9px}
+  .metric-value{font-size:18px}
+  .form-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
