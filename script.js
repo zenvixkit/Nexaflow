@@ -428,7 +428,15 @@ document.querySelectorAll(".nav-link").forEach(link=>{
     link.setAttribute("aria-current","page");
     setMobileMenu(false);
     if(location.hash!==hash) history.replaceState(null,"",hash);
-    requestAnimationFrame(()=>target.scrollIntoView({behavior:"smooth",block:"start"}));
+    requestAnimationFrame(()=>{
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+      if(["transactions","budgets","categories"].includes(hash.slice(1))){
+        target.classList.remove("nav-section-highlight");
+        void target.offsetWidth;
+        target.classList.add("nav-section-highlight");
+        setTimeout(()=>target.classList.remove("nav-section-highlight"),1000);
+      }
+    });
   });
 });
 window.FINOVA_APP={setData(next){data={...EMPTY_DATA,...next};recalculateTotals();render();document.dispatchEvent(new CustomEvent("finova:data-loaded"));},getData(){return data;},openEditTransaction,deleteTransaction};
