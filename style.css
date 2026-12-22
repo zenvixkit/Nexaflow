@@ -3350,3 +3350,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Banking-style mobile bottom navigation and compact home hierarchy. */
+.mobile-tabbar{display:none}
+@media(max-width:760px){
+ .mobile-tabbar{position:fixed;z-index:70;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:2px;padding:7px max(10px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:rgba(22,24,20,.96);border-top:1px solid #3a382e;box-shadow:0 -8px 28px rgba(0,0,0,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+ .mobile-tab{min-width:0;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:#999b90;text-decoration:none;padding:4px 2px;touch-action:manipulation}
+ .mobile-tab>span{font-size:20px;line-height:1.1}
+ .mobile-tab small{font-size:9px;font-weight:650;letter-spacing:.1px}
+ .mobile-tab.active{color:var(--gold-light);background:rgba(201,164,94,.09)}
+ .mobile-tab-add{width:50px;height:50px;min-height:50px;justify-self:center;align-self:center;margin-top:-17px;border:3px solid #171916;border-radius:17px;background:linear-gradient(145deg,#e3c47e,#b58b47);color:#201b10;box-shadow:0 5px 16px rgba(0,0,0,.35)}
+ .mobile-tab-add>span{font-size:27px;font-weight:500}
+ .mobile-tab-add:active{transform:scale(.96)}
+ .page-content{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .nx-pay-home{padding-bottom:8px}
+ .nx-pay-welcome h1{font-size:clamp(23px,6vw,30px)}
+ .nx-pay-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));}
+ .nx-pay-shortcuts>a,.nx-pay-shortcuts>button{min-width:0;padding:10px 5px;}
+ .nx-pay-shortcuts strong{font-size:10px;line-height:1.25;text-align:center}
+ .nx-pay-grid{gap:12px}
+ .nx-pay-card{border-radius:15px}
+ .nx-pay-security{margin-bottom:8px}
+ .chat-launcher{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ .chat-panel{bottom:calc(132px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 160px - env(safe-area-inset-top))!important}
+ .toast{right:12px;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));text-align:center}
+}
+@media(max-width:390px){.mobile-tab small{font-size:8px}.mobile-tab>span{font-size:18px}.mobile-tab-add{width:46px;height:46px;min-height:46px}}
+@media(min-width:761px){.mobile-tabbar{display:none!important}}
