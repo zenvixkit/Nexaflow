@@ -239,13 +239,19 @@
   };
   async function loadUserData(userId){
     if(!window.FINOVA_APP)throw new Error("The Nexaflow dashboard did not finish loading. Refresh the page.");
+    // Transactions power the Financial Overview. Optional panels must never prevent
+    // the account dashboard from opening when an optional table/policy is unavailable.
     const [tx,budgets,goals,categories]=await Promise.all([
       client.from("transactions").select("*").eq("user_id",userId).order("occurred_at",{ascending:false}).limit(1000),
       client.from("budgets").select("*").eq("user_id",userId).order("category"),
       client.from("savings_goals").select("*").eq("user_id",userId).order("created_at",{ascending:false}).limit(1),
       client.from("categories").select("id,name,type,is_default").eq("user_id",userId).order("type").order("name")
     ]);
-    for(const result of [tx,budgets,goals,categories])if(result.error)throw result.error;
+    if(tx.error)throw new Error("Could not load transactions: "+tx.error.message);
+    const optionalFailures=[];
+    if(budgets.error){optionalFailures.push("budgets");console.warn("NexaFlow: budgets unavailable; showing transactions without budget data.",budgets.error);}
+    if(goals.error){optionalFailures.push("savings goals");console.warn("NexaFlow: savings goals unavailable; showing the overview without goal data.",goals.error);}
+    if(categories.error){optionalFailures.push("categories");console.warn("NexaFlow: categories unavailable; showing transaction categories from saved records.",categories.error);}
     const rows=tx.data||[];
     const transactions=rows.map(t=>({id:t.id,name:t.description,category:t.category,type:t.type,amount:Number(t.amount),date:new Date(t.occurred_at).toLocaleDateString("en-IN"),occurredAt:t.occurred_at,icon:t.type==="income"?"↙":"•"}));
     const localMonthKey=value=>{const date=new Date(value);return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");};
@@ -258,16 +264,16 @@
     const goal=(goals.data||[])[0];
     const next={
       balance:allIncome-allExpense,income,expense,transactions,
-      budgets:(budgets.data||[]).map(b=>({
+      budgets:(budgets.error?[]:(budgets.data||[])).map(b=>({
         name:b.category,
         spent:thisMonth.filter(t=>t.type==="expense"&&t.category===b.category).reduce((sum,t)=>sum+t.amount,0),
         limit:Number(b.monthly_limit)
       })),
-      goal:goal?{name:goal.name,saved:Number(goal.saved_amount),target:Number(goal.target_amount)}:{name:"Your first goal",saved:0,target:0},
-      categories:categories.data||[]
+      goal:goal&&!goals.error?{name:goal.name,saved:Number(goal.saved_amount),target:Number(goal.target_amount)}:{name:"Your first goal",saved:0,target:0},
+      categories:categories.error?[]:(categories.data||[])
     };
     window.FINOVA_APP.setData(next);
-    say("");
+    say(optionalFailures.length?"Dashboard loaded. Some optional sections are unavailable: "+optionalFailures.join(", ")+".":"");
   }
   form.addEventListener("submit",async event=>{
     event.preventDefault();if(!client){say("Supabase is not initialized. Verify config.js.",true);return;}
