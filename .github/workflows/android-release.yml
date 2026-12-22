@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'style.css'
       - 'script.js'
+      - 'analytics-charts.js'
       - 'finova-brain.js'
       - '.github/workflows/android-release.yml'
     tags:
