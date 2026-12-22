@@ -193,7 +193,7 @@
   const showGate=()=>{gate.hidden=false;app.hidden=true;};
   let workspaceLoadUserId=null;
   let workspaceLoadPromise=null;
-  const showApp=user=>{
+  const showApp=async user=>{
     // Supabase emits SIGNED_IN while the sign-in form also continues after signInWithPassword.
     // Share one dashboard load so the same account is not queried twice.
     if(workspaceLoadUserId===user.id&&!app.hidden)return Promise.resolve();
