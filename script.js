@@ -551,7 +551,6 @@ render();
   function open(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");launcher.setAttribute("aria-expanded","true");prepareHistory();setTimeout(()=>input.focus(),80);}
   function shut(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");launcher.setAttribute("aria-expanded","false");}
   launcher.addEventListener("click",()=>panel.classList.contains("open")?shut():open());
-  document.getElementById("authAiHelp")?.addEventListener("click",open);
   close?.addEventListener("click",shut);
   consent?.addEventListener("change",()=>{
     setStatus(consent.checked
