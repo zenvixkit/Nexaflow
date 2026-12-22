@@ -104,7 +104,18 @@
         </section>
 
         <section class="analytics-section" id="analytics" aria-labelledby="analyticsTitle">
-          <div class="analytics-heading"><div><div class="eyebrow">UNDERSTAND YOUR MONEY</div><h2 id="analyticsTitle">Spending analytics</h2><p class="muted-copy">Your financial activity is available in the Transactions section and financial overview.</p></div></div>
+          <div class="analytics-heading"><div><div class="eyebrow">UNDERSTAND YOUR MONEY</div><h2 id="analyticsTitle">Financial overview &amp; trends</h2><p class="muted-copy">Live charts are calculated from your saved transactions. Tap either chart to open its full-size view and exact figures.</p></div><span class="analytics-live-label" id="analyticsDataMode">LIVE ACCOUNT DATA</span></div>
+          <div class="analytics-grid">
+            <article class="analytics-card chart-card">
+              <div class="card-heading"><div><div class="eyebrow">SIX-MONTH VIEW</div><h2>Income vs expenses</h2></div><span class="chart-hint">Tap graph to expand ↗</span></div>
+              <div class="analytics-chart" id="monthlyCategoryChart" role="button" tabindex="0" aria-label="Open full six-month income and expenses graph"><div class="analytics-empty">Your monthly graph will appear when account data loads.</div></div>
+            </article>
+            <article class="analytics-card chart-card">
+              <div class="card-heading"><div><div class="eyebrow">LAST SEVEN DAYS</div><h2>Daily cash flow</h2></div><span class="chart-hint">Tap graph to expand ↗</span></div>
+              <div class="analytics-chart" id="weeklyAnalysisChart" role="button" tabindex="0" aria-label="Open full seven-day income and expenses graph"><div class="analytics-empty">Your weekly graph will appear when account data loads.</div></div>
+            </article>
+          </div>
+          <p class="analytics-preview-note" id="analyticsPreviewNote" hidden>Preview activity is mixed with your account data. Turn preview off to see only saved records.</p>
         </section>
 
         <div class="dashboard-grid">
@@ -222,6 +233,17 @@
   <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
  </form>
 </dialog>
+  <dialog class="transaction-dialog transaction-delete-dialog" id="transactionDeleteDialog" aria-labelledby="transactionDeleteTitle">
+    <div class="dialog-heading"><div><div class="eyebrow">CONFIRM ACTION</div><h2 id="transactionDeleteTitle">Delete transaction?</h2></div></div>
+    <p class="muted-copy" id="transactionDeleteMessage">This transaction will be permanently deleted.</p>
+    <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelTransactionDelete">Cancel</button><button type="button" class="primary-button delete-confirm-button" id="confirmTransactionDelete">Delete transaction</button></div>
+  </dialog>
+  <dialog class="analytics-detail-dialog" id="analyticsChartDialog" aria-labelledby="analyticsChartDialogTitle">
+    <div class="analytics-detail-panel">
+      <header class="analytics-detail-header"><div><div class="eyebrow">DETAILED FINANCIAL VIEW</div><h2 id="analyticsChartDialogTitle">Financial graph</h2></div><button type="button" class="dialog-close" id="closeAnalyticsChart" aria-label="Close graph">×</button></header>
+      <div id="analyticsChartDetail" class="analytics-chart-detail"></div>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
       <dialog class="nx-scan-dialog" id="nxScanDialog" aria-labelledby="nxScanTitle">
@@ -502,9 +524,9 @@
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="finova-brain.js?v=20261222-ai-assistant"></script>
-  <script src="script.js?v=transaction-save-webview-ready-20261222"></script>
+  <script src="script.js?v=transaction-delete-dialog-graphs-20261222"></script>
   
-  <script src="config.js?v=supabase-init-fix-20261221"></script>
+  <script src="analytics-charts.js?v=full-graphs-20261222"></script>\n  <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Keep the names aligned with config.js and auth.js.
