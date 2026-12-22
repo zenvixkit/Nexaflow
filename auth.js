@@ -18,7 +18,9 @@
     clearTimeout(notify.timer);
     notify.timer=setTimeout(()=>toast.classList.remove("show"),4500);
   };
-  const setMode=next=>{mode=next;recoveryMode=false;modeLabel.textContent=mode==="signin"?"Welcome back":mode==="signup"?"Create your Nexaflow account":"Reset your password";submit.textContent=mode==="signin"?"Sign in":mode==="signup"?"Create account":"Update password";toggle.hidden=mode==="reset";forgot.hidden=mode!=="signin";confirmField.hidden=mode!=="signup"&&mode!=="reset";password2.required=mode==="signup"||mode==="reset";document.getElementById("authPassword").autocomplete=mode==="reset"?"new-password":"current-password";say("");};
+  const otpField=document.getElementById("authOtpField"),otpInput=document.getElementById("authOtp"),resendOtp=document.getElementById("resendAuthOtp");
+  const verified=user=>Boolean(user?.email_confirmed_at||user?.confirmed_at);
+  const setMode=next=>{mode=next;recoveryMode=false;modeLabel.textContent=mode==="signin"?"Welcome back":mode==="signup"?"Create your Nexaflow account":mode==="verify"?"Verify your email":"Reset your password";submit.textContent=mode==="signin"?"Sign in":mode==="signup"?"Create account":mode==="verify"?"Verify email":"Update password";toggle.hidden=mode==="reset"||mode==="verify";forgot.hidden=mode!=="signin";confirmField.hidden=mode!=="signup"&&mode!=="reset";otpField.hidden=mode!=="verify";resendOtp.hidden=mode!=="verify";document.getElementById("authPassword").closest(".auth-field").hidden=mode==="verify";document.getElementById("authPassword").required=mode!=="verify";password2.required=mode==="signup"||mode==="reset";otpInput.required=mode==="verify";document.getElementById("authPassword").autocomplete=mode==="reset"?"new-password":"current-password";say("");};
   toggle.addEventListener("click",()=>setMode(mode==="signin"?"signup":"signin"));
   forgot.addEventListener("click",async()=>{
     const email=document.getElementById("authEmail").value.trim();
@@ -32,6 +34,18 @@
       notify("Password reset email sent.");
     }catch(error){say(error.message||"Could not send the reset email.",true);}
     finally{forgot.disabled=false;}
+  });
+  resendOtp.addEventListener("click",async()=>{
+    const email=document.getElementById("authEmail").value.trim();
+    if(!email){say("Enter your email address first.",true);return;}
+    resendOtp.disabled=true;
+    try{
+      const {error}=await client.auth.resend({type:"signup",email});
+      if(error)throw error;
+      say("A new verification code has been sent. Check your inbox and spam folder.");
+      notify("Verification code resent.");
+    }catch(error){say(error.message||"Could not resend the verification code.",true);}
+    finally{resendOtp.disabled=false;}
   });
   if(!client){
     say("Connect Supabase first: check config.js and the project URL / publishable key.",true);
@@ -268,21 +282,33 @@
       }else if(mode==="signup"){
         if(password!==password2.value)throw new Error("Passwords do not match.");
         registrationInProgress=true;
-        const {data,error}=await client.auth.signUp({email,password});
+        const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
         if(error)throw error;
-        // A successful signup may emit SIGNED_IN before this handler finishes.
-        // Suppress that event so the dashboard cannot replace the login screen.
-        if(data.session) await client.auth.signOut();
-        setMode("signin");
-        showGate();
-        const successMessage=data.session
-          ?"Account created successfully! Please sign in with your new account."
-          :"Account created successfully! Please check your email for the confirmation link, then sign in.";
-        say(successMessage);
-        notify(successMessage);
+        // Keep the dashboard locked until the email OTP is verified.
+        if(data.session)await client.auth.signOut();
         registrationInProgress=false;
+        setMode("verify");
+        document.getElementById("authEmail").readOnly=true;
+        otpInput.value="";
+        say("We sent a verification code to "+email+". Enter the code from your inbox to activate your account.");
+        notify("Email verification code sent.");
+      }else if(mode==="verify"){
+        const code=otpInput.value.trim().replace(/\\s/g,"");
+        if(!/^\\d{6,8}$/.test(code))throw new Error("Enter the 6–8 digit code from your email.");
+        const {data,error}=await client.auth.verifyOtp({email,token:code,type:"signup"});
+        if(error)throw error;
+        if(!verified(data.user))throw new Error("Email verification was not confirmed. Request a new code and try again.");
+        document.getElementById("authEmail").readOnly=false;
+        setMode("signin");
+        form.reset();
+        say("Email verified successfully. Sign in to open your NexaFlow dashboard.");
+        notify("Email verified successfully.");
       }else{
         const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;
+        if(!verified(data.user)){
+          await client.auth.signOut();
+          throw new Error("Please verify your email with the code we sent before signing in.");
+        }
         await showApp(data.user);
       }
     }catch(error){
@@ -291,7 +317,7 @@
       say(message,true);
       notify(message,true);
     }
-    finally{document.getElementById("authPassword").value="";password2.value="";submit.disabled=false;}
+    finally{if(mode!=="verify")document.getElementById("authPassword").value="";password2.value="";submit.disabled=false;}
   });
   document.getElementById("signOutButton").addEventListener("click",async()=>{
     const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}window.FINOVA_USER_ID=null;workspaceLoadUserId=null;workspaceLoadPromise=null;showGate();setMode("signin");
@@ -477,13 +503,13 @@
     client.auth.onAuthStateChange((event,session)=>{
       if(registrationInProgress)return;
       if(event==="PASSWORD_RECOVERY"){recoveryMode=true;setMode("reset");showGate();say("Choose a new password for your Nexaflow account.");return;}
-      if(session?.user){if(event!=="SIGNED_OUT")showApp(session.user);}
+      if(session?.user){if(event!=="SIGNED_OUT"){if(verified(session.user))showApp(session.user);else{client.auth.signOut();showGate();}}}
       else showGate();
     });
     const {data:{session}}=await client.auth.getSession();
     const recoveryLink=new URLSearchParams(window.location.hash.replace(/^#/,"")).get("type")==="recovery";
     if((recoveryMode||recoveryLink)&&session?.user){recoveryMode=true;setMode("reset");showGate();say("Choose a new password for your Nexaflow account.");}
-    else if(session?.user)await showApp(session.user);else showGate();
+    else if(session?.user&&verified(session.user))await showApp(session.user);else{if(session?.user)await client.auth.signOut();showGate();}
   })();
   setMode("signin");
 })();
