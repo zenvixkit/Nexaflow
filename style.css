@@ -3416,3 +3416,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .topbar .top-actions>.theme-toggle,.topbar .top-actions>.more-menu-wrap,.topbar .top-actions>.top-profile{flex-basis:37px;min-width:37px}
   .topbar .top-actions .icon-button{min-width:37px}
 }
+
+
+/* Email OTP verification screen. */
+#authOtpField input{
+  width:100%;min-height:52px;margin-top:8px;padding:12px 14px;
+  border:1px solid #c9a45e;border-radius:12px;background:#fff;
+  color:#24231e;font:700 20px var(--font);letter-spacing:.32em;
+  text-align:center;font-variant-numeric:tabular-nums;
+}
+#authOtpField input:focus{outline:3px solid rgba(201,164,94,.2);border-color:#a77e38}
+#resendAuthOtp{display:block;margin:12px auto 0;min-height:40px}
+#resendAuthOtp:disabled{opacity:.55;cursor:wait}
