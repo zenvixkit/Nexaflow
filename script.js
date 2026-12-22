@@ -140,6 +140,38 @@ document.getElementById("renameCategoryForm").addEventListener("submit",async ev
   }catch(error){showToast("Could not rename category: "+(error.message||"Please try again."));}
   finally{button.disabled=false;}
 });
+document.getElementById("categoryForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget,button=form.querySelector('button[type="submit"]');
+  const name=String(form.elements.name.value||"").trim(),type=form.elements.type.value;
+  if(!name||name.length>40||!["income","expense"].includes(type)){showToast("Enter a valid category name and type.");return;}
+  button.disabled=true;const original=button.textContent;button.textContent="Adding…";
+  try{
+    const deadline=Date.now()+8000;
+    while(!window.FINOVA_DB&&!window.finovaSupabase&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
+    const db=window.FINOVA_DB,client=window.finovaSupabase;
+    let added;
+    if(db?.addCategory)added=await db.addCategory({name,type});
+    else if(client){
+      const {data:userData,error:userError}=await client.auth.getUser();
+      if(userError)throw userError;if(!userData?.user)throw new Error("Your session has expired. Please sign in again.");
+      const {data:row,error}=await client.from("categories").insert({user_id:userData.user.id,name,type,is_default:false}).select("id,name,type,is_default").single();
+      if(error)throw error;added=row;
+    }else throw new Error("Secure account services are unavailable. Please refresh and sign in again.");
+    if(!added?.id)throw new Error("The database did not confirm the new category.");
+    form.reset();
+    if(db?.refreshAccountData){await db.refreshAccountData();}
+    else{
+      data.categories=[...(data.categories||[]),added];
+      renderCategoryControls();
+    }
+    document.dispatchEvent(new CustomEvent("finova:category-added",{detail:{name:added.name,type:added.type}}));
+    showToast("Category added successfully.");
+  }catch(error){
+    console.error("NexaFlow category add:",error);
+    showToast("Could not add category: "+(error.message||"Please try again."));
+  }finally{button.disabled=false;button.textContent=original;}
+});
 function renderCategoryManagement(){
   const categories=data.categories||[];
   [["expense","expenseCategoryList"],["income","incomeCategoryList"]].forEach(([type,id])=>{
@@ -232,7 +264,7 @@ function openDialog(){
   document.getElementById("transactionName").focus();
 }
 function openEditTransaction(id){
-  const item=data.transactions.find(transaction=>transaction.id===id);
+  const item=data.transactions.find(transaction=>String(transaction.id)===String(id));
   if(!item){showToast("This transaction is no longer available. Refresh and try again.");return;}
   editingTransactionId=id;
   const form=document.getElementById("transactionForm");
@@ -361,10 +393,28 @@ document.getElementById("transactionForm").addEventListener("submit",async event
     const client=window.finovaSupabase;
     if(!db&&!client)throw new Error("Secure account connection is unavailable. Check your connection, then sign in again. Your transaction has not been saved.");
     if(editingTransactionId){
-      if(!db?.updateTransaction)throw new Error("Transaction update service is unavailable. Please refresh NexaFlow and try again.");
-      await db.updateTransaction(editingTransactionId,{name,category,type,amount});
-      await db.refreshAccountData();
-      document.dispatchEvent(new CustomEvent("finova:transaction-updated",{detail:{id:editingTransactionId,name,amount,category,type}}));
+      let updated;
+      if(db?.updateTransaction){
+        updated=await db.updateTransaction(editingTransactionId,{name,category,type,amount});
+      }else if(client){
+        const {data:userData,error:userError}=await client.auth.getUser();
+        if(userError)throw userError;
+        if(!userData?.user)throw new Error("Your session has expired. Please sign in again.");
+        const {data:row,error:updateError}=await client.from("transactions").update({
+          description:name,category,type,amount
+        }).eq("id",editingTransactionId).eq("user_id",userData.user.id)
+          .select("id,description,category,type,amount,occurred_at").single();
+        if(updateError)throw updateError;
+        updated=row;
+      }else{
+        throw new Error("Secure account services are unavailable. Please refresh and sign in again.");
+      }
+      if(!updated?.id)throw new Error("The database did not confirm the transaction update.");
+      const index=data.transactions.findIndex(item=>String(item.id)===String(updated.id));
+      if(index>=0)data.transactions[index]={id:updated.id,name:updated.description||name,category:updated.category||category,type:updated.type||type,amount:Number(updated.amount??amount),date:new Date(updated.occurred_at||new Date()).toLocaleDateString("en-IN"),occurredAt:updated.occurred_at||new Date().toISOString(),icon:type==="income"?"↙":"•"};
+      recalculateTotals();render();
+      if(db?.refreshAccountData){try{await db.refreshAccountData();}catch(refreshError){console.error("NexaFlow refresh after transaction edit:",refreshError);}}
+      document.dispatchEvent(new CustomEvent("finova:transaction-updated",{detail:{id:updated.id,name:updated.description||name,amount:Number(updated.amount??amount),category:updated.category||category,type:updated.type||type}}));
       closeDialog();
       form.reset();
       showToast("Transaction updated successfully.");
