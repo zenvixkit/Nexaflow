@@ -470,11 +470,35 @@ document.getElementById("budgetForm").addEventListener("submit",async event=>{
   if(!category||!Number.isFinite(limit)||limit<=0){setStatus("Enter a category and a monthly limit greater than zero.",true);return;}
   saveButton.disabled=true;const original=saveButton.textContent;saveButton.textContent="Saving…";setStatus("Saving your monthly limit securely…");
   try{
+    // The shared data layer may initialise late in Android WebView. If it is
+    // unavailable, save through the already-initialised authenticated Supabase client.
     const deadline=Date.now()+8000;
-    while(!window.FINOVA_DB&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
+    while(!window.FINOVA_DB&&!window.finovaSupabase&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
     const db=window.FINOVA_DB;
-    if(!db?.saveBudget)throw new Error("Secure budget service is not ready. Please sign in again.");
-    const saved=await db.saveBudget({category,limit});
+    let saved;
+    if(db?.saveBudget){
+      saved=await db.saveBudget({category,limit});
+    }else if(window.finovaSupabase){
+      const client=window.finovaSupabase;
+      const {data:userData,error:userError}=await client.auth.getUser();
+      if(userError)throw userError;
+      if(!userData?.user)throw new Error("Your session has expired. Please sign in again.");
+      const {data:row,error:saveError}=await client.from("budgets").upsert(
+        {user_id:userData.user.id,category,monthly_limit:limit},
+        {onConflict:"user_id,category"}
+      ).select("category,monthly_limit").single();
+      if(saveError)throw saveError;
+      const transactions=data.transactions||[];
+      const now=new Date(),monthKey=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+      const spent=transactions.filter(t=>{
+        const date=new Date(t.occurredAt||t.date);
+        return t.type==="expense"&&t.category===row.category&&!Number.isNaN(date.getTime())&&
+          date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")===monthKey;
+      }).reduce((sum,t)=>sum+Number(t.amount||0),0);
+      saved={name:row.category,limit:Number(row.monthly_limit),spent};
+    }else{
+      throw new Error("Secure account connection is unavailable. Please refresh and sign in again.");
+    }
     if(!saved||!Number.isFinite(Number(saved.limit)))throw new Error("The database did not confirm the saved monthly limit.");
     const index=data.budgets.findIndex(item=>item.name.toLowerCase()===category.toLowerCase());
     const next={name:saved.name||category,limit:Number(saved.limit),spent:Number(saved.spent??data.budgets[index]?.spent??0)};
