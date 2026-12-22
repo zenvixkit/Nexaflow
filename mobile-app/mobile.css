@@ -125,3 +125,60 @@
     transform: translate(-50%, 0);
   }
 }
+
+
+/* Android WebView: make the document itself vertically scrollable.
+   Keep the app shell in normal document flow instead of relying on a nested
+   viewport-sized container, which can trap touch scrolling on some devices. */
+html.nx-android,
+html.nx-android body {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.nx-android body {
+  display: block !important;
+  position: static !important;
+  touch-action: pan-y pinch-zoom !important;
+}
+
+html.nx-android body > .app-shell {
+  display: block !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+
+html.nx-android .main-area,
+html.nx-android .page-content,
+html.nx-android .nx-pay-home {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+
+html.nx-android .topbar {
+  position: sticky !important;
+  top: 0 !important;
+}
+
+html.nx-android dialog[open] {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 900px) {
+  html.nx-android body > .app-shell {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
