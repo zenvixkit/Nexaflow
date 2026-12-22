@@ -52,20 +52,20 @@
  const merchantCategoryRules=[
   {aliases:["food & dining","food","dining","restaurant"],pattern:/restaurant|cafe|coffee|food|lunch|dinner|breakfast|swiggy|zomato|pizza|hotel|bakery|tea shop|juice/i,mcc:["5812","5814"]},
   {aliases:["groceries","grocery"],pattern:/grocery|groceries|supermarket|vegetable|milk|provision|bigbasket|zepto|blinkit|departmental store/i,mcc:["5411","5422","5441","5451","5499"]},
-  {aliases:["transport","travel"],pattern:/uber|ola|rapido|fuel|petrol|diesel|metro|bus|train|taxi|parking|travel|auto fare/i,mcc:["4111","4121","4131","4789"]},
+  {aliases:["transport","travel"],pattern:/uber|ola|rapido|fuel|petrol|diesel|metro|bus|train|taxi|parking|travel|auto fare/i,mcc:["4111","4121","4131","4789","5541","5542"]},
   {aliases:["fuel","petrol"],pattern:/petrol|fuel|diesel|filling station/i,mcc:["5541","5542"]},
-  {aliases:["shopping"],pattern:/amazon|flipkart|shopping|clothes|fashion|store|mall|purchase|retail/i,mcc:[" clothing "]},
+  {aliases:["shopping"],pattern:/amazon|flipkart|shopping|clothes|fashion|store|mall|purchase|retail/i,mcc:["5651","5732","5944"]},
   {aliases:["bills & utilities","bills","utilities"],pattern:/electricity|eb|water bill|recharge|mobile bill|internet|broadband|gas bill|utility/i,mcc:["4900"]},
   {aliases:["education"],pattern:/college|school|tuition|course|books|exam|education|fees|stationery/i,mcc:["8211","8220","8241","8244","8299"]},
   {aliases:["health","medical"],pattern:/hospital|doctor|pharmacy|medical|medicine|clinic|health|chemist/i,mcc:["5912","8011","8062","8071"]},
-  {aliases:["entertainment"],pattern:/movie|cinema|netflix|spotify|game|entertainment|theatre/i,mcc:["7832","7922","7994","7996"]},
+  {aliases:["entertainment"],pattern:/movie|cinema|netflix|spotify|game|entertainment|theatre/i,mcc:["7832","7922","7994","7995","7996"]},
   {aliases:["rent"],pattern:/rent|landlord|house rent|property/i,mcc:["6513"]}
  ];
  function categoryForMerchant(payment){
   const categories=expenseCategories();if(!categories.length)return "Other";
   const text=[payment.payee,payment.upi,payment.note,payment.merchantCode].join(" ").toLowerCase();
   const findCategory=aliases=>categories.find(name=>aliases.some(alias=>name.toLowerCase().includes(alias)||alias.includes(name.toLowerCase())));
-  const rule=merchantCategoryRules.find(item=>item.mcc.includes(payment.merchantCode)||item.pattern.test(text));
+  const rule=merchantCategoryRules.find(item=>(payment.merchantCode&&item.mcc.includes(payment.merchantCode))||item.pattern.test(text));
   if(rule){const match=findCategory(rule.aliases);if(match)return match;}
   const custom=categories.find(name=>{
    const words=name.toLowerCase().split(/[^a-z0-9]+/).filter(word=>word.length>2);
@@ -79,10 +79,10 @@
   if(!recipient||!amount){setStatus("The payment form is unavailable. Refresh NexaFlow and try again.",true);return false;}
   syncHomeCategories();
   recipient.value=payment.upi;recipient.dispatchEvent(new Event("input",{bubbles:true}));
-  if(payment.amount)amount.value=payment.amount;
+  amount.value=payment.amount||"";
   const merchantName=payment.payee!==payment.upi?payment.payee:"";
   const paymentDescription=[merchantName,payment.note].filter(Boolean).join(" · ").slice(0,50);
-  if(note&&paymentDescription){note.value=paymentDescription;note.dispatchEvent(new Event("input",{bubbles:true}));}
+  if(note){note.value=paymentDescription;note.dispatchEvent(new Event("input",{bubbles:true}));}
   if(category)category.value=categoryForMerchant(payment);
   stopCamera();if(dialog.open)dialog.close();
   $("nxHomeSendForm")?.scrollIntoView({behavior:"smooth",block:"center"});
