@@ -94,10 +94,11 @@
     document.getElementById("analyticsChartDialogTitle").textContent=chart.title;
     if(dialog.showModal)dialog.showModal();else dialog.setAttribute("open","");
   }
+  let monthlyRange=6;
   function renderMonthlyChart(transactions){
     const root=document.getElementById("monthlyCategoryChart");if(!root)return;
     const now=new Date();
-    const months=Array.from({length:6},(_,i)=>{const date=new Date(now.getFullYear(),now.getMonth()-5+i,1);return {date,income:0,expense:0};});
+    const months=Array.from({length:monthlyRange},(_,i)=>{const date=new Date(now.getFullYear(),now.getMonth()-(monthlyRange-1)+i,1);return {date,income:0,expense:0};});
     const map=new Map(months.map(m=>[m.date.getFullYear()+"-"+m.date.getMonth(),m]));
     transactions.forEach(item=>{
       const date=localDate(item.occurredAt||item.date);if(!date)return;
@@ -108,7 +109,7 @@
     });
     root.replaceChildren();
     const labels=months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),income=months.map(m=>m.income),expenses=months.map(m=>m.expense);
-    latestCharts.monthly={title:"Six-month income vs expenses",labels,income,expenses};
+    latestCharts.monthly={title:(monthlyRange===12?"Twelve-month":"Six-month")+" income vs expenses",labels,income,expenses};
     root.append(createMonthlyBarSvg(labels,income,expenses));
     const totals=document.createElement("div");totals.className="monthly-totals";
     [["Income",months.reduce((s,m)=>s+m.income,0),"income"],["Expenses",months.reduce((s,m)=>s+m.expense,0),"expense"]].forEach(([label,value,type])=>{
@@ -234,7 +235,7 @@
     const data=getData(),tx=Array.isArray(data.transactions)?data.transactions:[];
     const now=new Date(),month=tx.filter(t=>{const d=localDate(t.occurredAt||t.date);return d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();});
     const sum=(type)=>month.filter(t=>t.type===type||t.type===(type==="income"?"credit":"debit")).reduce((n,t)=>n+(Number(t.amount)||0),0);
-    const win=window.open("","_blank","noopener,noreferrer");if(!win){window.print();return;}
+    const win=window.open("","_blank");if(!win){window.print();return;}
     const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     win.document.write("<!doctype html><html><head><title>NexaFlow financial report</title><style>body{font:15px Arial,sans-serif;color:#202938;padding:32px;max-width:850px;margin:auto}h1{color:#b18a45}table{width:100%;border-collapse:collapse;margin-top:24px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.muted{color:#667085}</style></head><body><h1>NexaFlow · Financial report</h1><p class='muted'>Generated "+safe(now.toLocaleString("en-IN"))+" · Based on saved transaction records</p><h2>"+safe(now.toLocaleDateString("en-IN",{month:"long",year:"numeric"}))+"</h2><p>Income: <b>"+money(sum("income"))+"</b> &nbsp; Expenses: <b>"+money(sum("expense"))+"</b> &nbsp; Net: <b>"+money(sum("income")-sum("expense"))+"</b></p><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody>"+month.map(t=>"<tr><td>"+safe(t.occurredAt||t.date||"")+"</td><td>"+safe(t.name||t.description||"")+"</td><td>"+safe(t.category||"")+"</td><td>"+safe(t.type||"")+"</td><td>"+money(t.amount)+"</td></tr>").join("")+"</tbody></table><p class='muted'>This report contains recorded activity only. It is not a bank statement.</p><script>window.onload=()=>window.print()<\/script></body></html>");
     win.document.close();
@@ -278,6 +279,7 @@
   document.getElementById("closeAnalyticsChart")?.addEventListener("click",()=>document.getElementById("analyticsChartDialog")?.close());
   document.getElementById("analyticsChartDialog")?.addEventListener("click",event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
   document.getElementById("analyticsPreviewToggle")?.addEventListener("click",()=>{previewEnabled=!previewEnabled;render();});
+  document.getElementById("analyticsRange")?.addEventListener("change",event=>{monthlyRange=event.target.value==="12"?12:6;render();});
   document.getElementById("exportFinancialCsv")?.addEventListener("click",exportCsv);
   document.getElementById("printFinancialReport")?.addEventListener("click",printReport);
   document.addEventListener("finova:data-loaded",render);
