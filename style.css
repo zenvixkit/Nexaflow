@@ -3195,3 +3195,6 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .delete-confirm-button{border:1px solid #92534d!important;background:#542d2a!important;color:#ffe1dd!important;border-radius:7px;padding:10px 14px;font-size:10px;font-weight:700}
 .delete-confirm-button:disabled{opacity:.6;cursor:wait}
 @media(max-width:760px){.analytics-grid{grid-template-columns:1fr}.analytics-heading{align-items:flex-start;flex-direction:column}.analytics-card{padding:14px}.analytics-chart svg{max-height:240px}.analytics-detail-panel{padding:15px}.analytics-detail-table{font-size:9px}.analytics-detail-table th,.analytics-detail-table td{padding:8px 5px}}
+
+/* Keep the AI assistant completely unavailable on the login screen. */
+.chat-launcher[hidden],.chat-panel[hidden]{display:none!important}
