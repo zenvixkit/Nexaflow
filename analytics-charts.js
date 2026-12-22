@@ -176,6 +176,69 @@
       row.append(topLine,track,share);list.append(row);
     });
   }
+
+  function renderGoalAndRecurring(transactions){
+    const data=getData(),goal=data.goal||data.savingsGoal||null;
+    const saved=Number(goal?.saved??goal?.currentAmount),target=Number(goal?.target??goal?.targetAmount);
+    const hasGoal=goal&&Number.isFinite(saved)&&Number.isFinite(target)&&target>0;
+    const progress=hasGoal?Math.max(0,Math.min(100,saved/target*100)):0;
+    const goalText=document.getElementById("overviewSavingsProgress"),goalDetail=document.getElementById("overviewSavingsDetail"),bar=document.getElementById("overviewSavingsBar");
+    if(goalText)goalText.textContent=hasGoal?progress.toFixed(1)+"%":"No goal set";
+    if(goalDetail)goalDetail.textContent=hasGoal?money(saved)+" saved of "+money(target)+" · "+money(Math.max(0,target-saved))+" to go":"Create a savings goal to track progress.";
+    if(bar)bar.style.width=progress+"%";
+    const groups=new Map();
+    transactions.filter(t=>(t.type==="expense"||t.type==="debit")&&Number(t.amount)>0).forEach(t=>{
+      const key=String(t.name||t.description||t.merchant||t.category||"Expense").trim().toLowerCase();
+      if(!key)return;
+      const date=localDate(t.occurredAt||t.date);if(!date)return;
+      const entry=groups.get(key)||{name:String(t.name||t.description||t.merchant||t.category||"Expense").trim(),dates:[],amounts:[]};
+      entry.dates.push(date);entry.amounts.push(Number(t.amount));groups.set(key,entry);
+    });
+    const recurring=[];
+    groups.forEach(item=>{
+      if(item.dates.length<3)return;
+      const sorted=item.dates.slice().sort((x,y)=>x-y),gaps=[];
+      for(let i=1;i<sorted.length;i++)gaps.push((sorted[i]-sorted[i-1])/86400000);
+      const nearMonthly=gaps.filter(g=>g>=25&&g<=35).length;
+      const nearWeekly=gaps.filter(g=>g>=6&&g<=8).length;
+      const pattern=nearMonthly>=1?"Monthly":nearWeekly>=1?"Weekly":null;
+      if(!pattern)return;
+      const average=item.amounts.reduce((sum,n)=>sum+n,0)/item.amounts.length;
+      recurring.push({name:item.name,pattern,average,observations:item.dates.length,monthly:pattern==="Weekly"?average*4.33:average});
+    });
+    recurring.sort((x,y)=>y.monthly-x.monthly);
+    const total=recurring.reduce((sum,item)=>sum+item.monthly,0);
+    const count=document.getElementById("overviewRecurringCount"),amount=document.getElementById("overviewRecurringTotal"),detail=document.getElementById("overviewRecurringDetail"),list=document.getElementById("overviewRecurringList"),empty=document.getElementById("overviewRecurringEmpty");
+    if(count)count.textContent=String(recurring.length);
+    if(amount)amount.textContent=money(total);
+    if(detail)detail.textContent=recurring.length?"Possible patterns · "+recurring.reduce((n,x)=>n+x.observations,0)+" matching records":"No repeated pattern detected yet";
+    if(list){list.replaceChildren();recurring.forEach(item=>{
+      const row=document.createElement("div");row.className="financial-category-row";
+      const top=document.createElement("div");top.className="financial-category-row-top";
+      const name=document.createElement("span");name.textContent=item.name+" · "+item.pattern;
+      const value=document.createElement("strong");value.textContent=money(item.monthly)+"/mo est.";
+      top.append(name,value);
+      const note=document.createElement("small");note.textContent=item.observations+" recorded payments · estimated from transaction history";
+      row.append(top,note);list.append(row);
+    });}
+    if(empty)empty.hidden=recurring.length>0;
+  }
+  function exportCsv(){
+    const tx=getData().transactions||[],rows=[["Date","Description","Category","Type","Amount"]];
+    tx.forEach(t=>rows.push([t.occurredAt||t.date||"",t.name||t.description||"",t.category||"",t.type||"",Number(t.amount)||0]));
+    const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),link=document.createElement("a");
+    link.href=url;link.download="nexaflow-financial-transactions.csv";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  }
+  function printReport(){
+    const data=getData(),tx=Array.isArray(data.transactions)?data.transactions:[];
+    const now=new Date(),month=tx.filter(t=>{const d=localDate(t.occurredAt||t.date);return d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();});
+    const sum=(type)=>month.filter(t=>t.type===type||t.type===(type==="income"?"credit":"debit")).reduce((n,t)=>n+(Number(t.amount)||0),0);
+    const win=window.open("","_blank","noopener,noreferrer");if(!win){window.print();return;}
+    const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    win.document.write("<!doctype html><html><head><title>NexaFlow financial report</title><style>body{font:15px Arial,sans-serif;color:#202938;padding:32px;max-width:850px;margin:auto}h1{color:#b18a45}table{width:100%;border-collapse:collapse;margin-top:24px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.muted{color:#667085}</style></head><body><h1>NexaFlow · Financial report</h1><p class='muted'>Generated "+safe(now.toLocaleString("en-IN"))+" · Based on saved transaction records</p><h2>"+safe(now.toLocaleDateString("en-IN",{month:"long",year:"numeric"}))+"</h2><p>Income: <b>"+money(sum("income"))+"</b> &nbsp; Expenses: <b>"+money(sum("expense"))+"</b> &nbsp; Net: <b>"+money(sum("income")-sum("expense"))+"</b></p><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody>"+month.map(t=>"<tr><td>"+safe(t.occurredAt||t.date||"")+"</td><td>"+safe(t.name||t.description||"")+"</td><td>"+safe(t.category||"")+"</td><td>"+safe(t.type||"")+"</td><td>"+money(t.amount)+"</td></tr>").join("")+"</tbody></table><p class='muted'>This report contains recorded activity only. It is not a bank statement.</p><script>window.onload=()=>window.print()<\/script></body></html>");
+    win.document.close();
+  }
   let previewEnabled=false;
   function makePreviewTransactions(){
     const now=new Date(),items=[],random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
@@ -201,7 +264,7 @@
     const data=getData();
     const accountTransactions=Array.isArray(data.transactions)?data.transactions:[];
     const transactions=previewEnabled?accountTransactions.concat(makePreviewTransactions()):accountTransactions;
-    renderMonthlyChart(transactions);renderWeeklyChart(transactions);renderSpendingInsights(accountTransactions);
+    renderMonthlyChart(transactions);renderWeeklyChart(transactions);renderSpendingInsights(accountTransactions);renderGoalAndRecurring(accountTransactions);
     const mode=document.getElementById("analyticsDataMode"),button=document.getElementById("analyticsPreviewToggle"),note=document.getElementById("analyticsPreviewNote");
     if(mode)mode.textContent=previewEnabled?"TEST ACTIVITY + ACCOUNT DATA":"LIVE ACCOUNT DATA";
     if(button)button.textContent=previewEnabled?"Show live account data":"Preview test activity";
@@ -215,6 +278,8 @@
   document.getElementById("closeAnalyticsChart")?.addEventListener("click",()=>document.getElementById("analyticsChartDialog")?.close());
   document.getElementById("analyticsChartDialog")?.addEventListener("click",event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
   document.getElementById("analyticsPreviewToggle")?.addEventListener("click",()=>{previewEnabled=!previewEnabled;render();});
+  document.getElementById("exportFinancialCsv")?.addEventListener("click",exportCsv);
+  document.getElementById("printFinancialReport")?.addEventListener("click",printReport);
   document.addEventListener("finova:data-loaded",render);
   ["finova:transaction-added","finova:transaction-updated","finova:transaction-deleted"].forEach(name=>document.addEventListener(name,render));
   render();
