@@ -425,8 +425,10 @@ document.getElementById("budgetForm").addEventListener("submit",async event=>{
     renderBudgets();
     document.dispatchEvent(new CustomEvent("finova:budget-saved",{detail:{name:next.name,limit:next.limit}}));
     closeBudgetDialog();showToast("Monthly limit saved for "+category+".");
-    // Re-read persisted records so the UI reflects the server's authoritative state.
-    await db.refreshAccountData();
+    // Re-read persisted records without reporting a successful save as a failed save
+    // if the follow-up refresh alone encounters a temporary network issue.
+    try{await db.refreshAccountData();}
+    catch(refreshError){console.error("NexaFlow budget refresh after save:",refreshError);showToast("Monthly limit saved. The overview will sync when the connection is restored.");}
   }catch(error){
     console.error("NexaFlow monthly budget save:",error);
     setStatus("Could not save monthly limit: "+(error?.message||"Please try again."),true);
