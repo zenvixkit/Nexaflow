@@ -594,6 +594,11 @@ function setMobileMenu(open){
   menuToggle.setAttribute("aria-expanded",String(open));
   sidebarBackdrop?.setAttribute("aria-hidden",String(!open));
 }
+const mobileAddTransaction=document.getElementById("mobileAddTransaction");
+mobileAddTransaction?.addEventListener("click",()=>{
+  setMobileMenu(false);
+  document.getElementById("openTransaction")?.click();
+});
 menuToggle.setAttribute("aria-expanded","false");
 sidebarBackdrop?.setAttribute("aria-hidden","true");
 menuToggle.addEventListener("click",()=>setMobileMenu(!sidebar.classList.contains("open")));
