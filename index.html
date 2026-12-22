@@ -187,12 +187,13 @@
   </dialog>
 
   <dialog class="transaction-dialog" id="budgetDialog">
-    <form id="budgetForm" method="dialog">
+    <form id="budgetForm" method="post">
       <div class="dialog-heading"><div><div class="eyebrow">PLAN WITH PURPOSE</div><h2>Set monthly budget</h2></div><button type="button" class="dialog-close" id="closeBudgetDialog" aria-label="Close">×</button></div>
       <label class="field-label" for="budgetCategory">Category</label>
       <select class="form-field" id="budgetCategory" name="category" required><option>Food &amp; dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Other</option></select>
       <label class="field-label" for="budgetLimit">Monthly limit (₹)</label><input class="form-field" id="budgetLimit" name="limit" type="number" min="1" step="0.01" placeholder="e.g. 5000" required>
       <p class="muted-copy">Saving an existing category updates its monthly limit. Your recorded expenses are kept.</p>
+      <p class="transaction-save-status" id="budgetSaveStatus" role="status" aria-live="polite" hidden></p>
       <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelBudgetDialog">Cancel</button><button class="primary-button" type="submit">Save budget</button></div>
     </form>
   </dialog>
@@ -473,16 +474,7 @@
 
   
 
-  <dialog class="transaction-dialog" id="budgetDialog">
-    <form id="budgetForm" method="dialog">
-      <div class="dialog-heading"><div><div class="eyebrow">PLAN WITH PURPOSE</div><h2>Set monthly budget</h2></div><button type="button" class="dialog-close" id="closeBudgetDialog" aria-label="Close">×</button></div>
-      <label class="field-label" for="budgetCategory">Category</label>
-      <select class="form-field" id="budgetCategory" name="category" required><option>Food &amp; dining</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Other</option></select>
-      <label class="field-label" for="budgetLimit">Monthly limit (₹)</label><input class="form-field" id="budgetLimit" name="limit" type="number" min="1" step="0.01" placeholder="e.g. 5000" required>
-      <p class="muted-copy">Saving an existing category updates its monthly limit. Your recorded expenses are kept.</p>
-      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelBudgetDialog">Cancel</button><button class="primary-button" type="submit">Save budget</button></div>
-    </form>
-  </dialog>
+
 
   <dialog class="more-info-dialog" id="moreInfoDialog" aria-labelledby="moreInfoTitle"><div class="more-info-content"><div class="dialog-heading"><div><div class="eyebrow">NEXAFLOW WORKSPACE</div><h2 id="moreInfoTitle">Information</h2></div><button type="button" class="dialog-close" id="closeMoreInfo" aria-label="Close">×</button></div><div id="moreInfoBody" class="more-info-body"></div><div class="dialog-actions"><button type="button" class="primary-button" id="doneMoreInfo">Done</button></div></div></dialog>
 
@@ -524,7 +516,7 @@
 </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="finova-brain.js?v=20261222-ai-assistant"></script>
-  <script src="script.js?v=transaction-delete-dialog-graphs-20261222"></script>
+  <script src="script.js?v=recent-transactions-budget-save-20261222"></script>
   
   <script src="analytics-charts.js?v=full-graphs-20261222"></script>\n  <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
