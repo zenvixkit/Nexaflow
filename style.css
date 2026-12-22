@@ -3268,3 +3268,11 @@ body:has(.auth-gate:not([hidden])){
 .financial-category-row small{display:block;margin-top:5px;font-size:9px;color:var(--muted)}
 .financial-category-empty{margin:0;padding:22px 10px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:760px){.financial-insights-heading{align-items:flex-start;flex-direction:column}.financial-insight-grid{grid-template-columns:1fr}.financial-insight-card{padding:13px}.financial-insight-card strong{font-size:18px}.financial-category-card{padding:14px}}
+
+/* Financial overview completion: savings, recurring patterns and report actions. */
+.overview-report-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.overview-progress-track{height:7px;border-radius:99px;background:var(--border-color,#e6e8ed);overflow:hidden;margin-top:14px}
+.overview-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c9a45e,#43a77b);transition:width .25s ease}
+.financial-category-row small{display:block;margin-top:6px;color:var(--text-muted,#7b8190)}
+@media(max-width:640px){.overview-report-actions{width:100%}.overview-report-actions button{flex:1}.financial-insights-heading{align-items:flex-start;gap:12px;flex-direction:column}}
+@media print{.sidebar,.topbar,.overview-report-actions,.analytics-preview-note,button{display:none!important}.main-area{padding:0!important}.financial-insights-section,.analytics-section{break-inside:avoid}}
