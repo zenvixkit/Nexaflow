@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - 'mobile-app/**'
+      - 'index.html'
+      - 'style.css'
+      - 'script.js'
+      - 'finova-brain.js'
       - '.github/workflows/android-release.yml'
     tags:
       - 'v*'
