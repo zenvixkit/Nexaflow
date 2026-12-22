@@ -134,7 +134,7 @@ document.getElementById("renameCategoryForm").addEventListener("submit",async ev
   button.disabled=true;
   try{
     await window.FINOVA_DB.renameCategory(renamingCategoryId,form.elements.name.value);
-    await db.refreshAccountData();
+    await window.FINOVA_DB.refreshAccountData();
     document.getElementById("renameCategoryDialog").close();renamingCategoryId=null;
     document.dispatchEvent(new CustomEvent("finova:category-updated",{detail:{name:form.elements.name.value.trim()}}));showToast("Category renamed. Existing records were updated.");
   }catch(error){showToast("Could not rename category: "+(error.message||"Please try again."));}
@@ -319,7 +319,7 @@ document.getElementById("transactionForm").addEventListener("submit",async event
     if(editingTransactionId){
       if(!db.updateTransaction)throw new Error("Transaction update service is unavailable. Close and reopen NexaFlow, then try again.");
       await db.updateTransaction(editingTransactionId,{name,category,type,amount});
-      await window.FINOVA_DB.refreshAccountData();
+      await db.refreshAccountData();
       document.dispatchEvent(new CustomEvent("finova:transaction-updated",{detail:{id:editingTransactionId,name,amount,category,type}}));
       closeDialog();
       form.reset();
