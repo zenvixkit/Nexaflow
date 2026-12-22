@@ -190,7 +190,7 @@
     }catch(error){profileMessage(error.message||"Could not send the password reset link.",true);}
   });
 
-  const showGate=()=>{gate.hidden=false;app.hidden=true;};
+  const showGate=()=>{gate.hidden=false;app.hidden=true;const aiLauncher=document.getElementById("chatLauncher"),aiPanel=document.getElementById("chatPanel");if(aiPanel){aiPanel.classList.remove("open");aiPanel.setAttribute("aria-hidden","true");}if(aiLauncher){aiLauncher.hidden=true;aiLauncher.setAttribute("aria-expanded","false");}};
   let workspaceLoadUserId=null;
   let workspaceLoadPromise=null;
   const showApp=async user=>{
@@ -204,7 +204,7 @@
       window.FINOVA_USER_ID=user.id;
       await loadUserData(user.id);
       document.dispatchEvent(new CustomEvent("finova:account-ready"));
-      gate.hidden=true;app.hidden=false;
+      gate.hidden=true;app.hidden=false;const aiLauncher=document.getElementById("chatLauncher"),aiPanel=document.getElementById("chatPanel");if(aiLauncher)aiLauncher.hidden=false;if(aiPanel)aiPanel.hidden=false;
       const email=String(user.email||"");
       const metadata=user.user_metadata||{};
       const fullName=String(metadata.display_name||metadata.full_name||metadata.name||[metadata.first_name,metadata.last_name].filter(Boolean).join(" ")||"").trim();
