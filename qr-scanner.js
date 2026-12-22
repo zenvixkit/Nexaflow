@@ -88,7 +88,7 @@
   $("nxHomeSendForm")?.scrollIntoView({behavior:"smooth",block:"center"});
   const payee=payment.payee!==payment.upi?" ("+payment.payee+")":"";
   const homeStatus=$("nxHomePayStatus");
-  if(homeStatus){homeStatus.textContent="UPI QR scanned for "+payment.upi+payee+". "+(payment.amount?"QR amount: ₹"+Number(payment.amount).toLocaleString("en-IN")+". ":"")+"Review the merchant, amount and category, then choose Pay Now. No payment has been made.";homeStatus.dataset.error="false";}
+  if(homeStatus){homeStatus.textContent="Merchant: "+payment.payee+". UPI ID: "+payment.upi+". "+(payment.amount?"QR amount: ₹"+Number(payment.amount).toLocaleString("en-IN")+". ":"")+"Suggested category: "+(category?.value||"Other")+". Review the details, then choose Pay Now. No payment has been made.";homeStatus.dataset.error="false";}
   return true;
  }
  async function refreshCameraList(preferredId=""){
