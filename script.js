@@ -253,23 +253,42 @@ function openEditTransaction(id){
 async function deleteTransaction(id,button){
   const item=data.transactions.find(transaction=>String(transaction.id)===String(id));
   if(!item){showToast("This transaction is no longer available. Refresh and try again.");return;}
-  if(!window.FINOVA_DB?.deleteTransaction){showToast("Secure database connection is unavailable. Please sign in again.");return;}
   const originalLabel=button?.textContent;
   if(button){button.disabled=true;button.textContent="Deleting…";button.setAttribute("aria-busy","true");}
   try{
-    // Confirm the Supabase delete first; never remove a record optimistically.
-    await window.FINOVA_DB.deleteTransaction(item.id);
-    // Reflect the confirmed deletion immediately in every transaction view.
+    // Wait briefly for auth.js on slower Android WebViews, then use the
+    // initialized Supabase client as a secure fallback if FINOVA_DB is late.
+    const dbDeadline=Date.now()+4000;
+    while(!window.FINOVA_DB&&!window.finovaSupabase&&Date.now()<dbDeadline){
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    const db=window.FINOVA_DB;
+    const client=window.finovaSupabase;
+    if(db?.deleteTransaction){
+      await db.deleteTransaction(item.id);
+    }else if(client){
+      const {data:userData,error:userError}=await client.auth.getUser();
+      if(userError)throw userError;
+      if(!userData?.user)throw new Error("Your session has expired. Please sign in again.");
+      const {data:deleted,error:deleteError}=await client.from("transactions").delete()
+        .eq("id",item.id).eq("user_id",userData.user.id).select("id").single();
+      if(deleteError)throw deleteError;
+      if(!deleted?.id)throw new Error("Transaction was not deleted. It may no longer exist or you may not have permission.");
+    }else{
+      throw new Error("Secure account services could not initialise. Please sign in again and retry.");
+    }
+    // Reflect deletion only after Supabase confirms the deleted row.
     data.transactions=data.transactions.filter(transaction=>String(transaction.id)!==String(item.id));
     recalculateTotals();
     render();
     document.dispatchEvent(new CustomEvent("finova:transaction-deleted",{detail:{id:item.id,name:item.name,amount:item.amount,type:item.type}}));
     showToast("Transaction deleted successfully.");
-    try{
-      await window.FINOVA_DB.refreshAccountData();
-    }catch(refreshError){
-      console.error("FINOVA refresh after delete:",refreshError);
-      showToast("Transaction deleted successfully. Refresh Nexaflow to sync the latest totals.");
+    if(db?.refreshAccountData){
+      try{await db.refreshAccountData();}
+      catch(refreshError){
+        console.error("FINOVA refresh after delete:",refreshError);
+        showToast("Transaction deleted successfully. Refresh Nexaflow to sync the latest totals.");
+      }
     }
   }catch(error){
     console.error("FINOVA transaction delete:",error);
