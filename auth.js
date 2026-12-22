@@ -293,11 +293,12 @@
         say("We sent a verification code to "+email+". Enter the code from your inbox to activate your account.");
         notify("Email verification code sent.");
       }else if(mode==="verify"){
-        const code=otpInput.value.trim().replace(/\\s/g,"");
-        if(!/^\\d{6,8}$/.test(code))throw new Error("Enter the 6–8 digit code from your email.");
+        const code=otpInput.value.trim().replace(/\s/g,"");
+        if(!/^\d{6,8}$/.test(code))throw new Error("Enter the 6–8 digit code from your email.");
         const {data,error}=await client.auth.verifyOtp({email,token:code,type:"signup"});
         if(error)throw error;
         if(!verified(data.user))throw new Error("Email verification was not confirmed. Request a new code and try again.");
+        await showApp(data.user);
         document.getElementById("authEmail").readOnly=false;
         setMode("signin");
         form.reset();
@@ -317,7 +318,7 @@
       say(message,true);
       notify(message,true);
     }
-    finally{if(mode!=="verify")document.getElementById("authPassword").value="";password2.value="";submit.disabled=false;}
+    finally{document.getElementById("authPassword").value="";password2.value="";submit.disabled=false;}
   });
   document.getElementById("signOutButton").addEventListener("click",async()=>{
     const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}window.FINOVA_USER_ID=null;workspaceLoadUserId=null;workspaceLoadPromise=null;showGate();setMode("signin");
