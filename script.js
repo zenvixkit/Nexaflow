@@ -379,9 +379,23 @@ const viewAllTransactions=document.getElementById("viewAllTransactions");
 const allTransactionsClose=document.getElementById("allTransactionsClose");
 viewAllTransactions?.addEventListener("click",event=>{
   event.preventDefault();
+  document.getElementById("allTransactionsTitle").textContent="All transactions";
+  document.getElementById("allTransactionSearch").value="";
+  document.getElementById("allTransactionFilter").value="all";
   renderTransactions();
   if(allTransactionsDialog?.showModal)allTransactionsDialog.showModal();
   else allTransactionsDialog?.setAttribute("open","");
+});
+document.querySelectorAll(".nx-category-preview[data-category]").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const category=card.dataset.category;
+    document.getElementById("allTransactionsTitle").textContent=category+" transactions";
+    document.getElementById("allTransactionSearch").value=category;
+    document.getElementById("allTransactionFilter").value="expense";
+    renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"});
+    if(allTransactionsDialog?.showModal)allTransactionsDialog.showModal();
+    else allTransactionsDialog?.setAttribute("open","");
+  });
 });
 allTransactionsClose?.addEventListener("click",()=>allTransactionsDialog?.close());
 allTransactionsDialog?.addEventListener("click",event=>{
