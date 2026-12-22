@@ -332,16 +332,17 @@ document.getElementById("transactionForm").addEventListener("submit",async event
   saveButton.textContent=editingTransactionId?"Saving changes…":"Saving…";
   setSaveStatus("Connecting securely and saving your transaction…");
   try{
-    // Android WebView may show the dashboard just before the auth data layer is ready.
-    // Wait briefly for the real account service instead of asking mobile users to refresh a page.
+    // Android WebView can expose the dashboard before auth.js finishes creating FINOVA_DB.
+    // Prefer the shared data layer, but safely fall back to the initialized Supabase client.
     const dbDeadline=Date.now()+4000;
-    while(!window.FINOVA_DB&&Date.now()<dbDeadline){
+    while(!window.FINOVA_DB&&!window.finovaSupabase&&Date.now()<dbDeadline){
       await new Promise(resolve=>setTimeout(resolve,100));
     }
     const db=window.FINOVA_DB;
-    if(!db)throw new Error("NexaFlow could not initialise secure account services. Close and reopen the app, then sign in again. Your transaction has not been saved.");
+    const client=window.finovaSupabase;
+    if(!db&&!client)throw new Error("Secure account connection is unavailable. Check your connection, then sign in again. Your transaction has not been saved.");
     if(editingTransactionId){
-      if(!db.updateTransaction)throw new Error("Transaction update service is unavailable. Close and reopen NexaFlow, then try again.");
+      if(!db?.updateTransaction)throw new Error("Transaction update service is unavailable. Please refresh NexaFlow and try again.");
       await db.updateTransaction(editingTransactionId,{name,category,type,amount});
       await db.refreshAccountData();
       document.dispatchEvent(new CustomEvent("finova:transaction-updated",{detail:{id:editingTransactionId,name,amount,category,type}}));
@@ -349,8 +350,20 @@ document.getElementById("transactionForm").addEventListener("submit",async event
       form.reset();
       showToast("Transaction updated successfully.");
     }else{
-      if(!db.insertTransaction)throw new Error("Transaction saving is unavailable because the secure account service did not finish loading. Close and reopen NexaFlow, then sign in again.");
-      const saved=await db.insertTransaction({name,category,type,amount});
+      let saved;
+      if(db?.insertTransaction){
+        saved=await db.insertTransaction({name,category,type,amount});
+      }else{
+        const {data:userData,error:userError}=await client.auth.getUser();
+        if(userError)throw userError;
+        if(!userData?.user)throw new Error("Your session has expired. Please sign in again.");
+        const {data:row,error:insertError}=await client.from("transactions").insert({
+          user_id:userData.user.id,description:name,category,type,amount,
+          occurred_at:new Date().toISOString()
+        }).select("id,description,category,type,amount,occurred_at").single();
+        if(insertError)throw insertError;
+        saved=row;
+      }
       if(!saved?.id)throw new Error("The database did not confirm that this transaction was saved. Please refresh your transaction history before trying again.");
       const occurredAt=saved.occurred_at||new Date().toISOString();
       data.transactions.unshift({id:saved.id,name:saved.description||name,category:saved.category||category,type:saved.type||type,amount:Number(saved.amount||amount),date:new Date(occurredAt).toLocaleDateString("en-IN"),occurredAt,icon:type==="income"?"↙":"•"});
