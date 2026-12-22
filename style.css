@@ -3152,3 +3152,15 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
   .chat-launcher{right:14px!important;bottom:14px!important}
   .chat-panel{right:8px!important;bottom:70px!important;width:calc(100vw - 16px)!important;height:min(650px,calc(100dvh - 84px))!important}
 }
+
+
+/* NEXAFLOW AI is available before and after sign-in. */
+.auth-ai-help{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:18px;padding:12px;border:1px solid #e6d8b8;border-radius:13px;background:linear-gradient(135deg,#fffdf7,#f8f2e4);color:#302a20;text-align:left}
+.auth-ai-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#f0dfb8;color:#80622e;font-weight:900;font-size:13px}
+.auth-ai-help strong{display:block;font-size:10px;color:#45371f}
+.auth-ai-help p{margin:4px 0 0!important;color:#796d58!important;font-size:9px!important;line-height:1.45!important}
+.auth-ai-help button{border:1px solid #c9a45e;border-radius:9px;background:#fff;color:#735522;padding:9px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.auth-ai-help button:hover{background:#fff7e5}
+.chat-launcher{z-index:10020!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.chat-panel{z-index:10021!important}
+@media(max-width:520px){.auth-ai-help{grid-template-columns:32px minmax(0,1fr);gap:9px}.auth-ai-help button{grid-column:2;justify-self:start}.chat-launcher{right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}}
