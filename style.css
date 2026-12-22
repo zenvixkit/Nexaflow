@@ -3030,3 +3030,10 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .monthly-total span{font-size:11px;letter-spacing:.02em}
 .monthly-total strong{font:700 17px var(--display);margin-top:2px}
 @media(max-width:520px){.analytics-monthly-svg{margin-top:8px}.monthly-totals{gap:8px}.monthly-total{padding:11px 10px}.monthly-total strong{font-size:14px}}
+
+/* Brief focus effect when opening key finance sections from the sidebar. */
+.nav-section-highlight{animation:navSectionFocus 1s ease-out}
+@keyframes navSectionFocus{
+  0%,25%{outline:2px solid var(--gold-light);outline-offset:3px;box-shadow:0 0 0 5px #c9a45e30,0 12px 30px #0002}
+  100%{outline:2px solid transparent;outline-offset:7px;box-shadow:0 0 0 0 transparent,0 12px 30px #0000}
+}
