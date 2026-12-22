@@ -3164,3 +3164,34 @@ body.light-theme .chat-footnote,body.theme-blue .chat-footnote{color:#68819b!imp
 .chat-launcher{z-index:10020!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 .chat-panel{z-index:10021!important}
 @media(max-width:520px){.auth-ai-help{grid-template-columns:32px minmax(0,1fr);gap:9px}.auth-ai-help button{grid-column:2;justify-self:start}.chat-launcher{right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}}
+
+
+/* NexaFlow live financial overview charts and mobile-safe detail view */
+.analytics-section{margin:22px 0 4px}
+.analytics-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:13px}
+.analytics-heading h2{font:700 19px var(--display);margin:4px 0}
+.analytics-live-label,.chart-hint{font-size:9px;letter-spacing:.6px;color:var(--muted)}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.analytics-card{min-width:0;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.analytics-card .card-heading{gap:10px;align-items:center}
+.analytics-card .card-heading h2{font:650 14px var(--display);margin:3px 0}
+.analytics-chart{min-width:0;margin-top:12px;cursor:zoom-in;outline-offset:4px}
+.analytics-chart svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible}
+.analytics-chart:focus-visible{outline:2px solid var(--gold-light);border-radius:6px}
+.analytics-empty{padding:38px 10px;text-align:center;color:var(--muted);font-size:11px}
+.analytics-line-svg,.analytics-monthly-svg{touch-action:pan-y}
+.analytics-detail-dialog{width:min(900px,calc(100% - 24px));max-width:900px;max-height:90vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 25px 90px #000b}
+.analytics-detail-dialog::backdrop{background:#050604c9;backdrop-filter:blur(5px)}
+.analytics-detail-panel{max-height:90vh;overflow:auto;padding:20px}
+.analytics-detail-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.analytics-detail-header h2{font:700 19px var(--display);margin:4px 0}
+.analytics-chart-detail{min-width:0}
+.analytics-chart-detail svg{display:block;width:100%;height:auto;max-height:460px;margin:0 auto 16px}
+.analytics-detail-table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.analytics-detail-table th,.analytics-detail-table td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line)}
+.analytics-detail-table th:first-child,.analytics-detail-table td:first-child{text-align:left}
+.analytics-detail-table th{color:var(--muted);font-weight:700}
+.transaction-delete-dialog{max-width:440px}
+.delete-confirm-button{border:1px solid #92534d!important;background:#542d2a!important;color:#ffe1dd!important;border-radius:7px;padding:10px 14px;font-size:10px;font-weight:700}
+.delete-confirm-button:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){.analytics-grid{grid-template-columns:1fr}.analytics-heading{align-items:flex-start;flex-direction:column}.analytics-card{padding:14px}.analytics-chart svg{max-height:240px}.analytics-detail-panel{padding:15px}.analytics-detail-table{font-size:9px}.analytics-detail-table th,.analytics-detail-table td{padding:8px 5px}}
