@@ -131,6 +131,15 @@
           </article>
         </section>
 
+        <section class="financial-insights-section" id="financial-planning-insights" aria-labelledby="planningInsightsTitle">
+          <div class="financial-insights-heading"><div><div class="eyebrow">PLAN WITH CLARITY</div><h2 id="planningInsightsTitle">Savings &amp; recurring payments</h2><p class="muted-copy">Progress and patterns detected from your saved transactions. Detected patterns are estimates, not confirmed subscriptions.</p></div><div class="overview-report-actions"><button type="button" class="subtle-button" id="exportFinancialCsv">Download CSV</button><button type="button" class="subtle-button" id="printFinancialReport">Print / Save PDF</button></div></div>
+          <div class="financial-insight-grid">
+            <article class="financial-insight-card"><span class="financial-insight-label">Savings goal progress</span><strong id="overviewSavingsProgress">No goal set</strong><small id="overviewSavingsDetail">Create a savings goal to track progress.</small><div class="overview-progress-track"><span id="overviewSavingsBar"></span></div></article>
+            <article class="financial-insight-card"><span class="financial-insight-label">Recurring patterns detected</span><strong id="overviewRecurringCount">0</strong><small id="overviewRecurringDetail">Based on repeated merchant or description patterns.</small></article>
+            <article class="financial-insight-card"><span class="financial-insight-label">Estimated monthly recurring spend</span><strong id="overviewRecurringTotal">₹0</strong><small>Estimate from repeated expenses; review before acting.</small></article>
+          </div>
+          <article class="financial-category-card"><div class="card-heading"><div><div class="eyebrow">REPEATED ACTIVITY</div><h3>Possible recurring expenses</h3></div></div><div class="financial-category-list" id="overviewRecurringList"></div><p class="financial-category-empty" id="overviewRecurringEmpty">Not enough repeated transactions to identify a pattern yet.</p></article>
+        </section>
         <div class="dashboard-grid">
           <section class="surface-card transactions-card" id="transactions">
             <div class="card-heading"><div><div class="eyebrow">YOUR MONEY MOVES</div><h2>Recent transactions</h2></div><button class="subtle-button" id="viewAllTransactions">View all <span>→</span></button></div>
@@ -531,7 +540,7 @@
   <script src="finova-brain.js?v=20261222-ai-assistant"></script>
   <script src="script.js?v=smart-spending-delegated-clicks-20261222"></script>
   
-  <script src="analytics-charts.js?v=financial-overview-breakdown-20261222"></script>\n  <script src="config.js?v=supabase-init-fix-20261221"></script>
+  <script src="analytics-charts.js?v=financial-overview-complete-20261222"></script>\n  <script src="config.js?v=supabase-init-fix-20261221"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Keep the names aligned with config.js and auth.js.
