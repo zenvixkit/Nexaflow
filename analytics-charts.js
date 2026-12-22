@@ -61,7 +61,7 @@
       [[income[index],"incomeGradient","Income"],[expenses[index],"expenseGradient","Expenses"]].forEach(([value,fill,name],series)=>{
         const barHeight=Math.max(0,(value/ceiling)*plotHeight),x=center+(series===0?-barWidth-gap/2:gap/2);
         const rect=add("rect",{x,y:y(value),width:barWidth,height:Math.max(0,top+plotHeight-y(value)),rx:5,fill:"url(#"+fill+")",class:"analytics-monthly-bar"});
-        rect.append(document.createElementNS(ns,"title")).textContent=label+" · "+name+": "+money(value);
+        const title=document.createElementNS(ns,"title");title.textContent=label+" · "+name+": "+money(value);rect.append(title);
       });
       const monthLabel=add("text",{x:center,y:height-16,"text-anchor":"middle",class:"analytics-axis-label"});
       monthLabel.textContent=label;
