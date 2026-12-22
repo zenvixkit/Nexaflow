@@ -3428,3 +3428,91 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #authOtpField input:focus{outline:3px solid rgba(201,164,94,.2);border-color:#a77e38}
 #resendAuthOtp{display:block;margin:12px auto 0;min-height:40px}
 #resendAuthOtp:disabled{opacity:.55;cursor:wait}
+
+
+/* Final mobile navigation and notification-panel refinements. */
+@media(max-width:760px){
+  .topbar .top-actions .notification{
+    display:inline-flex!important;
+    flex:0 0 37px!important;
+    width:37px!important;
+    min-width:37px!important;
+    min-height:40px!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .topbar .top-actions>.notification-wrap{
+    flex:0 0 37px!important;
+    width:37px!important;
+    min-width:37px!important;
+    position:static!important;
+  }
+  .notification-panel{
+    position:fixed!important;
+    top:calc(64px + env(safe-area-inset-top))!important;
+    right:max(12px,env(safe-area-inset-right))!important;
+    left:max(12px,env(safe-area-inset-left))!important;
+    width:auto!important;
+    max-width:none!important;
+    max-height:min(68dvh,520px)!important;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden!important;
+    border-radius:16px!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.28)!important;
+  }
+  .notification-panel[hidden]{display:none!important}
+  .notification-panel-head{flex:0 0 auto;align-items:flex-start;padding:16px}
+  .notification-panel-head strong{font-size:15px}
+  .notification-panel-head span{font-size:11px;line-height:1.4}
+  .notification-panel-head button{min-height:38px;padding:7px 9px;font-size:11px}
+  .notification-list{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .notification-item{gap:12px;padding:14px 15px;min-height:68px}
+  .notification-item-icon{flex-basis:34px;width:34px;height:34px;font-size:15px}
+  .notification-item-body strong{font-size:12px;line-height:1.35}
+  .notification-item-body p,.notification-item-message{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+  .notification-item-body time{font-size:10px}
+  .notification-panel-foot{flex:0 0 auto;padding:11px 15px;font-size:10px}
+}
+@media(max-width:390px){
+  .notification-panel{top:calc(62px + env(safe-area-inset-top))!important;left:9px!important;right:9px!important;max-height:70dvh!important}
+  .notification-panel-head{gap:6px;padding:13px}
+  .notification-panel-head button{font-size:10px}
+}
+
+/* Keep the navigation drawer visually consistent with the active app theme. */
+body.light-theme .sidebar{
+  background:linear-gradient(180deg,#fffdf8 0%,#f1eee5 100%)!important;
+  border-right-color:#ded8c9!important;
+  color:#24251f!important;
+}
+body.light-theme .sidebar .brand,
+body.light-theme .sidebar .brand-name{color:#24251f!important}
+body.light-theme .sidebar .side-caption,
+body.light-theme .sidebar .nav-group-label{color:#817965!important}
+body.light-theme .sidebar .nav-link{color:#625f55!important}
+body.light-theme .sidebar .nav-link:hover,
+body.light-theme .sidebar .nav-link.active{
+  background:#e9e1cf!important;
+  color:#765820!important;
+}
+body.light-theme .sidebar .nav-link.active{box-shadow:inset 3px 0 #b68a3f!important}
+body.light-theme .sidebar .upgrade-card{
+  background:linear-gradient(145deg,#f5efdf,#fffdf8)!important;
+  border-color:#e3d6b8!important;
+}
+body.dark-theme .sidebar{
+  background:linear-gradient(180deg,#1d2638 0%,#121a2a 100%)!important;
+  border-right-color:#39465c!important;
+}
+body.dark-theme .sidebar .nav-link{color:#c0c9d8!important}
+body.dark-theme .sidebar .nav-link:hover,
+body.dark-theme .sidebar .nav-link.active{
+  background:#303b50!important;
+  color:#ffe08a!important;
+}
+body.dark-theme .sidebar .nav-link.active{box-shadow:inset 3px 0 #e2bd62!important}
+body.dark-theme .sidebar .upgrade-card{
+  background:linear-gradient(145deg,#29354a,#1b2638)!important;
+  border-color:#46536a!important;
+}
