@@ -134,6 +134,48 @@
     latestCharts.weekly={title:"Daily income and expenses · last seven days",labels,income,expenses};
     root.append(createTrendSvg(labels,income,expenses,"Daily income and expenses"));
   }
+  function renderSpendingInsights(transactions){
+    const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+    const monthItems=transactions.filter(item=>{
+      const date=localDate(item.occurredAt||item.date);
+      return date&&date.getFullYear()===year&&date.getMonth()===month;
+    });
+    const expenses=monthItems.filter(item=>item.type==="expense"||item.type==="debit");
+    const income=monthItems.filter(item=>item.type==="income"||item.type==="credit");
+    const groups=new Map();
+    expenses.forEach(item=>{
+      const name=String(item.category||"Uncategorised").trim()||"Uncategorised";
+      groups.set(name,(groups.get(name)||0)+Math.max(0,Number(item.amount)||0));
+    });
+    const ranked=Array.from(groups,([name,total])=>({name,total})).sort((x,y)=>y.total-x.total);
+    const total=ranked.reduce((sum,item)=>sum+item.total,0);
+    const daysElapsed=Math.max(1,now.getDate());
+    const top=ranked[0];
+    const setText=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value;};
+    setText("overviewTopCategory",top?top.name:"—");
+    setText("overviewTopCategoryAmount",top?money(top.total)+" · "+(total?Math.round(top.total/total*100):0)+"% of spending":"No expense records this month");
+    setText("overviewDailyAverage",money(total/daysElapsed));
+    setText("overviewTransactionCount",String(monthItems.length));
+    setText("overviewTransactionMix",income.length+" income · "+expenses.length+" expense");
+    setText("overviewCategoryTotal",money(total)+" spent");
+    const list=document.getElementById("overviewCategoryList"),empty=document.getElementById("overviewCategoryEmpty");
+    if(!list)return;
+    list.replaceChildren();
+    if(!ranked.length){if(empty)empty.hidden=false;return;}
+    if(empty)empty.hidden=true;
+    const max=ranked[0].total||1;
+    ranked.forEach(item=>{
+      const row=document.createElement("div");row.className="financial-category-row";
+      const topLine=document.createElement("div");topLine.className="financial-category-row-top";
+      const name=document.createElement("span");name.textContent=item.name;
+      const amount=document.createElement("strong");amount.textContent=money(item.total);
+      topLine.append(name,amount);
+      const track=document.createElement("div");track.className="financial-category-track";
+      const fill=document.createElement("span");fill.className="financial-category-fill";fill.style.width=Math.max(2,item.total/max*100)+"%";track.append(fill);
+      const share=document.createElement("small");share.textContent=(total?Math.round(item.total/total*100):0)+"% of monthly expenses";
+      row.append(topLine,track,share);list.append(row);
+    });
+  }
   let previewEnabled=false;
   function makePreviewTransactions(){
     const now=new Date(),items=[],random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
@@ -159,7 +201,7 @@
     const data=getData();
     const accountTransactions=Array.isArray(data.transactions)?data.transactions:[];
     const transactions=previewEnabled?accountTransactions.concat(makePreviewTransactions()):accountTransactions;
-    renderMonthlyChart(transactions);renderWeeklyChart(transactions);
+    renderMonthlyChart(transactions);renderWeeklyChart(transactions);renderSpendingInsights(accountTransactions);
     const mode=document.getElementById("analyticsDataMode"),button=document.getElementById("analyticsPreviewToggle"),note=document.getElementById("analyticsPreviewNote");
     if(mode)mode.textContent=previewEnabled?"TEST ACTIVITY + ACCOUNT DATA":"LIVE ACCOUNT DATA";
     if(button)button.textContent=previewEnabled?"Show live account data":"Preview test activity";
