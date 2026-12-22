@@ -107,7 +107,8 @@
       else if(item.type==="expense"||item.type==="debit")m.expense+=amount;
     });
     root.replaceChildren();
-    const labels=months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),income=months.map(m=>m.income),expenses=months.map(m=>m.expense);\n    latestCharts.monthly={title:"Six-month income vs expenses",labels,income,expenses};\n    root.append(createMonthlyBarSvg(labels,income,expenses));
+    const labels=months.map(m=>m.date.toLocaleDateString("en-IN",{month:"short"})),income=months.map(m=>m.income),expenses=months.map(m=>m.expense);
+    latestCharts.monthly={title:"Six-month income vs expenses",labels,income,expenses};\n    root.append(createMonthlyBarSvg(labels,income,expenses));
     const totals=document.createElement("div");totals.className="monthly-totals";
     [["Income",months.reduce((s,m)=>s+m.income,0),"income"],["Expenses",months.reduce((s,m)=>s+m.expense,0),"expense"]].forEach(([label,value,type])=>{
       const item=document.createElement("div");item.className="monthly-total "+type;
@@ -128,7 +129,8 @@
       else if(item.type==="expense"||item.type==="debit")day.expense+=Number(item.amount||0);
     });
     root.replaceChildren();
-    const labels=days.map(day=>day.date.toLocaleDateString("en-IN",{weekday:"short"})),income=days.map(day=>day.income),expenses=days.map(day=>day.expense);\n    latestCharts.weekly={title:"Daily income and expenses · last seven days",labels,income,expenses};\n    root.append(createTrendSvg(labels,income,expenses,"Daily income and expenses"));
+    const labels=days.map(day=>day.date.toLocaleDateString("en-IN",{weekday:"short"})),income=days.map(day=>day.income),expenses=days.map(day=>day.expense);
+    latestCharts.weekly={title:"Daily income and expenses · last seven days",labels,income,expenses};\n    root.append(createTrendSvg(labels,income,expenses,"Daily income and expenses"));
   }
   let previewEnabled=false;
   function makePreviewTransactions(){
