@@ -191,7 +191,15 @@
   });
 
   const showGate=()=>{gate.hidden=false;app.hidden=true;};
-  const showApp=async user=>{
+  let workspaceLoadUserId=null;
+  let workspaceLoadPromise=null;
+  const showApp=user=>{
+    // Supabase emits SIGNED_IN while the sign-in form also continues after signInWithPassword.
+    // Share one dashboard load so the same account is not queried twice.
+    if(workspaceLoadUserId===user.id&&!app.hidden)return Promise.resolve();
+    if(workspaceLoadPromise&&workspaceLoadUserId===user.id)return workspaceLoadPromise;
+    workspaceLoadUserId=user.id;
+    workspaceLoadPromise=(async()=>{
     try{
       window.FINOVA_USER_ID=user.id;
       await loadUserData(user.id);
@@ -209,7 +217,11 @@
       console.error("FINOVA could not open the account workspace:",error);
       showGate();
       say("Your account is signed in, but Nexaflow could not load its database records. "+(error.message||"Please check the database setup and try again."),true);
+      workspaceLoadUserId=null;
     }
+    })();
+    try{return await workspaceLoadPromise;}
+    finally{workspaceLoadPromise=null;}
   };
   async function loadUserData(userId){
     if(!window.FINOVA_APP)throw new Error("The Nexaflow dashboard did not finish loading. Refresh the page.");
@@ -282,7 +294,7 @@
     finally{document.getElementById("authPassword").value="";password2.value="";submit.disabled=false;}
   });
   document.getElementById("signOutButton").addEventListener("click",async()=>{
-    const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}window.FINOVA_USER_ID=null;showGate();setMode("signin");
+    const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}window.FINOVA_USER_ID=null;workspaceLoadUserId=null;workspaceLoadPromise=null;showGate();setMode("signin");
   });
   window.FINOVA_DB={
     async listCategories(){
