@@ -34,7 +34,7 @@
       add("polyline",{points,fill:"none",class:"analytics-trend-line "+type});
       values.forEach((value,index)=>{
         const circle=add("circle",{cx:x(index),cy:y(value),r:4.5,class:"analytics-trend-point "+type,tabindex:"0"});
-        circle.append(document.createElementNS(ns,"title")).textContent=name+": "+money(value);
+        const title=document.createElementNS(ns,"title");title.textContent=name+": "+money(value);circle.append(title);
       });
     });
     return svg;
