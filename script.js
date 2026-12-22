@@ -39,7 +39,7 @@ function createTransactionRow(item){
   amount.textContent=(item.type==="income"?"+ ":"− ")+money(item.amount);
   const actions=document.createElement("div");actions.className="transaction-actions";actions.setAttribute("role","group");actions.setAttribute("aria-label","Actions for "+item.name);
   const edit=document.createElement("button");edit.type="button";edit.className="transaction-action edit";edit.textContent="Edit";edit.setAttribute("aria-label","Edit "+item.name);edit.addEventListener("click",()=>openEditTransaction(item.id));
-  const remove=document.createElement("button");remove.type="button";remove.className="transaction-action delete";remove.textContent="Delete";remove.style.display="inline-flex";remove.style.visibility="visible";remove.style.opacity="1";remove.style.pointerEvents="auto";remove.setAttribute("aria-label","Delete "+item.name);remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();deleteTransaction(item.id,remove);});
+  const remove=document.createElement("button");remove.type="button";remove.className="transaction-action delete";remove.textContent="Delete";remove.style.display="inline-flex";remove.style.visibility="visible";remove.style.opacity="1";remove.style.pointerEvents="auto";remove.setAttribute("aria-label","Delete "+item.name);remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();requestDeleteTransaction(item.id,remove);});
   actions.append(edit,remove);details.append(title,meta,actions);row.append(symbol,details,amount);return row;
 }
 function renderTransactionList({searchId,filterId,listId,emptyId,countId,limit=null}){
@@ -254,7 +254,6 @@ async function deleteTransaction(id,button){
   const item=data.transactions.find(transaction=>String(transaction.id)===String(id));
   if(!item){showToast("This transaction is no longer available. Refresh and try again.");return;}
   if(!window.FINOVA_DB?.deleteTransaction){showToast("Secure database connection is unavailable. Please sign in again.");return;}
-  if(!window.confirm('Delete "'+item.name+'" ('+money(item.amount)+')? This cannot be undone.'))return;
   const originalLabel=button?.textContent;
   if(button){button.disabled=true;button.textContent="Deleting…";button.setAttribute("aria-busy","true");}
   try{
@@ -279,6 +278,31 @@ async function deleteTransaction(id,button){
     if(button){button.disabled=false;button.textContent=originalLabel||"Delete";button.removeAttribute("aria-busy");}
   }
 }
+let pendingTransactionDelete=null;
+function requestDeleteTransaction(id,button){
+  const item=data.transactions.find(transaction=>String(transaction.id)===String(id));
+  if(!item){showToast("This transaction is no longer available.");return;}
+  pendingTransactionDelete={id:item.id,button};
+  const label=document.getElementById("transactionDeleteMessage");
+  if(label)label.textContent='Delete "'+item.name+'" ('+money(item.amount)+')? This cannot be undone.';
+  const confirmDialog=document.getElementById("transactionDeleteDialog");
+  if(confirmDialog?.showModal)confirmDialog.showModal();
+  else if(confirmDialog)confirmDialog.setAttribute("open","");
+  else if(window.confirm('Delete "'+item.name+'" ('+money(item.amount)+')? This cannot be undone.'))deleteTransaction(item.id,button);
+}
+document.getElementById("cancelTransactionDelete")?.addEventListener("click",()=>{
+  document.getElementById("transactionDeleteDialog")?.close();pendingTransactionDelete=null;
+});
+document.getElementById("confirmTransactionDelete")?.addEventListener("click",async()=>{
+  const pending=pendingTransactionDelete;if(!pending)return;
+  const confirmButton=document.getElementById("confirmTransactionDelete");
+  confirmButton.disabled=true;confirmButton.textContent="Deleting…";
+  try{
+    document.getElementById("transactionDeleteDialog")?.close();
+    await deleteTransaction(pending.id,pending.button);
+    pendingTransactionDelete=null;
+  }finally{confirmButton.disabled=false;confirmButton.textContent="Delete transaction";}
+});
 function closeDialog(){dialog.close();editingTransactionId=null;}
 document.getElementById("openTransaction").addEventListener("click",openDialog);
 document.getElementById("closeDialog").addEventListener("click",closeDialog);
