@@ -134,7 +134,7 @@ document.getElementById("renameCategoryForm").addEventListener("submit",async ev
   button.disabled=true;
   try{
     await window.FINOVA_DB.renameCategory(renamingCategoryId,form.elements.name.value);
-    await window.FINOVA_DB.refreshAccountData();
+    await db.refreshAccountData();
     document.getElementById("renameCategoryDialog").close();renamingCategoryId=null;
     document.dispatchEvent(new CustomEvent("finova:category-updated",{detail:{name:form.elements.name.value.trim()}}));showToast("Category renamed. Existing records were updated.");
   }catch(error){showToast("Could not rename category: "+(error.message||"Please try again."));}
@@ -308,18 +308,25 @@ document.getElementById("transactionForm").addEventListener("submit",async event
   saveButton.textContent=editingTransactionId?"Saving changes…":"Saving…";
   setSaveStatus("Connecting securely and saving your transaction…");
   try{
-    if(!window.FINOVA_DB)throw new Error("The account database has not finished loading. Refresh the page and sign in again.");
+    // Android WebView may show the dashboard just before the auth data layer is ready.
+    // Wait briefly for the real account service instead of asking mobile users to refresh a page.
+    const dbDeadline=Date.now()+4000;
+    while(!window.FINOVA_DB&&Date.now()<dbDeadline){
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    const db=window.FINOVA_DB;
+    if(!db)throw new Error("NexaFlow could not initialise secure account services. Close and reopen the app, then sign in again. Your transaction has not been saved.");
     if(editingTransactionId){
-      if(!window.FINOVA_DB.updateTransaction)throw new Error("Transaction update service is unavailable. Please refresh and try again.");
-      await window.FINOVA_DB.updateTransaction(editingTransactionId,{name,category,type,amount});
+      if(!db.updateTransaction)throw new Error("Transaction update service is unavailable. Close and reopen NexaFlow, then try again.");
+      await db.updateTransaction(editingTransactionId,{name,category,type,amount});
       await window.FINOVA_DB.refreshAccountData();
       document.dispatchEvent(new CustomEvent("finova:transaction-updated",{detail:{id:editingTransactionId,name,amount,category,type}}));
       closeDialog();
       form.reset();
       showToast("Transaction updated successfully.");
     }else{
-      if(!window.FINOVA_DB.insertTransaction)throw new Error("Transaction save service is unavailable. Please refresh and sign in again.");
-      const saved=await window.FINOVA_DB.insertTransaction({name,category,type,amount});
+      if(!db.insertTransaction)throw new Error("Transaction saving is unavailable because the secure account service did not finish loading. Close and reopen NexaFlow, then sign in again.");
+      const saved=await db.insertTransaction({name,category,type,amount});
       if(!saved?.id)throw new Error("The database did not confirm that this transaction was saved. Please refresh your transaction history before trying again.");
       const occurredAt=saved.occurred_at||new Date().toISOString();
       data.transactions.unshift({id:saved.id,name:saved.description||name,category:saved.category||category,type:saved.type||type,amount:Number(saved.amount||amount),date:new Date(occurredAt).toLocaleDateString("en-IN"),occurredAt,icon:type==="income"?"↙":"•"});
