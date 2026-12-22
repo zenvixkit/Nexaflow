@@ -418,17 +418,28 @@ viewAllTransactions?.addEventListener("click",event=>{
   if(allTransactionsDialog?.showModal)allTransactionsDialog.showModal();
   else allTransactionsDialog?.setAttribute("open","");
 });
-document.querySelectorAll(".nx-category-preview[data-category]").forEach(card=>{
-  card.addEventListener("click",()=>{
-    const category=card.dataset.category;
-    document.getElementById("allTransactionsTitle").textContent=category+" transactions";
-    document.getElementById("allTransactionSearch").value=category;
-    document.getElementById("allTransactionFilter").value="expense";
-    renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"});
-    if(allTransactionsDialog?.showModal)allTransactionsDialog.showModal();
-    else allTransactionsDialog?.setAttribute("open","");
-  });
-});
+// Delegate category-card clicks so they continue working if the Financial Overview
+// section is re-rendered or its buttons are inserted after this script initialises.
+document.addEventListener("click",event=>{
+  const card=event.target.closest?.(".nx-category-preview[data-category]");
+  if(!card)return;
+  event.preventDefault();
+  event.stopPropagation();
+  const category=card.dataset.category;
+  const title=document.getElementById("allTransactionsTitle");
+  const search=document.getElementById("allTransactionSearch");
+  const filter=document.getElementById("allTransactionFilter");
+  if(!title||!search||!filter||!allTransactionsDialog){
+    showToast("Transaction history is unavailable. Please refresh NexaFlow.");
+    return;
+  }
+  title.textContent=category+" transactions";
+  search.value=category;
+  filter.value="expense";
+  renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"});
+  if(typeof allTransactionsDialog.showModal==="function")allTransactionsDialog.showModal();
+  else allTransactionsDialog.setAttribute("open","");
+},true);
 allTransactionsClose?.addEventListener("click",()=>allTransactionsDialog?.close());
 allTransactionsDialog?.addEventListener("click",event=>{
   if(event.target===allTransactionsDialog)allTransactionsDialog.close();
