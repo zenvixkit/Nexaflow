@@ -3243,3 +3243,28 @@ body:has(.auth-gate:not([hidden])){
   }
   .auth-card{margin:auto!important}
 }
+
+
+/* Financial overview: account-backed monthly spending breakdown. */
+.financial-insights-section{margin:26px 0 8px;min-width:0}
+.financial-insights-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.financial-insights-heading h2{font:700 19px var(--display);margin:4px 0}
+.financial-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:13px}
+.financial-insight-card,.financial-category-card{min-width:0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.financial-insight-card{display:flex;flex-direction:column;gap:7px}
+.financial-insight-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.financial-insight-card strong{font:750 20px var(--display);color:var(--text);overflow-wrap:anywhere}
+.financial-insight-card small{font-size:10px;color:var(--muted)}
+.financial-category-card .card-heading{margin-bottom:13px}
+.financial-category-card h3{font:700 14px var(--display);margin:3px 0}
+.financial-category-total{font-size:11px;font-weight:750;color:var(--text);font-variant-numeric:tabular-nums}
+.financial-category-list{display:grid;gap:15px}
+.financial-category-row{min-width:0}
+.financial-category-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:11px}
+.financial-category-row-top span{overflow-wrap:anywhere;color:var(--text)}
+.financial-category-row-top strong{flex:none;color:var(--text);font-variant-numeric:tabular-nums}
+.financial-category-track{height:8px;overflow:hidden;border-radius:20px;background:var(--surface-2,var(--line))}
+.financial-category-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c9a45e,#e4c98f)}
+.financial-category-row small{display:block;margin-top:5px;font-size:9px;color:var(--muted)}
+.financial-category-empty{margin:0;padding:22px 10px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:760px){.financial-insights-heading{align-items:flex-start;flex-direction:column}.financial-insight-grid{grid-template-columns:1fr}.financial-insight-card{padding:13px}.financial-insight-card strong{font-size:18px}.financial-category-card{padding:14px}}
