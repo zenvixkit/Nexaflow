@@ -374,6 +374,23 @@ document.getElementById("transactionForm").addEventListener("submit",async event
     saveButton.textContent=originalLabel;
   }
 });
+const allTransactionsDialog=document.getElementById("allTransactionsDialog");
+const viewAllTransactions=document.getElementById("viewAllTransactions");
+const allTransactionsClose=document.getElementById("allTransactionsClose");
+viewAllTransactions?.addEventListener("click",event=>{
+  event.preventDefault();
+  renderTransactions();
+  if(allTransactionsDialog?.showModal)allTransactionsDialog.showModal();
+  else allTransactionsDialog?.setAttribute("open","");
+});
+allTransactionsClose?.addEventListener("click",()=>allTransactionsDialog?.close());
+allTransactionsDialog?.addEventListener("click",event=>{
+  if(event.target===allTransactionsDialog)allTransactionsDialog.close();
+});
+["allTransactionSearch","allTransactionFilter"].forEach(id=>{
+  document.getElementById(id)?.addEventListener("input",()=>renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"}));
+  document.getElementById(id)?.addEventListener("change",()=>renderTransactionList({searchId:"allTransactionSearch",filterId:"allTransactionFilter",listId:"allTransactionList",emptyId:"emptyAllTransactions",countId:"allTransactionCount"}));
+});
 const budgetDialog=document.getElementById("budgetDialog");
 function openBudgetDialog(){
   const select=document.getElementById("budgetCategory");
@@ -390,22 +407,31 @@ document.getElementById("cancelBudgetDialog").addEventListener("click",closeBudg
 budgetDialog.addEventListener("click",event=>{if(event.target===budgetDialog)closeBudgetDialog();});
 document.getElementById("budgetForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  const category=document.getElementById("budgetCategory").value;
-  const limit=Number(document.getElementById("budgetLimit").value);
-  if(!category||!Number.isFinite(limit)||limit<=0){showToast("Enter a valid monthly budget.");return;}
-  const saveButton=event.currentTarget.querySelector('button[type="submit"]');
-  saveButton.disabled=true;
+  const form=event.currentTarget,category=form.elements.category.value.trim(),limit=Number(form.elements.limit.value);
+  const status=document.getElementById("budgetSaveStatus"),saveButton=form.querySelector('button[type="submit"]');
+  const setStatus=(message,isError=false)=>{if(status){status.textContent=message;status.hidden=!message;status.classList.toggle("is-error",isError);}};
+  if(!category||!Number.isFinite(limit)||limit<=0){setStatus("Enter a category and a monthly limit greater than zero.",true);return;}
+  saveButton.disabled=true;const original=saveButton.textContent;saveButton.textContent="Saving…";setStatus("Saving your monthly limit securely…");
   try{
-    const existing=data.budgets.find(item=>item.name.toLowerCase()===category.toLowerCase());
-    let saved;
-    if(!window.FINOVA_DB?.saveBudget)throw new Error("Your secure database connection is not ready. Please sign in again.");
-    saved=await window.FINOVA_DB.saveBudget({category,limit});
+    const deadline=Date.now()+8000;
+    while(!window.FINOVA_DB&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
+    const db=window.FINOVA_DB;
+    if(!db?.saveBudget)throw new Error("Secure budget service is not ready. Please sign in again.");
+    const saved=await db.saveBudget({category,limit});
+    if(!saved||!Number.isFinite(Number(saved.limit)))throw new Error("The database did not confirm the saved monthly limit.");
     const index=data.budgets.findIndex(item=>item.name.toLowerCase()===category.toLowerCase());
-    const next={name:category,limit:Number(saved.limit??limit),spent:Number(saved.spent??existing?.spent??0)};
+    const next={name:saved.name||category,limit:Number(saved.limit),spent:Number(saved.spent??data.budgets[index]?.spent??0)};
     if(index>=0)data.budgets[index]=next;else data.budgets.push(next);
-    renderBudgets();document.dispatchEvent(new CustomEvent("finova:budget-saved",{detail:{name:category,limit:next.limit}}));closeBudgetDialog();showToast("Monthly budget saved for "+category+".");
-  }catch(error){console.error("FINOVA budget save:",error);showToast("Could not save budget: "+(error.message||"Please try again."));}
-  finally{saveButton.disabled=false;}
+    renderBudgets();
+    document.dispatchEvent(new CustomEvent("finova:budget-saved",{detail:{name:next.name,limit:next.limit}}));
+    closeBudgetDialog();showToast("Monthly limit saved for "+category+".");
+    // Re-read persisted records so the UI reflects the server's authoritative state.
+    await db.refreshAccountData();
+  }catch(error){
+    console.error("NexaFlow monthly budget save:",error);
+    setStatus("Could not save monthly limit: "+(error?.message||"Please try again."),true);
+    showToast("Budget not saved: "+(error?.message||"Please try again."));
+  }finally{saveButton.disabled=false;saveButton.textContent=original;}
 });
 document.getElementById("transactionType").addEventListener("change",renderCategoryControls);
 document.getElementById("budgetCategory").addEventListener("change",event=>{event.target.dataset.selected=event.target.value;});
